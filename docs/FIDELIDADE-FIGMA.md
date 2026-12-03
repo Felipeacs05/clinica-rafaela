@@ -5,3 +5,5 @@
 | Estrutura inicial | —                                           | Fundação do repositório                                   | Concluído | Esqueleto inicial                                              |
 | Layout global     | `4:397`, `4:403`, `4:409`, `4:415`, `4:421` | `src/layouts/LayoutBase.astro`, `src/components/layout/*` | Concluído | P1/P2 aplicados; link da marca conforme WCAG 2.5.3             |
 | Home (S1–S8)      | `3:2` (desktop), `3:13` (mobile)            | `src/pages/index.astro`, `src/content/paginas/home.ts`    | Concluído | D1/D2/D5 e P4/P5 aplicados; placeholders SVG (`IMAGENS-REAIS`) |
+
+| Sobre (S1–S5) | `3:24` (desktop), `3:32` (mobile) | `src/pages/sobre.astro`, `VideoApresentacao.astro` | Concluído | Painel `#f1e0d5`, arco `140px`, vídeo sob demanda (`VIDEO-REAL`) |
