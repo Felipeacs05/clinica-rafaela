@@ -1,0 +1,68 @@
+/**
+ * Testes unitários dos schemas de configuração (Zod) e dos módulos em src/config/.
+ */
+import { describe, expect, it } from "vitest";
+import { disponibilidade } from "@/config/disponibilidade";
+import {
+  esquemaClinica,
+  esquemaDisponibilidade,
+  esquemaVideoApresentacao,
+} from "@/config/esquemas";
+import { navegacao } from "@/config/navegacao";
+import { clinica, modo, rotas } from "@/config/site";
+import { videoApresentacao } from "@/config/videos";
+
+describe("Configuração central e schemas Zod", () => {
+  it("valida clinica e modo com valores iniciais do protótipo", () => {
+    expect(clinica.nome).toBe("Rafaela Amorim");
+    expect(clinica.assinatura).toBe("PSICOLOGIA • BAHIA");
+    expect(clinica.cidade).toBe("Feira de Santana");
+    expect(modo.floatingWhatsAppEm).toContain(rotas.contato);
+  });
+
+  it("rejeita WhatsApp E.164 malformado no schema de clínica", () => {
+    const resultado = esquemaClinica.safeParse({
+      ...clinica,
+      whatsappE164: "75999",
+    });
+    expect(resultado.success).toBe(false);
+  });
+
+  it("exige id quando o provedor de vídeo é youtube ou vimeo", () => {
+    expect(
+      esquemaVideoApresentacao.safeParse({
+        provedor: "youtube",
+        poster: "ambiente",
+        titulo: "Apresentação",
+      }).success
+    ).toBe(false);
+
+    expect(
+      esquemaVideoApresentacao.safeParse({
+        provedor: "youtube",
+        id: "abc123XYZ",
+        poster: "ambiente",
+        titulo: "Apresentação",
+      }).success
+    ).toBe(true);
+  });
+
+  it("configura vídeo padrão como nenhum (modo demonstração)", () => {
+    expect(videoApresentacao.provedor).toBe("nenhum");
+    expect(videoApresentacao.poster).toBe("ambiente");
+  });
+
+  it("valida disponibilidade demonstrativa de Junho de 2026 com dias 16 e 18", () => {
+    expect(esquemaDisponibilidade.safeParse(disponibilidade).success).toBe(true);
+    expect(disponibilidade.mesTitulo).toBe("Junho de 2026");
+    expect(disponibilidade.diasDisponiveis.map((d) => d.dia)).toEqual([16, 18]);
+    expect(disponibilidade.diaInicialSelecionado).toBe(16);
+    expect(disponibilidade.horarioInicialSelecionado).toBe("10h30");
+  });
+
+  it("expõe os 5 links principais e os 7 botões do menu mobile", () => {
+    expect(navegacao.principal).toHaveLength(5);
+    expect(navegacao.menuMobile.titulo).toBe("Explore com calma");
+    expect(navegacao.menuMobile.itens).toHaveLength(7);
+  });
+});
