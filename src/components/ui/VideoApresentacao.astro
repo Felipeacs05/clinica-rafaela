@@ -1,0 +1,170 @@
+---
+/**
+ * Painel de apresentação em vídeo (página Sobre).
+ * Implementa padrão fachada: zero iframe ou <video> carregado antes do clique.
+ * Quando provedor = "nenhum", abre o diálogo informativo e mostra a nota de placeholder.
+ */
+import BotaoContorno from "./BotaoContorno.astro";
+import Icone from "./Icone.astro";
+import ImagemResponsiva from "./ImagemResponsiva.astro";
+import type { ConfigVideoApresentacao } from "@/config/esquemas";
+
+interface Props {
+  config: ConfigVideoApresentacao;
+  tituloPainel: string;
+  textoPainel: string;
+  textoBotao: string;
+  notaSemVideo: string;
+  dialogoSemVideoId: string;
+  tituloAcessivel: string;
+}
+
+const {
+  config,
+  tituloPainel,
+  textoPainel,
+  textoBotao,
+  notaSemVideo,
+  dialogoSemVideoId,
+  tituloAcessivel,
+} = Astro.props;
+
+const semVideo = config.provedor === "nenhum";
+---
+
+<div
+  class="painel-video"
+  data-video-painel
+  data-video-provedor={config.provedor}
+  data-video-id={config.id}
+  data-video-url={config.url}
+  data-video-webm={config.urlWebm}
+  data-video-legendas={config.legendasVtt}
+  data-video-titulo={tituloAcessivel}
+>
+  <div class="painel-video-midia" data-video-container>
+    <ImagemResponsiva
+      slotId={config.poster}
+      largura={420}
+      altura={280}
+      formaMoldura="retangular-24"
+      sizes="(max-width: 1023px) 100vw, 420px"
+      class="painel-video-poster"
+    />
+  </div>
+
+  <div class="painel-video-conteudo">
+    <span class="painel-video-icone">
+      <Icone nome="play" tamanho={36} />
+    </span>
+    <h3 class="painel-video-titulo">{tituloPainel}</h3>
+    <p class="painel-video-texto">{textoPainel}</p>
+    <div class="painel-video-acao">
+      {semVideo ? (
+        <BotaoContorno dialogoId={dialogoSemVideoId}>{textoBotao}</BotaoContorno>
+      ) : (
+        <button type="button" class="botao-video-contorno" data-video-iniciar>
+          {textoBotao}
+        </button>
+      )}
+    </div>
+    {semVideo && <p class="painel-video-nota">{notaSemVideo}</p>}
+  </div>
+</div>
+
+<script>
+  import "@/scripts/video";
+</script>
+
+<style>
+  .painel-video {
+    display: grid;
+    gap: var(--espaco-32);
+    align-items: center;
+    padding: var(--espaco-24);
+    border-radius: var(--raio-foto);
+    background-color: var(--superficie-painel);
+  }
+
+  .painel-video-midia {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--raio-cartao);
+    aspect-ratio: 294 / 220;
+  }
+
+  .painel-video-poster {
+    width: 100%;
+    height: 100%;
+  }
+
+  .painel-video-midia :global(.video-player) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--raio-cartao);
+    display: block;
+  }
+
+  .painel-video-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-20);
+  }
+
+  .painel-video-icone {
+    display: inline-flex;
+    color: var(--texto-destaque);
+  }
+
+  .painel-video-titulo {
+    font-size: var(--tipo-tamanho-30);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .painel-video-texto {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  .painel-video-acao {
+    display: flex;
+  }
+
+  .botao-video-contorno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-16) var(--espaco-24);
+    border: var(--borda-espessura) solid var(--acao-contorno-borda);
+    border-radius: var(--raio-pilula);
+    color: var(--acao-contorno-texto);
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    line-height: var(--entrelinha-corpo);
+    transition: background-color var(--transicao-padrao);
+  }
+
+  .botao-video-contorno:hover {
+    background-color: var(--estado-contorno-hover);
+  }
+
+  .painel-video-nota {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-secundario);
+  }
+
+  @media (min-width: 1024px) {
+    .painel-video {
+      grid-template-columns: minmax(0, 420fr) minmax(0, 652fr);
+      padding: var(--espaco-48);
+    }
+
+    .painel-video-midia {
+      aspect-ratio: 420 / 280;
+    }
+  }
+</style>
