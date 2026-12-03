@@ -1,0 +1,249 @@
+---
+/**
+ * Página Contato (/contato) — seções S1 a S4 + botão flutuante WhatsApp,
+ * conforme ESPECIFICACAO-FIGMA.md 5.8 (desktop 3:94, mobile 3:101).
+ */
+import BotaoContorno from "@/components/ui/BotaoContorno.astro";
+import Container from "@/components/ui/Container.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import MapaIlustrativo from "@/components/ui/MapaIlustrativo.astro";
+import Secao from "@/components/ui/Secao.astro";
+import { clinica, modo, rotas } from "@/config/site";
+import { conteudoContato } from "@/content/paginas/contato";
+import { conteudoDialogos } from "@/content/paginas/dialogos";
+import LayoutBase from "@/layouts/LayoutBase.astro";
+import { interpolar } from "@/lib/texto";
+import { construirUrlWhatsApp } from "@/lib/whatsapp";
+
+const urlWhatsApp = construirUrlWhatsApp(clinica, modo);
+const hrefEmail =
+  !modo.demonstracao && clinica.emailReal ? `mailto:${clinica.emailReal}` : "#canais";
+
+const mapaCidadeUf = interpolar(conteudoContato.localizacao.mapaCidade, clinica);
+const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEstado, clinica);
+---
+
+<LayoutBase
+  titulo={conteudoContato.seo.titulo}
+  descricao={conteudoContato.seo.descricao}
+  mostrarConvite={true}
+>
+  <!-- S1 · Introdução -->
+  <Secao espacamento="compacta" ariaLabelledby="contato-intro-titulo">
+    <Container class="intro-contato">
+      <Eyebrow>{conteudoContato.introducao.eyebrow}</Eyebrow>
+      <h1 id="contato-intro-titulo" class="titulo-h1">
+        {conteudoContato.introducao.titulo}
+      </h1>
+      <p class="texto-18 intro-texto">{conteudoContato.introducao.texto}</p>
+    </Container>
+  </Secao>
+
+  <!-- S2 · Localização -->
+  <Secao espacamento="inferior-compacta" ariaLabelledby="contato-endereco-titulo">
+    <Container class="localizacao-grade">
+      <MapaIlustrativo
+        cidadeUf={mapaCidadeUf}
+        statusEndereco={conteudoContato.localizacao.mapaStatus}
+        legenda={conteudoContato.localizacao.mapaLegenda}
+      />
+
+      <div class="endereco-bloco">
+        <h2 id="contato-endereco-titulo" class="endereco-titulo">
+          {conteudoContato.localizacao.tituloEndereco}
+        </h2>
+
+        <div class="endereco-linhas texto-18">
+          <p>{clinica.enderecoCompleto}</p>
+          <p>{`${clinica.bairro} • ${clinica.cep}`}</p>
+          <p>{linhaCidadeEstado}</p>
+        </div>
+
+        <div class="endereco-horarios">
+          <p>{conteudoContato.localizacao.horaMarcada}</p>
+          <p>{clinica.diasHorarios}</p>
+        </div>
+
+        <div class="endereco-acao">
+          <BotaoContorno dialogoId={conteudoDialogos.comoChegar.id}>
+            {conteudoContato.localizacao.botaoComoChegar}
+          </BotaoContorno>
+        </div>
+
+        <p class="endereco-nota">{conteudoContato.localizacao.notaAcesso}</p>
+      </div>
+    </Container>
+  </Secao>
+
+  <!-- S3 · Canais -->
+  <Secao
+    id="canais"
+    superficie="branca"
+    espacamento="compacta"
+    ariaLabelledby="contato-canais-titulo"
+  >
+    <Container class="bloco-canais">
+      <h2 id="contato-canais-titulo" class="titulo-secao">
+        {conteudoContato.canais.titulo}
+      </h2>
+
+      <div class="grade-canais">
+        <article class="cartao-canal">
+          <h3 class="cartao-canal-titulo">{conteudoContato.canais.whatsapp.titulo}</h3>
+          <div class="cartao-canal-textos">
+            <p>{clinica.whatsappExibicao}</p>
+            <p>{conteudoContato.canais.whatsapp.descricao}</p>
+          </div>
+          <BotaoContorno
+            href={urlWhatsApp ?? undefined}
+            dialogoId={urlWhatsApp ? undefined : conteudoDialogos.whatsapp.id}
+            externo={Boolean(urlWhatsApp)}
+            larguraTotal
+          >
+            {conteudoContato.canais.whatsapp.botao}
+          </BotaoContorno>
+        </article>
+
+        <article class="cartao-canal">
+          <h3 class="cartao-canal-titulo">{conteudoContato.canais.agendamento.titulo}</h3>
+          <div class="cartao-canal-textos">
+            <p>{conteudoContato.canais.agendamento.descricao}</p>
+          </div>
+          <BotaoContorno href={rotas.agendamento} larguraTotal>
+            {conteudoContato.canais.agendamento.botao}
+          </BotaoContorno>
+        </article>
+
+        <article class="cartao-canal">
+          <h3 class="cartao-canal-titulo">{conteudoContato.canais.email.titulo}</h3>
+          <div class="cartao-canal-textos">
+            <p>
+              {!modo.demonstracao && clinica.emailReal ? clinica.emailReal : clinica.emailExibicao}
+            </p>
+            <p>{conteudoContato.canais.email.descricao}</p>
+          </div>
+          <BotaoContorno href={hrefEmail} larguraTotal>
+            {conteudoContato.canais.email.botao}
+          </BotaoContorno>
+        </article>
+      </div>
+    </Container>
+  </Secao>
+</LayoutBase>
+
+<style>
+  .intro-contato {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-24);
+  }
+
+  .titulo-h1 {
+    font-size: var(--tipo-h1);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .texto-18 {
+    font-size: var(--tipo-tamanho-18);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  .intro-texto {
+    max-width: 56rem;
+  }
+
+  .localizacao-grade {
+    display: grid;
+    gap: var(--espaco-40);
+    align-items: center;
+  }
+
+  .endereco-bloco {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-24);
+  }
+
+  .endereco-titulo {
+    font-size: var(--tipo-h2-acolhido);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .endereco-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+  }
+
+  .endereco-horarios {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-destaque);
+  }
+
+  .endereco-acao {
+    display: flex;
+  }
+
+  .endereco-nota {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-secundario);
+  }
+
+  .bloco-canais {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-32);
+  }
+
+  .titulo-secao {
+    font-size: var(--tipo-h2);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .grade-canais {
+    display: grid;
+    gap: var(--espaco-24);
+  }
+
+  .cartao-canal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-20);
+    padding: var(--espaco-24);
+    border-radius: var(--raio-cartao);
+    background-color: var(--superficie-pagina);
+  }
+
+  .cartao-canal-titulo {
+    font-size: var(--tipo-tamanho-28);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .cartao-canal-textos {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  @media (min-width: 900px) {
+    .grade-canais {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .localizacao-grade {
+      grid-template-columns: minmax(0, 680fr) minmax(0, 456fr);
+      gap: var(--espaco-64);
+    }
+  }
+</style>
