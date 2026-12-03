@@ -8,3 +8,4 @@
 
 | Sobre (S1–S5) | `3:24` (desktop), `3:32` (mobile) | `src/pages/sobre.astro`, `VideoApresentacao.astro` | Concluído | Painel `#f1e0d5`, arco `140px`, vídeo sob demanda (`VIDEO-REAL`) |
 | Atendimento (S1–S5) | `3:40` (desktop), `3:48` (mobile) | `src/pages/atendimento.astro`, `src/content/paginas/atendimento.ts` | Concluído | Grade 2×2 de modalidades + etapas 01–03 + cuidados |
+| Blog (S1–S3) | `3:68` (desktop), `3:74` (mobile) | `src/pages/blog/index.astro`, `src/content/paginas/blog.ts` | Concluído | 3 cartões ordenados + caixa Cuidado editorial (P9 aplicado) |
