@@ -1,0 +1,22 @@
+# Decisões Técnicas (ADRs)
+
+## ADR-001 — Stack Estática (Astro + TS + CSS Puro + JS Vanilla)
+- **Contexto**: site institucional 100% estático para clínica de psicologia, com foco em desempenho móvel, LGPD, acessibilidade WCAG 2.2 AA e manutenção fácil por pessoas e IA no plano gratuito do Cloudflare Pages.
+- **Decisão**: Astro (`output: "static"`), TypeScript strict, CSS puro com `@layer` e custom properties, fontes self-hosted (`@fontsource-variable/*`), Zod para validação e vanilla TS para interações pontuais.
+- **Consequências**: bundle JS mínimo (≤ 30 KB gz), zero dependência de CDN de terceiros, edição centralizada em 3 alavancas.
+
+## ADR-002 — Formato de URLs (`directory` + `trailingSlash: "never"`)
+- **Contexto**: compatibilidade entre `astro preview` e Cloudflare Pages sem barra final nas URLs.
+- **Decisão**: `build.format: "directory"` com `trailingSlash: "never"`.
+- **Consequências**: URLs limpas (`/sobre`, `/blog/slug`) cobertas pela varredura de links (F27).
+
+## ADR-003 — Decisões do Protótipo (D1–D5)
+- **D1**: `clinica.nome = "Rafaela Amorim"` usado em todas as ocorrências de `[NOME]` via `src/config/site.ts`.
+- **D2**: linha da marca usa `"PSICOLOGIA • BAHIA"` (`clinica.assinatura`).
+- **D3**: calendário demonstrativo de Junho/2026 modelado como dados em `src/config/disponibilidade.ts`.
+- **D4**: imagem dos cartões relacionados preenche 100% da largura do cartão (`588px` no desktop).
+- **D5**: eyebrow do hero da Home alterna entre desktop (`"PSICOLOGIA EM FEIRA DE SANTANA • BA"`) e mobile (`"Psicologia em Feira de Santana-BA"`).
+
+## ADR-004 — Separação de Documentos Comerciais
+- **Contexto**: a pasta local `apresentacao-proposta/` contém propostas comerciais privadas fora do código do site.
+- **Decisão**: ignorar `apresentacao-proposta/` no `.gitignore` para não expor documentos comerciais no repositório GitHub.
