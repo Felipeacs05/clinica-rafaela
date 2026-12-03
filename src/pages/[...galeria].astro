@@ -1,0 +1,94 @@
+---
+/**
+ * Galeria visual de componentes base — disponível SOMENTE em ambiente de desenvolvimento (astro dev).
+ * Em builds estáticos (astro build), getStaticPaths retorna lista vazia e nenhuma rota é emitida.
+ */
+import "@/styles/tokens.css";
+import "@/styles/fontes.css";
+import "@/styles/base.css";
+import "@/styles/utilitarios.css";
+import spriteSvg from "@/assets/icones/sprite.svg?raw";
+import Acordeao from "@/components/ui/Acordeao.astro";
+import BotaoContorno from "@/components/ui/BotaoContorno.astro";
+import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
+import CampoCheckbox from "@/components/ui/CampoCheckbox.astro";
+import CampoTexto from "@/components/ui/CampoTexto.astro";
+import CartaoArtigo from "@/components/ui/CartaoArtigo.astro";
+import CartaoFormacao from "@/components/ui/CartaoFormacao.astro";
+import CartaoModalidade from "@/components/ui/CartaoModalidade.astro";
+import CartaoTema from "@/components/ui/CartaoTema.astro";
+import Container from "@/components/ui/Container.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icone from "@/components/ui/Icone.astro";
+import Passo from "@/components/ui/Passo.astro";
+import Secao from "@/components/ui/Secao.astro";
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) {
+    return [];
+  }
+  return [{ params: { galeria: "__componentes" } }];
+}
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Galeria de Componentes (DEV)</title>
+  </head>
+  <body>
+    <Fragment set:html={spriteSvg} />
+    <main>
+      <Secao espacamento="compacta">
+        <Container class="pilha">
+          <Eyebrow>GALERIA DE DESENVOLVIMENTO</Eyebrow>
+          <h1>Componentes Base</h1>
+          <div class="galeria-linha">
+            <BotaoDestaque href="/agendamento">Botão destaque</BotaoDestaque>
+            <BotaoContorno href="/">Botão contorno</BotaoContorno>
+            <Icone nome="leaf" tamanho={32} />
+          </div>
+          <CartaoTema
+            icone="wind"
+            titulo="Exemplo tema"
+            descricao="Descrição de exemplo para validação visual em desenvolvimento."
+            textoLink="Conhecer o atendimento ↗"
+            href="/atendimento"
+          />
+          <CartaoArtigo
+            href="/blog"
+            imagem="pausa"
+            categoriaTempo="CATEGORIA • 4 MIN"
+            titulo="Cartão de artigo"
+            descricao="Descrição ilustrativa do cartão de artigo."
+            textoLink="Ler com calma ↗"
+          />
+          <CartaoModalidade
+            icone="sprout"
+            titulo="Modalidade"
+            descricao="Texto de exemplo de modalidade."
+            meta="Adultos • cerca de 50 min"
+            textoBotao="Conversar sobre o atendimento"
+          />
+          <CartaoFormacao titulo="Formação" texto="Graduação em Psicologia" />
+          <Passo numero="01" titulo="Primeiro passo" texto="Descrição de exemplo." />
+          <Acordeao pergunta="Pergunta de exemplo?" resposta="Resposta de exemplo." />
+          <CampoTexto id="demo-nome" name="nome" rotulo="Nome *" placeholder="Seu nome" />
+          <CampoCheckbox id="demo-check" name="autorizacao" rotulo="Autorizo o contato." />
+        </Container>
+      </Secao>
+    </main>
+  </body>
+</html>
+
+<style>
+  .galeria-linha {
+    display: flex;
+    gap: var(--espaco-12);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+/**
+ * Campo de texto ou textarea acessível com suporte a validação e aria-describedby.
+ */
+interface Props {
+  id: string;
+  name: string;
+  rotulo: string;
+  placeholder?: string;
+  tipo?: "text" | "tel" | "email";
+  multiline?: boolean;
+  linhas?: number;
+  obrigatorio?: boolean;
+  autocomplete?: string;
+  inputmode?: "text" | "tel" | "email" | "numeric";
+  valorDemo?: string;
+}
+
+const {
+  id,
+  name,
+  rotulo,
+  placeholder = "",
+  tipo = "text",
+  multiline = false,
+  linhas = 4,
+  obrigatorio = false,
+  autocomplete,
+  inputmode,
+  valorDemo,
+} = Astro.props;
+
+const erroId = `${id}-erro`;
+---
+
+<div class="campo">
+  <label for={id} class="campo-rotulo">
+    {rotulo}
+  </label>
+  {multiline ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={linhas}
+      placeholder={placeholder}
+      required={obrigatorio}
+      aria-required={obrigatorio ? "true" : undefined}
+      aria-describedby={erroId}
+      data-demo-valor={valorDemo}
+      class="campo-controle campo-textarea"
+    />
+  ) : (
+    <input
+      id={id}
+      name={name}
+      type={tipo}
+      placeholder={placeholder}
+      required={obrigatorio}
+      aria-required={obrigatorio ? "true" : undefined}
+      aria-describedby={erroId}
+      autocomplete={autocomplete}
+      inputmode={inputmode}
+      data-demo-valor={valorDemo}
+      class="campo-controle"
+    />
+  )}
+  <p id={erroId} class="campo-erro" role="alert" hidden></p>
+</div>
+
+<style>
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-10);
+  }
+
+  .campo-rotulo {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-principal);
+  }
+
+  .campo-controle {
+    width: 100%;
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-14) var(--espaco-16);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-input);
+    background-color: var(--superficie-cartao);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-principal);
+    transition: border-color var(--transicao-padrao);
+  }
+
+  .campo-controle::placeholder {
+    color: var(--texto-secundario);
+  }
+
+  .campo-controle[aria-invalid="true"] {
+    border-color: var(--estado-erro-borda);
+    background-color: var(--estado-erro-fundo);
+  }
+
+  .campo-textarea {
+    resize: vertical;
+    min-height: 6.5rem;
+  }
+
+  .campo-erro {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--estado-erro-texto);
+  }
+</style>
