@@ -1,0 +1,66 @@
+/**
+ * Classes utilitárias puras de layout e acessibilidade.
+ * Reutilizadas em páginas e componentes sem acoplar cores fixas.
+ */
+
+@layer utilities {
+  .container {
+    width: 100%;
+    max-width: calc(var(--container-max) + (var(--gutter-pagina) * 2));
+    margin-inline: auto;
+    padding-inline: var(--gutter-pagina);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .pilha {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pilha-gap, var(--espaco-24));
+  }
+
+  .grade {
+    display: grid;
+    gap: var(--grade-gap, var(--espaco-24));
+  }
+
+  .texto-centralizado {
+    text-align: center;
+  }
+
+  .texto-secundario {
+    color: var(--texto-secundario);
+  }
+
+  .texto-destaque {
+    color: var(--texto-destaque);
+  }
+
+  .somente-desktop {
+    display: none;
+  }
+
+  .somente-mobile {
+    display: inline;
+  }
+
+  @media (min-width: 768px) {
+    .somente-desktop {
+      display: inline;
+    }
+
+    .somente-mobile {
+      display: none;
+    }
+  }
+}
