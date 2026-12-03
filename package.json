@@ -15,18 +15,30 @@
     "typecheck": "astro check",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:hex",
     "lint:js": "eslint .",
-    "lint:css": "stylelint \"src/**/*.css\" \"src/**/*.astro\"",
+    "lint:css": "stylelint --allow-empty-input \"src/**/*.css\" \"src/**/*.astro\"",
     "lint:hex": "node scripts/checar-hex-fora-dos-tokens.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:a11y": "playwright test tests/a11y",
+    "test:a11y": "playwright test tests/a11y --project=desktop-1440 --project=tablet-820 --project=mobile-390",
     "test:html": "html-validate \"dist/**/*.html\"",
     "lhci": "lhci autorun",
     "pendencias": "node scripts/verificar-pendencias.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e && npm run test:a11y",
     "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,mts,js,mjs,astro}": [
+      "eslint --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{css,astro}": [
+      "stylelint --allow-empty-input"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -37,6 +49,25 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^9.39.5",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-astro": "^1.7.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "html-validate": "^11.25.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "postcss-html": "^2.0.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   }
 }
