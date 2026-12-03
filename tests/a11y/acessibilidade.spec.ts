@@ -5,7 +5,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const ROTAS_ATIVAS = ["/", "/sobre"];
+const ROTAS_ATIVAS = ["/", "/sobre", "/atendimento"];
 
 for (const rota of ROTAS_ATIVAS) {
   test(`Acessibilidade (axe): rota ${rota} sem violações serious ou critical`, async ({ page }) => {
