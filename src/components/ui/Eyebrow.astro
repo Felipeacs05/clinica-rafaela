@@ -1,0 +1,25 @@
+---
+/**
+ * Eyebrow (rótulo curto acima do título principal de seção ou página).
+ * Mantém exatamente o texto literal recebido (sem text-transform forçado).
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: classe = "" } = Astro.props;
+---
+
+<p class:list={["eyebrow", classe]}>
+  <slot />
+</p>
+
+<style>
+  .eyebrow {
+    font-family: var(--fonte-texto);
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-regular);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-destaque);
+  }
+</style>

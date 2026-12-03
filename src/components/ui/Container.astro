@@ -1,0 +1,21 @@
+---
+/**
+ * Container centralizado com largura útil de 1200px e gutters responsivos.
+ */
+interface Props {
+  class?: string;
+  estreito?: boolean;
+}
+
+const { class: classe = "", estreito = false } = Astro.props;
+---
+
+<div class:list={["container", { "container-estreito": estreito }, classe]}>
+  <slot />
+</div>
+
+<style>
+  .container-estreito {
+    max-width: calc(var(--leitura-max) + (var(--gutter-pagina) * 2));
+  }
+</style>
