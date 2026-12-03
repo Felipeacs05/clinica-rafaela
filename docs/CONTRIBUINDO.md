@@ -2,7 +2,7 @@
 
 ## Fluxo de Branches
 
-- Modelo *trunk-based* a partir de `main` (sempre verde).
+- Modelo _trunk-based_ a partir de `main` (sempre verde).
 - Cada entrega ocorre em branch dedicada (`feat/...`, `fix/...`, `docs/...`, `test/...`, `chore/...`).
 - Integração via `git merge --no-ff <branch> -m "merge(<escopo>): <resumo>"`.
 - Branches não são apagadas após merge para manter o histórico navegável.

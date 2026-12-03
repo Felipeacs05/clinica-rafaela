@@ -4,7 +4,7 @@
 
 ## Visão Geral
 
-Site 100% estático em **Astro** (`output: "static"`), com **TypeScript estrito**, **CSS puro com `@layer` e tokens**, e **JavaScript vanilla** sob demanda (*progressive enhancement*), hospedado no plano gratuito do **Cloudflare Pages**.
+Site 100% estático em **Astro** (`output: "static"`), com **TypeScript estrito**, **CSS puro com `@layer` e tokens**, e **JavaScript vanilla** sob demanda (_progressive enhancement_), hospedado no plano gratuito do **Cloudflare Pages**.
 
 ## As Três Alavancas de Edição
 
