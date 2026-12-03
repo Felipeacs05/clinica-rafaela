@@ -1,23 +1,21 @@
 ---
 /**
- * Página inicial provisória criada na fundação do projeto.
- * Será substituída pelo layout global e pelas seções da Home nas branches seguintes.
+ * Página inicial temporária conectada ao LayoutBase para validação dos fluxos globais
+ * (F01-F03, F18-F19) antes da implementação completa das seções da Home.
  */
+import Container from "@/components/ui/Container.astro";
+import Secao from "@/components/ui/Secao.astro";
+import LayoutBase from "@/layouts/LayoutBase.astro";
 ---
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex,nofollow" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Rafaela Amorim — Psicologia</title>
-  </head>
-  <body>
-    <main>
-      <h1>Rafaela Amorim</h1>
-      <p>Estrutura base do projeto Astro inicializada.</p>
-    </main>
-  </body>
-</html>
+<LayoutBase
+  titulo="Um espaço seguro para cuidar de você"
+  descricao="Psicologia em Feira de Santana-BA e atendimento online para adultos."
+>
+  <Secao espacamento="compacta">
+    <Container>
+      <h1>Um espaço seguro para cuidar de você</h1>
+      <p>Estrutura do layout global pronta para receber as seções da página inicial.</p>
+    </Container>
+  </Secao>
+</LayoutBase>
