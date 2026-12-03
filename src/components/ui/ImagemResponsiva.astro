@@ -1,0 +1,105 @@
+---
+/**
+ * Renderiza uma imagem a partir de um slot definido em src/config/imagens.ts.
+ * Usa <Picture> (AVIF/WebP) para imagens raster e <Image> para placeholders SVG,
+ * preservando dimensões intrínsecas (evita CLS) e molduras do Figma.
+ */
+import { Image, Picture } from "astro:assets";
+import { imagens, type SlotImagemId } from "@/config/imagens";
+import type { SlotImagemMeta } from "@/config/esquemas";
+
+interface Props {
+  slotId: SlotImagemId;
+  alt?: string;
+  largura?: number;
+  altura?: number;
+  formaMoldura?: SlotImagemMeta["formaMoldura"] | "topo-cartao";
+  sizes?: string;
+  prioridade?: boolean;
+  class?: string;
+}
+
+const {
+  slotId,
+  alt,
+  largura,
+  altura,
+  formaMoldura,
+  sizes = "(max-width: 767px) 100vw, 50vw",
+  prioridade = false,
+  class: classe = "",
+} = Astro.props;
+
+const slotConfig = imagens[slotId];
+const textoAlt = alt ?? slotConfig.alt;
+const w = largura ?? slotConfig.largura;
+const h = altura ?? slotConfig.altura;
+const moldura = formaMoldura ?? slotConfig.formaMoldura;
+const ehSvg = slotConfig.arquivo.format === "svg";
+const loading = prioridade ? "eager" : "lazy";
+const decoding = prioridade ? "sync" : "async";
+const fetchpriority = prioridade ? "high" : undefined;
+---
+
+<div class:list={["moldura-imagem", `moldura-${moldura}`, classe]}>
+  {ehSvg ? (
+    <Image
+      src={slotConfig.arquivo}
+      alt={textoAlt}
+      width={w}
+      height={h}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchpriority}
+      class="imagem-conteudo"
+      style={`object-position: ${slotConfig.focoObjeto};`}
+    />
+  ) : (
+    <Picture
+      src={slotConfig.arquivo}
+      alt={textoAlt}
+      width={w}
+      height={h}
+      formats={["avif", "webp"]}
+      sizes={sizes}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchpriority}
+      class="imagem-conteudo"
+      style={`object-position: ${slotConfig.focoObjeto};`}
+    />
+  )}
+</div>
+
+<style>
+  .moldura-imagem {
+    overflow: hidden;
+    background-color: var(--superficie-faixa);
+  }
+
+  .imagem-conteudo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .moldura-arco-180 {
+    border-radius: var(--arco-hero) var(--arco-hero) var(--raio-foto) var(--raio-foto);
+  }
+
+  .moldura-arco-140 {
+    border-radius: var(--arco-retrato) var(--arco-retrato) var(--raio-foto) var(--raio-foto);
+  }
+
+  .moldura-retangular-28 {
+    border-radius: var(--raio-foto);
+  }
+
+  .moldura-retangular-24 {
+    border-radius: var(--raio-cartao);
+  }
+
+  .moldura-topo-cartao {
+    border-radius: var(--raio-cartao) var(--raio-cartao) 0 0;
+  }
+</style>
