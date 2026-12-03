@@ -1,0 +1,38 @@
+---
+/**
+ * Cartão compacto de formação e trajetória (página Sobre).
+ */
+interface Props {
+  titulo: string;
+  texto: string;
+}
+
+const { titulo, texto } = Astro.props;
+---
+
+<article class="cartao-formacao">
+  <h3 class="cartao-formacao-titulo">{titulo}</h3>
+  <p class="cartao-formacao-texto">{texto}</p>
+</article>
+
+<style>
+  .cartao-formacao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-8);
+    padding: var(--espaco-24);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-acordeao);
+    background-color: var(--superficie-cartao);
+  }
+
+  .cartao-formacao-titulo {
+    font-size: var(--tipo-tamanho-22);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .cartao-formacao-texto {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+  }
+</style>

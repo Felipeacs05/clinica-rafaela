@@ -1,0 +1,99 @@
+---
+/**
+ * Botão/Destaque (CTA principal em terracota, formato pílula).
+ * Renderiza <a> quando recebe href ou <button> quando atua como ação/submit.
+ */
+interface Props {
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  compacto?: boolean;
+  larguraTotal?: boolean;
+  dialogoId?: string;
+  externo?: boolean;
+  ariaLabel?: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  href,
+  type = "button",
+  compacto = false,
+  larguraTotal = false,
+  dialogoId,
+  externo = false,
+  ariaLabel,
+  id,
+  class: classe = "",
+} = Astro.props;
+
+const classes = [
+  "botao-destaque",
+  { "botao-compacto": compacto, "botao-largura-total": larguraTotal },
+  classe,
+];
+---
+
+{href ? (
+  <a
+    id={id}
+    href={href}
+    class:list={classes}
+    data-abre-dialogo={dialogoId}
+    aria-label={ariaLabel}
+    target={externo ? "_blank" : undefined}
+    rel={externo ? "noopener noreferrer" : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    class:list={classes}
+    data-abre-dialogo={dialogoId}
+    aria-label={ariaLabel}
+  >
+    <slot />
+  </button>
+)}
+
+<style>
+  .botao-destaque {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-8);
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-16) var(--espaco-24);
+    border-radius: var(--raio-pilula);
+    background-color: var(--acao-fundo);
+    color: var(--acao-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    line-height: var(--entrelinha-corpo);
+    text-align: center;
+    white-space: nowrap;
+    transition:
+      background-color var(--transicao-padrao),
+      transform var(--transicao-padrao);
+  }
+
+  .botao-destaque:hover {
+    background-color: var(--estado-destaque-hover);
+  }
+
+  .botao-destaque:active {
+    background-color: var(--estado-destaque-ativo);
+  }
+
+  .botao-compacto {
+    padding: var(--espaco-10) var(--espaco-20);
+    min-height: 3rem;
+  }
+
+  .botao-largura-total {
+    width: 100%;
+  }
+</style>

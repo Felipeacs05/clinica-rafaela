@@ -1,0 +1,72 @@
+---
+/**
+ * Bloco de seção vertical padronizado com variações de superfície e espaçamento.
+ */
+interface Props {
+  id?: string;
+  superficie?: "pagina" | "faixa" | "branca";
+  espacamento?:
+    "home" | "interna" | "compacta" | "inferior-interna" | "inferior-compacta" | "nenhum";
+  class?: string;
+  ariaLabel?: string;
+  ariaLabelledby?: string;
+}
+
+const {
+  id,
+  superficie = "pagina",
+  espacamento = "interna",
+  class: classe = "",
+  ariaLabel,
+  ariaLabelledby,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={["secao", `secao-sup-${superficie}`, `secao-esp-${espacamento}`, classe]}
+  aria-label={ariaLabel}
+  aria-labelledby={ariaLabelledby}
+>
+  <slot />
+</section>
+
+<style>
+  .secao-sup-pagina {
+    background-color: var(--superficie-pagina);
+  }
+
+  .secao-sup-faixa {
+    background-color: var(--superficie-faixa);
+  }
+
+  .secao-sup-branca {
+    background-color: var(--superficie-cartao);
+  }
+
+  .secao-esp-home {
+    padding-block: var(--espaco-secao-home);
+  }
+
+  .secao-esp-interna {
+    padding-block: var(--espaco-secao-interna);
+  }
+
+  .secao-esp-compacta {
+    padding-block: var(--espaco-secao-compacta);
+  }
+
+  .secao-esp-inferior-interna {
+    padding-top: 0;
+    padding-bottom: var(--espaco-secao-interna);
+  }
+
+  .secao-esp-inferior-compacta {
+    padding-top: 0;
+    padding-bottom: var(--espaco-secao-compacta);
+  }
+
+  .secao-esp-nenhum {
+    padding-block: 0;
+  }
+</style>

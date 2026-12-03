@@ -1,0 +1,89 @@
+---
+/**
+ * Botão/Contorno (ação secundária com borda 1px verde-escuro, formato pílula).
+ * Renderiza <a> quando recebe href ou <button> quando atua como gatilho de ação/diálogo.
+ */
+interface Props {
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  larguraTotal?: boolean;
+  dialogoId?: string;
+  fechaDialogo?: boolean;
+  externo?: boolean;
+  ariaLabel?: string;
+  id?: string;
+  class?: string;
+  dataAcao?: string;
+}
+
+const {
+  href,
+  type = "button",
+  larguraTotal = false,
+  dialogoId,
+  fechaDialogo = false,
+  externo = false,
+  ariaLabel,
+  id,
+  class: classe = "",
+  dataAcao,
+} = Astro.props;
+
+const classes = ["botao-contorno", { "botao-largura-total": larguraTotal }, classe];
+---
+
+{href ? (
+  <a
+    id={id}
+    href={href}
+    class:list={classes}
+    data-abre-dialogo={dialogoId}
+    data-acao={dataAcao}
+    aria-label={ariaLabel}
+    target={externo ? "_blank" : undefined}
+    rel={externo ? "noopener noreferrer" : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    class:list={classes}
+    data-abre-dialogo={dialogoId}
+    data-fecha-dialogo={fechaDialogo ? "" : undefined}
+    data-acao={dataAcao}
+    aria-label={ariaLabel}
+  >
+    <slot />
+  </button>
+)}
+
+<style>
+  .botao-contorno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-8);
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-16) var(--espaco-24);
+    border: var(--borda-espessura) solid var(--acao-contorno-borda);
+    border-radius: var(--raio-pilula);
+    background-color: transparent;
+    color: var(--acao-contorno-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    line-height: var(--entrelinha-corpo);
+    text-align: center;
+    transition: background-color var(--transicao-padrao);
+  }
+
+  .botao-contorno:hover {
+    background-color: var(--estado-contorno-hover);
+  }
+
+  .botao-largura-total {
+    width: 100%;
+  }
+</style>

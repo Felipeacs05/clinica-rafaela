@@ -1,0 +1,47 @@
+---
+/**
+ * Renderiza um ícone do sprite SVG local (src/assets/icones/sprite.svg).
+ * Decorativo por padrão (aria-hidden="true"); recebe titulo quando precisa ser anunciado.
+ */
+export type NomeIcone =
+  | "leaf"
+  | "play"
+  | "check"
+  | "pin"
+  | "message"
+  | "menu"
+  | "wind"
+  | "sprout"
+  | "heart"
+  | "shield"
+  | "briefcase"
+  | "compass";
+
+interface Props {
+  nome: NomeIcone;
+  tamanho?: number;
+  class?: string;
+  titulo?: string;
+}
+
+const { nome, tamanho = 24, class: classe = "", titulo } = Astro.props;
+---
+
+<svg
+  class:list={["icone", classe]}
+  width={tamanho}
+  height={tamanho}
+  aria-hidden={titulo ? undefined : "true"}
+  role={titulo ? "img" : undefined}
+  aria-label={titulo}
+  focusable="false"
+>
+  <use href={`#icone-${nome}`}></use>
+</svg>
+
+<style>
+  .icone {
+    display: inline-block;
+    flex-shrink: 0;
+  }
+</style>

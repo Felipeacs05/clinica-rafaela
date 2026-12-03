@@ -1,0 +1,99 @@
+---
+/**
+ * Checkbox acessível com caixa de 24x24px e área de toque >= 44px.
+ */
+interface Props {
+  id: string;
+  name: string;
+  rotulo: string;
+  obrigatorio?: boolean;
+}
+
+const { id, name, rotulo, obrigatorio = false } = Astro.props;
+const erroId = `${id}-erro`;
+---
+
+<div class="campo-checkbox-grupo">
+  <label for={id} class="campo-checkbox">
+    <input
+      id={id}
+      name={name}
+      type="checkbox"
+      required={obrigatorio}
+      aria-required={obrigatorio ? "true" : undefined}
+      aria-describedby={erroId}
+      class="campo-checkbox-input"
+    />
+    <span class="campo-checkbox-texto">{rotulo}</span>
+  </label>
+  <p id={erroId} class="campo-checkbox-erro" role="alert" hidden></p>
+</div>
+
+<style>
+  .campo-checkbox-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-8);
+  }
+
+  .campo-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaco-12);
+    min-height: var(--alvo-minimo);
+    padding-block: var(--espaco-4);
+    cursor: pointer;
+  }
+
+  .campo-checkbox-input {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.125rem;
+    border: var(--borda-espessura) solid var(--acao-contorno-borda);
+    border-radius: var(--raio-checkbox);
+    background-color: var(--superficie-cartao);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition:
+      background-color var(--transicao-padrao),
+      border-color var(--transicao-padrao);
+  }
+
+  .campo-checkbox-input::after {
+    content: "";
+    width: 0.65rem;
+    height: 0.35rem;
+    border-left: 2px solid var(--texto-sobre-rodape);
+    border-bottom: 2px solid var(--texto-sobre-rodape);
+    transform: rotate(-45deg) translate(1px, -1px) scale(0);
+    transition: transform var(--transicao-padrao);
+  }
+
+  .campo-checkbox-input:checked {
+    background-color: var(--texto-destaque);
+    border-color: var(--texto-destaque);
+  }
+
+  .campo-checkbox-input:checked::after {
+    transform: rotate(-45deg) translate(1px, -1px) scale(1);
+  }
+
+  .campo-checkbox-input[aria-invalid="true"] {
+    border-color: var(--estado-erro-borda);
+  }
+
+  .campo-checkbox-texto {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-principal);
+  }
+
+  .campo-checkbox-erro {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--estado-erro-texto);
+  }
+</style>

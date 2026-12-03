@@ -1,0 +1,86 @@
+---
+/**
+ * Acordeão acessível baseado em <details>/<summary> nativos (progressive enhancement).
+ * Funciona integralmente sem JavaScript; script leve opcional sincroniza aria-expanded.
+ */
+interface Props {
+  pergunta: string;
+  resposta: string;
+  abertoInicial?: boolean;
+}
+
+const { pergunta, resposta, abertoInicial = false } = Astro.props;
+---
+
+<details class="acordeao" open={abertoInicial}>
+  <summary class="acordeao-resumo" aria-expanded={abertoInicial ? "true" : "false"}>
+    <span class="acordeao-pergunta">{pergunta}</span>
+    <span class="acordeao-sinal" aria-hidden="true"></span>
+  </summary>
+  <div class="acordeao-conteudo">
+    <p>{resposta}</p>
+  </div>
+</details>
+
+<style>
+  .acordeao {
+    width: 100%;
+    max-width: var(--acordeao-max);
+    margin-inline: auto;
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-acordeao);
+    background-color: transparent;
+    transition: border-color var(--transicao-padrao);
+  }
+
+  .acordeao:hover {
+    border-color: var(--estado-cartao-hover-borda);
+  }
+
+  .acordeao-resumo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-16);
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-24);
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--raio-acordeao);
+  }
+
+  .acordeao-resumo::-webkit-details-marker {
+    display: none;
+  }
+
+  .acordeao-pergunta {
+    font-family: var(--fonte-texto);
+    font-size: var(--tipo-tamanho-18);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-principal);
+  }
+
+  .acordeao-sinal {
+    flex-shrink: 0;
+    width: 1.5rem;
+    text-align: center;
+    font-size: var(--tipo-tamanho-24);
+    line-height: 1;
+    color: var(--texto-principal);
+  }
+
+  .acordeao-sinal::before {
+    content: "+";
+  }
+
+  .acordeao[open] .acordeao-sinal::before {
+    content: "−";
+  }
+
+  .acordeao-conteudo {
+    padding: 0 var(--espaco-24) var(--espaco-24);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-principal);
+  }
+</style>
