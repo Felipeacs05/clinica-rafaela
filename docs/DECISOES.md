@@ -24,3 +24,9 @@
 
 - **Contexto**: a pasta local `apresentacao-proposta/` contém propostas comerciais privadas fora do código do site.
 - **Decisão**: ignorar `apresentacao-proposta/` no `.gitignore` para não expor documentos comerciais no repositório GitHub.
+
+## ADR-005 — Fontes Self-Hosted e Eixos Variáveis do Fraunces (`SOFT` / `WONK`)
+
+- **Contexto**: o Figma exige `font-variation-settings: "SOFT" 0, "WONK" 1` em todos os títulos com Fraunces, e o projeto proíbe CDNs externos por LGPD.
+- **Decisão**: usar `@fontsource-variable/fraunces` via arquivo `fraunces-latin-full-normal.woff2` (que inclui os eixos `wght`, `opsz`, `SOFT` e `WONK` no subset latino) e `@fontsource-variable/inter` via `inter-latin-wght-normal.woff2`, declarados em `src/styles/fontes.css` com `font-display: swap` e pré-carregados no `LayoutBase.astro`.
+- **Consequências**: fidelidade tipográfica completa em português sem baixar subsets desnecessários (`cyrillic`, `greek`, `vietnamese`).
