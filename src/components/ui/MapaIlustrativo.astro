@@ -1,0 +1,141 @@
+---
+/**
+ * Mapa ilustrativo de quadras gerado a partir de dados (5 colunas × 4 linhas),
+ * reproduzindo exatamente o padrão cromático e cartão central do Figma (seção 5.8).
+ * Zero requisição externa (LGPD).
+ */
+import Icone from "./Icone.astro";
+
+interface Props {
+  cidadeUf: string;
+  statusEndereco: string;
+  legenda: string;
+}
+
+const { cidadeUf, statusEndereco, legenda } = Astro.props;
+
+const QUADRAS_SALVIA = new Set(["0-0", "0-3", "1-2", "2-1", "3-0", "3-3", "4-2"]);
+
+const quadras: Array<{ col: number; lin: number; destaque: boolean }> = [];
+for (let lin = 0; lin < 4; lin++) {
+  for (let col = 0; col < 5; col++) {
+    quadras.push({
+      col,
+      lin,
+      destaque: QUADRAS_SALVIA.has(`${col}-${lin}`),
+    });
+  }
+}
+---
+
+<figure class="mapa-figura">
+  <div class="mapa-quadro" role="img" aria-label={`${cidadeUf} — ${statusEndereco}`}>
+    <div class="mapa-grade" aria-hidden="true">
+      {quadras.map((q) => (
+        <span class:list={["mapa-quadra", { "mapa-quadra-salvia": q.destaque }]} />
+      ))}
+    </div>
+
+    <div class="mapa-cartao">
+      <span class="mapa-pin">
+        <Icone nome="pin" tamanho={32} />
+      </span>
+      <p class="mapa-cidade fonte-titulo">{cidadeUf}</p>
+      <p class="mapa-status">{statusEndereco}</p>
+    </div>
+  </div>
+  <figcaption class="mapa-legenda">{legenda}</figcaption>
+</figure>
+
+<style>
+  .mapa-figura {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+  }
+
+  .mapa-quadro {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 20rem; /* 320px mobile */
+    overflow: hidden;
+    border-radius: var(--raio-foto);
+    background-color: var(--superficie-faixa);
+  }
+
+  .mapa-grade {
+    position: absolute;
+    top: -1.75rem;
+    left: -1.75rem;
+    display: grid;
+    grid-template-columns: repeat(5, 4.375rem);
+    grid-template-rows: repeat(4, 4rem);
+    gap: 1.25rem 1.125rem;
+  }
+
+  .mapa-quadra {
+    display: block;
+    border-radius: var(--raio-quadra);
+    background-color: var(--mapa-quadra-neutra);
+    opacity: 0.45;
+  }
+
+  .mapa-quadra-salvia {
+    background-color: var(--mapa-quadra-destaque);
+  }
+
+  .mapa-cartao {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--espaco-12);
+    width: min(15.625rem, calc(100% - (var(--espaco-24) * 2)));
+    padding: var(--espaco-20);
+    border-radius: var(--raio-aviso);
+    background-color: var(--superficie-pagina);
+  }
+
+  .mapa-pin {
+    display: inline-flex;
+    color: var(--texto-destaque);
+  }
+
+  .mapa-cidade {
+    font-size: var(--tipo-tamanho-22);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-destaque);
+  }
+
+  .mapa-status {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-secundario);
+  }
+
+  .mapa-legenda {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-secundario);
+  }
+
+  @media (min-width: 768px) {
+    .mapa-quadro {
+      height: 27.5rem; /* 440px desktop */
+    }
+
+    .mapa-grade {
+      grid-template-columns: repeat(5, 8rem); /* 128px */
+      grid-template-rows: repeat(4, 5.5rem); /* 88px */
+      gap: 1.375rem 1.5rem; /* passo vertical 110px, horizontal 152px */
+    }
+
+    .mapa-cartao {
+      width: 18.75rem; /* 300px */
+    }
+  }
+</style>
