@@ -1,0 +1,191 @@
+/**
+ * Conteúdo textual completo da página inicial (Home — rota /).
+ * Textos literais preservados da ESPECIFICACAO-FIGMA.md seção 5.1.
+ *
+ * Refs: Figma 3:2 (desktop), 3:13 (mobile) · Pendências P4, P5 · Decisões D1, D5
+ */
+import { z } from "zod";
+import type { NomeIcone } from "@/components/ui/Icone.astro";
+
+const esquemaConteudoHome = z.object({
+  seo: z.object({
+    titulo: z.string().min(1),
+    descricao: z.string().min(1),
+  }),
+  acolhimento: z.object({
+    eyebrowDesktop: z.string().min(1),
+    eyebrowMobile: z.string().min(1),
+    titulo: z.string().min(1),
+    texto: z.string().min(1),
+    ctaPrimario: z.string().min(1),
+    ctaSecundario: z.string().min(1),
+    nota: z.string().min(1),
+    legendaFoto: z.string().min(1),
+  }),
+  confianca: z.object({
+    texto: z.string().min(1),
+  }),
+  temas: z.object({
+    titulo: z.string().min(1),
+    subtitulo: z.string().min(1),
+    textoLinkCartao: z.string().min(1),
+    itens: z
+      .array(
+        z.object({
+          icone: z.string().min(1),
+          titulo: z.string().min(1),
+          descricao: z.string().min(1),
+        })
+      )
+      .length(4),
+  }),
+  primeirosPassos: z.object({
+    titulo: z.string().min(1),
+    itens: z
+      .array(
+        z.object({
+          numero: z.string().min(2),
+          titulo: z.string().min(1),
+          texto: z.string().min(1),
+        })
+      )
+      .length(3),
+  }),
+  apresentacao: z.object({
+    eyebrow: z.string().min(1),
+    titulo: z.string().min(1),
+    paragrafoPrincipal: z.string().min(1),
+    paragrafoApoio: z.string().min(1),
+    botao: z.string().min(1),
+  }),
+  leituras: z.object({
+    titulo: z.string().min(1),
+    texto: z.string().min(1),
+    textoLinkCartao: z.string().min(1),
+    botao: z.string().min(1),
+  }),
+  duvidas: z.object({
+    titulo: z.string().min(1),
+    itens: z
+      .array(
+        z.object({
+          pergunta: z.string().min(1),
+          resposta: z.string().min(1),
+        })
+      )
+      .length(4),
+  }),
+});
+
+export const conteudoHome = esquemaConteudoHome.parse({
+  seo: {
+    // TODO(figma-P10): meta title e description derivados do H1 e subtítulo
+    titulo: "Um espaço seguro para cuidar de você",
+    descricao:
+      "Psicologia em Feira de Santana-BA e atendimento online para adultos. Um espaço de escuta ética, respeito e cuidado.",
+  },
+  acolhimento: {
+    // DECISAO(D5): eyebrow alterna entre desktop e mobile conforme protótipo
+    eyebrowDesktop: "PSICOLOGIA EM FEIRA DE SANTANA • BA",
+    eyebrowMobile: "Psicologia em Feira de Santana-BA",
+    titulo: "Um espaço seguro para cuidar de você",
+    texto:
+      "Não é preciso dar conta de tudo sem apoio. Aqui, você encontra escuta, respeito e tempo para olhar para o que sente.",
+    ctaPrimario: "Agendar primeira conversa",
+    ctaSecundario: "Como funciona",
+    nota: "Presencial em Feira de Santana e online para adultos.",
+    legendaFoto: "Imagem ilustrativa de um espaço de cuidado.",
+  },
+  confianca: {
+    // Espaços duplos ao redor de cada "•" preservados literalmente com white-space: pre-wrap
+    texto: "CRP {crp}  •  Presencial e online  •  Sigilo e ética",
+  },
+  temas: {
+    titulo: "Você não precisa atravessar tudo só.",
+    subtitulo: "Como posso te ajudar",
+    textoLinkCartao: "Conhecer o atendimento ↗",
+    itens: [
+      {
+        icone: "wind" satisfies NomeIcone,
+        titulo: "Ansiedade",
+        descricao: "Quando os pensamentos não desaceleram e fica difícil estar no presente.",
+      },
+      {
+        icone: "heart" satisfies NomeIcone,
+        titulo: "Relacionamentos",
+        descricao: "Para olhar com cuidado para seus vínculos, limites e formas de se relacionar.",
+      },
+      {
+        icone: "sprout" satisfies NomeIcone,
+        titulo: "Luto e mudanças",
+        descricao: "Um espaço para acolher perdas, saudades e os novos caminhos da vida.",
+      },
+      {
+        // TODO(figma-P5): screenshot 165247.png confirma ícone de maleta (briefcase); trocável aqui
+        icone: "briefcase" satisfies NomeIcone,
+        titulo: "Vida e carreira",
+        descricao: "Para conversar sobre escolhas, trabalho e o que faz sentido para você.",
+      },
+    ],
+  },
+  primeirosPassos: {
+    titulo: "Começar pode ser mais simples do que parece.",
+    itens: [
+      {
+        numero: "01",
+        titulo: "Escolha um momento",
+        texto: "Selecione a modalidade e um horário que faça sentido para sua rotina.",
+      },
+      {
+        numero: "02",
+        titulo: "Vamos nos conhecer",
+        texto: "Você pode falar sobre o que te trouxe aqui e perguntar como funciona a terapia.",
+      },
+      {
+        numero: "03",
+        titulo: "Encontre seu ritmo",
+        texto: "Conversamos sobre os próximos encontros, sem obrigação de continuar.",
+      },
+    ],
+  },
+  apresentacao: {
+    eyebrow: "QUEM VAI TE ESCUTAR",
+    titulo: "Escuta atenta, de pessoa para pessoa.",
+    paragrafoPrincipal:
+      "Sou {nome}, psicóloga, CRP {crp}. Este espaço nasce do compromisso com uma escuta respeitosa, que considera sua história e seu jeito de estar no mundo.",
+    paragrafoApoio: "Você não precisa se encaixar em uma expectativa para ser acolhido aqui.",
+    botao: "Conheça a psicóloga",
+  },
+  leituras: {
+    titulo: "Palavras para fazer companhia.",
+    texto: "Reflexões sobre saúde emocional, sem receitas prontas.",
+    textoLinkCartao: "Ler com calma ↗",
+    botao: "Explorar o blog",
+  },
+  duvidas: {
+    titulo: "É natural ter dúvidas.",
+    // TODO(figma-P4) REVISAR-COM-PROFISSIONAL
+    itens: [
+      {
+        pergunta: "Preciso saber o que dizer na primeira sessão?",
+        resposta:
+          "Não. Você pode chegar com dúvidas, silêncios ou sem saber por onde começar. A conversa acontece no seu ritmo.",
+      },
+      {
+        pergunta: "O que eu falar fica em sigilo?",
+        resposta:
+          "O trabalho segue as normas éticas da Psicologia. O sigilo e seus limites são explicados antes do início do acompanhamento.",
+      },
+      {
+        pergunta: "Posso fazer terapia online?",
+        resposta:
+          "O encontro acontece por videochamada, com os mesmos cuidados de privacidade e sigilo. Atendimento online para adultos.",
+      },
+      {
+        pergunta: "Como funcionam valores e frequência?",
+        resposta:
+          "Honorários, frequência e política de cancelamento são combinados antes do início do atendimento.",
+      },
+    ],
+  },
+});
