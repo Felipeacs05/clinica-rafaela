@@ -1,0 +1,189 @@
+/**
+ * Design Tokens — Clínica Rafaela Amorim.
+ * Única fonte de valores hexadecimais, tipografia, espaçamentos, raios e estados.
+ * Componentes e páginas consomem exclusivamente os aliases semânticos e tokens abaixo.
+ *
+ * Refs: ESPECIFICACAO-FIGMA.md seção 1 e seção 3 · Pendências P6, P11
+ */
+
+@layer tokens, reset, base, components, utilities;
+
+@layer tokens {
+  :root {
+    /* =====================================================================
+       1. Cores primitivas (espelham as variáveis cor/* do Figma)
+       ===================================================================== */
+    --cor-creme: #faf7f2;
+    --cor-branco: #fff;
+    --cor-grafite: #3a3a3a;
+    --cor-secundario: #60645d;
+    --cor-verde-escuro: #435b4a;
+    --cor-verde-claro: #e8ede5;
+    --cor-terracota: #c98b6b;
+    --cor-tinta-botao: #231f1d;
+    --cor-borda: #dadbd1;
+    --cor-argila-clara: #f1e0d5;
+    --cor-salvia: #8fa88f;
+
+    /* TODO(figma-P6): cor semântica de erro e backdrop de diálogo não presentes no Figma */
+    --cor-erro: #9a3b2e;
+    --cor-backdrop: rgb(35 31 29 / 45%);
+
+    /* =====================================================================
+       2. Aliases semânticos (únicos tokens usados em componentes e páginas)
+       ===================================================================== */
+    --superficie-pagina: var(--cor-creme);
+    --superficie-cartao: var(--cor-branco);
+    --superficie-faixa: var(--cor-verde-claro);
+    --superficie-rodape: var(--cor-verde-escuro);
+    --superficie-painel: var(--cor-argila-clara);
+    --texto-principal: var(--cor-grafite);
+    --texto-secundario: var(--cor-secundario);
+    --texto-destaque: var(--cor-verde-escuro);
+    --texto-sobre-rodape: var(--cor-creme);
+    --acao-fundo: var(--cor-terracota);
+    --acao-texto: var(--cor-tinta-botao);
+    --acao-contorno-borda: var(--cor-verde-escuro);
+    --acao-contorno-texto: var(--cor-grafite);
+    --borda-padrao: var(--cor-borda);
+    --mapa-quadra-destaque: var(--cor-salvia);
+    --mapa-quadra-neutra: var(--cor-borda);
+
+    /* =====================================================================
+       3. Estados interativos e acessibilidade (P6)
+       ===================================================================== */
+    --estado-foco-cor: var(--cor-verde-escuro);
+    --estado-foco-largura: 2px;
+    --estado-foco-deslocamento: 2px;
+    --estado-destaque-hover: color-mix(in srgb, var(--acao-fundo) 88%, var(--acao-texto));
+    --estado-destaque-ativo: color-mix(in srgb, var(--acao-fundo) 80%, var(--acao-texto));
+    --estado-contorno-hover: var(--superficie-faixa);
+    --estado-cartao-hover-borda: color-mix(in srgb, var(--borda-padrao) 60%, var(--texto-destaque));
+    --estado-cartao-hover-fundo: var(--superficie-faixa);
+    --estado-desabilitado-opacidade: 0.55;
+    --estado-erro-texto: var(--cor-erro);
+    --estado-erro-borda: var(--cor-erro);
+    --estado-erro-fundo: color-mix(in srgb, var(--cor-erro) 7%, var(--superficie-cartao));
+
+    /* Item de navegação ativo: mantido neutro conforme Figma; pronto para customização */
+    --nav-ativo-cor: inherit;
+    --nav-ativo-decoracao: none;
+    --transicao-padrao: 180ms ease;
+
+    /* =====================================================================
+       4. Tipografia (famílias, pesos, escala exata e escala fluida P11)
+       ===================================================================== */
+    --fonte-titulo: "Fraunces Variable", "Fraunces", georgia, serif;
+    --fonte-texto: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+    --peso-regular: 400;
+    --peso-medio: 500;
+    --tipo-tamanho-16: 1rem;
+    --tipo-tamanho-18: 1.125rem;
+    --tipo-tamanho-20: 1.25rem;
+    --tipo-tamanho-22: 1.375rem;
+    --tipo-tamanho-24: 1.5rem;
+    --tipo-tamanho-25: 1.5625rem;
+    --tipo-tamanho-26: 1.625rem;
+    --tipo-tamanho-28: 1.75rem;
+    --tipo-tamanho-30: 1.875rem;
+    --tipo-tamanho-32: 2rem;
+    --tipo-tamanho-34: 2.125rem;
+    --tipo-tamanho-36: 2.25rem;
+    --tipo-tamanho-38: 2.375rem;
+    --tipo-tamanho-40: 2.5rem;
+    --tipo-tamanho-44: 2.75rem;
+    --tipo-tamanho-48: 3rem;
+    --tipo-tamanho-60: 3.75rem;
+    --tipo-tamanho-68: 4.25rem;
+
+    /* TODO(figma-P11): escala fluida clamp() entre 390px (mobile) e 1440px (desktop) */
+    --tipo-hero: clamp(2.625rem, 2.02rem + 2.48vw, 4.25rem);
+    --tipo-h1: clamp(2.625rem, 2.21rem + 1.71vw, 3.75rem);
+    --tipo-h2: clamp(2.125rem, 1.89rem + 0.95vw, 2.75rem);
+    --tipo-h2-convite: clamp(2.125rem, 1.8rem + 1.33vw, 3rem);
+    --tipo-h2-acolhido: clamp(1.875rem, 1.74rem + 0.57vw, 2.25rem);
+    --tipo-h2-artigo: clamp(1.75rem, 1.66rem + 0.38vw, 2rem);
+    --tipo-lembrete: clamp(1.75rem, 1.61rem + 0.57vw, 2.125rem);
+    --entrelinha-titulo-home: 1.15;
+    --entrelinha-titulo: 1.18;
+    --entrelinha-cartao: 1.55;
+    --entrelinha-corpo: 1.6;
+    --entrelinha-leitura: 1.7;
+
+    /* =====================================================================
+       5. Espaçamentos, larguras, breakpoints e raios
+       ===================================================================== */
+    --bp-tablet: 768px;
+    --bp-desktop: 1024px;
+    --bp-largo: 1200px;
+    --container-max: 75rem; /* 1200px */
+    --leitura-max: 47.5rem; /* 760px */
+    --acordeao-max: 52.5rem; /* 840px */
+    --caixa-confirmacao-max: 45rem; /* 720px */
+    --dialogo-max: 21.375rem; /* 342px */
+    --gutter-pagina: 1.5rem; /* 24px mobile */
+    --altura-cabecalho: 5rem; /* 80px mobile */
+    --espaco-2: 0.125rem;
+    --espaco-4: 0.25rem;
+    --espaco-8: 0.5rem;
+    --espaco-10: 0.625rem;
+    --espaco-12: 0.75rem;
+    --espaco-14: 0.875rem;
+    --espaco-16: 1rem;
+    --espaco-20: 1.25rem;
+    --espaco-24: 1.5rem;
+    --espaco-28: 1.75rem;
+    --espaco-32: 2rem;
+    --espaco-40: 2.5rem;
+    --espaco-48: 3rem;
+    --espaco-56: 3.5rem;
+    --espaco-64: 4rem;
+    --espaco-72: 4.5rem;
+    --espaco-80: 5rem;
+    --espaco-88: 5.5rem;
+    --espaco-96: 6rem;
+    --espaco-secao-home: 3.5rem;
+    --espaco-secao-interna: 3.25rem;
+    --espaco-secao-compacta: 3rem;
+    --raio-checkbox: 0.375rem; /* 6px */
+    --raio-quadra: 0.625rem; /* 10px */
+    --raio-input: 0.75rem; /* 12px */
+    --raio-acordeao: 1.125rem; /* 18px */
+    --raio-aviso: 1.25rem; /* 20px */
+    --raio-cartao: 1.5rem; /* 24px */
+    --raio-foto: 1.75rem; /* 28px */
+    --raio-pilula: 6.25rem; /* 100px */
+    --arco-hero: 7.5rem; /* 120px mobile -> 180px desktop */
+    --arco-retrato: 6.25rem; /* 100px mobile -> 140px desktop */
+    --borda-espessura: 1px;
+    --alvo-minimo: 2.75rem; /* 44px WCAG 2.2 AA */
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --gutter-pagina: 3rem; /* 48px tablet */
+      --espaco-secao-home: 4.5rem;
+      --espaco-secao-interna: 4rem;
+      --espaco-secao-compacta: 3.5rem;
+      --arco-hero: 9.5rem;
+      --arco-retrato: 7.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --altura-cabecalho: 6rem; /* 96px desktop */
+      --espaco-secao-home: 5.5rem; /* 88px */
+      --espaco-secao-interna: 5rem; /* 80px */
+      --espaco-secao-compacta: 4rem; /* 64px */
+      --arco-hero: 11.25rem; /* 180px */
+      --arco-retrato: 8.75rem; /* 140px */
+    }
+  }
+
+  @media (min-width: 1200px) {
+    :root {
+      --gutter-pagina: 7.5rem; /* 120px desktop largo */
+    }
+  }
+}
