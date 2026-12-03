@@ -1,0 +1,145 @@
+---
+/**
+ * Layout base compartilhado por todas as páginas do site.
+ * Carrega tokens, fontes self-hosted (com preload dos woff2 latinos), SEO, skip-link,
+ * cabeçalho, menu mobile, rodapé, faixa de convite opcional, aviso de cookies,
+ * WhatsApp flutuante (conforme rota) e os 4 diálogos globais.
+ */
+import "@/styles/tokens.css";
+import "@/styles/fontes.css";
+import "@/styles/base.css";
+import "@/styles/utilitarios.css";
+
+import frauncesWoff2 from "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url";
+import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import spriteSvg from "@/assets/icones/sprite.svg?raw";
+import AvisoCookies from "@/components/layout/AvisoCookies.astro";
+import Cabecalho from "@/components/layout/Cabecalho.astro";
+import MenuMobile from "@/components/layout/MenuMobile.astro";
+import Rodape from "@/components/layout/Rodape.astro";
+import SecaoConvite from "@/components/layout/SecaoConvite.astro";
+import WhatsAppFlutuante from "@/components/layout/WhatsAppFlutuante.astro";
+import Dialogo from "@/components/ui/Dialogo.astro";
+import { clinica, modo } from "@/config/site";
+import { conteudoDialogos } from "@/content/paginas/dialogos";
+import { conteudoGlobal } from "@/content/paginas/global";
+import { montarSeo } from "@/lib/seo";
+import { interpolar } from "@/lib/texto";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  noindex?: boolean;
+  tituloExato?: boolean;
+  mostrarConvite?: boolean;
+}
+
+const {
+  titulo,
+  descricao,
+  noindex = false,
+  tituloExato = false,
+  mostrarConvite = true,
+} = Astro.props;
+
+const caminhoAtual = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const seo = montarSeo({
+  titulo,
+  descricao,
+  caminho: caminhoAtual,
+  noindex,
+  tituloExato,
+});
+
+const exibirWhatsAppFlutuante = modo.floatingWhatsAppEm.includes(caminhoAtual);
+
+const paragrafosPrivacidade = (
+  modo.demonstracao
+    ? conteudoDialogos.privacidade.paragrafosDemo
+    : conteudoDialogos.privacidade.paragrafosProducao
+).map((p) => interpolar(p, clinica));
+
+const paragrafosVideo = conteudoDialogos.video.paragrafos.map((p) => interpolar(p, clinica));
+const paragrafosWhatsApp = conteudoDialogos.whatsapp.paragrafos.map((p) => interpolar(p, clinica));
+const paragrafosComoChegar = conteudoDialogos.comoChegar.paragrafos.map((p) =>
+  interpolar(p, clinica)
+);
+---
+
+<!doctype html>
+<html lang={seo.idioma}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seo.tituloCompleto}</title>
+    <meta name="description" content={seo.descricao} />
+    <meta name="robots" content={seo.robots} />
+    <meta name="theme-color" content={seo.corTema} />
+    <link rel="canonical" href={seo.canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesWoff2} crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={seo.tituloCompleto} />
+    <meta property="og:description" content={seo.descricao} />
+    <meta property="og:url" content={seo.canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={seo.tituloCompleto} />
+    <meta name="twitter:description" content={seo.descricao} />
+  </head>
+
+  <body>
+    <Fragment set:html={spriteSvg} />
+
+    <a href="#conteudo-principal" class="skip-link">
+      {conteudoGlobal.skipLink}
+    </a>
+
+    <Cabecalho caminhoAtual={caminhoAtual} />
+    <MenuMobile />
+
+    <main id="conteudo-principal" tabindex="-1">
+      <slot />
+      {mostrarConvite && <SecaoConvite />}
+    </main>
+
+    <Rodape />
+    <AvisoCookies />
+    {exibirWhatsAppFlutuante && <WhatsAppFlutuante />}
+
+    <Dialogo
+      id={conteudoDialogos.privacidade.id}
+      titulo={conteudoDialogos.privacidade.titulo}
+      paragrafos={paragrafosPrivacidade}
+      textoBotaoFechar={conteudoDialogos.botaoFechar}
+    />
+    <Dialogo
+      id={conteudoDialogos.video.id}
+      titulo={conteudoDialogos.video.titulo}
+      paragrafos={paragrafosVideo}
+      textoBotaoFechar={conteudoDialogos.botaoFechar}
+    />
+    <Dialogo
+      id={conteudoDialogos.whatsapp.id}
+      titulo={conteudoDialogos.whatsapp.titulo}
+      paragrafos={paragrafosWhatsApp}
+      textoBotaoFechar={conteudoDialogos.botaoFechar}
+    />
+    <Dialogo
+      id={conteudoDialogos.comoChegar.id}
+      titulo={conteudoDialogos.comoChegar.titulo}
+      paragrafos={paragrafosComoChegar}
+      textoBotaoFechar={conteudoDialogos.botaoFechar}
+    />
+
+    <script>
+      import "@/scripts/dialogos";
+      import "@/scripts/menu-mobile";
+      import "@/scripts/cookies";
+      import "@/scripts/acordeao";
+    </script>
+  </body>
+</html>

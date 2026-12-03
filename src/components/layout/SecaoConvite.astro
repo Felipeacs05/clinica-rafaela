@@ -1,0 +1,51 @@
+---
+/**
+ * Faixa "Convite" reutilizada ao final de Home, Sobre, Atendimento, Blog, Artigo e Contato.
+ * NÃO exibida em Agendamento nem Confirmação.
+ */
+import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
+import Container from "@/components/ui/Container.astro";
+import Secao from "@/components/ui/Secao.astro";
+import { rotas } from "@/config/site";
+import { conteudoGlobal } from "@/content/paginas/global";
+---
+
+<Secao superficie="faixa" espacamento="interna" ariaLabelledby="convite-titulo">
+  <Container class="convite-interno">
+    <h2 id="convite-titulo" class="convite-titulo">
+      {conteudoGlobal.convite.titulo}
+    </h2>
+    <p class="convite-texto">{conteudoGlobal.convite.texto}</p>
+    <div class="convite-acao">
+      <BotaoDestaque href={rotas.agendamento}>{conteudoGlobal.convite.botao}</BotaoDestaque>
+    </div>
+  </Container>
+</Secao>
+
+<style>
+  .convite-interno {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--espaco-24);
+  }
+
+  .convite-titulo {
+    font-size: var(--tipo-h2-convite);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-destaque);
+  }
+
+  .convite-texto {
+    max-width: 40rem;
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-principal);
+  }
+
+  .convite-acao {
+    display: flex;
+    justify-content: center;
+  }
+</style>

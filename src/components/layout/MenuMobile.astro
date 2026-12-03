@@ -1,0 +1,108 @@
+---
+/**
+ * Menu mobile modal (<dialog>) com título "Explore com calma" e os 7 botões contorno
+ * definidos em src/config/navegacao.ts.
+ */
+import BotaoContorno from "@/components/ui/BotaoContorno.astro";
+import { navegacao } from "@/config/navegacao";
+import { clinica, modo } from "@/config/site";
+import { conteudoGlobal } from "@/content/paginas/global";
+import { construirUrlWhatsApp } from "@/lib/whatsapp";
+
+const urlWhatsApp = construirUrlWhatsApp(clinica, modo);
+---
+
+<dialog id="menu-mobile" class="menu-mobile" aria-labelledby="menu-mobile-titulo" aria-modal="true">
+  <div class="menu-mobile-painel">
+    <div class="menu-mobile-topo">
+      <h2 id="menu-mobile-titulo" class="menu-mobile-titulo">
+        {navegacao.menuMobile.titulo}
+      </h2>
+      <button
+        type="button"
+        class="menu-mobile-fechar"
+        data-fecha-menu-mobile
+        aria-label={conteudoGlobal.cabecalho.fecharMenu}
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <nav aria-label={conteudoGlobal.cabecalho.ariaNav}>
+      <ul class="menu-mobile-lista">
+        {navegacao.menuMobile.itens.map((item) => {
+          const ehWhatsAppProducao = item.tipo === "dialogo" && Boolean(urlWhatsApp);
+          return (
+            <li>
+              <BotaoContorno
+                href={ehWhatsAppProducao ? (urlWhatsApp ?? item.href) : item.href}
+                dialogoId={
+                  item.tipo === "dialogo" && !ehWhatsAppProducao ? item.dialogoId : undefined
+                }
+                externo={ehWhatsAppProducao}
+                larguraTotal
+              >
+                {item.rotulo}
+              </BotaoContorno>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<style>
+  .menu-mobile {
+    width: min(var(--dialogo-max), calc(100vw - (var(--espaco-24) * 2)));
+    max-height: calc(100dvh - (var(--espaco-24) * 2));
+    margin: auto;
+    padding: 0;
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-aviso);
+    background-color: var(--superficie-pagina);
+    color: var(--texto-principal);
+    overflow-y: auto;
+  }
+
+  .menu-mobile::backdrop {
+    background-color: var(--cor-backdrop);
+  }
+
+  .menu-mobile-painel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-24);
+    padding: var(--espaco-28);
+  }
+
+  .menu-mobile-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-12);
+  }
+
+  .menu-mobile-titulo {
+    font-size: var(--tipo-tamanho-28);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .menu-mobile-fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--alvo-minimo);
+    min-height: var(--alvo-minimo);
+    border-radius: var(--raio-pilula);
+    font-size: var(--tipo-tamanho-28);
+    line-height: 1;
+    color: var(--texto-principal);
+  }
+
+  .menu-mobile-lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-20);
+  }
+</style>

@@ -1,0 +1,239 @@
+---
+/**
+ * Cabeçalho global sticky (96px desktop / 80px mobile).
+ * Em < 1024px oculta a linha de assinatura e exibe botão Agendar compacto + hambúrguer.
+ * Inclui fallback <noscript> para navegação sem JavaScript.
+ */
+import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
+import Container from "@/components/ui/Container.astro";
+import Icone from "@/components/ui/Icone.astro";
+import { navegacao } from "@/config/navegacao";
+import { clinica, rotas } from "@/config/site";
+import { conteudoGlobal } from "@/content/paginas/global";
+
+interface Props {
+  caminhoAtual: string;
+}
+
+const { caminhoAtual } = Astro.props;
+
+function ehRotaAtual(href: string): boolean {
+  const atual = caminhoAtual === "/" ? "/" : caminhoAtual.replace(/\/+$/, "");
+  if (href === "/") return atual === "/";
+  return atual === href || atual.startsWith(`${href}/`);
+}
+---
+
+<header class="cabecalho">
+  <Container class="cabecalho-interno">
+    <a href={rotas.inicio} class="marca">
+      <span class="marca-icone">
+        <Icone nome="leaf" tamanho={28} />
+      </span>
+      <span class="marca-textos">
+        <span class="marca-nome fonte-titulo">{clinica.nome}</span>
+        <span class="marca-assinatura">{clinica.assinatura}</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={conteudoGlobal.cabecalho.ariaNav}>
+      <ul class="nav-lista">
+        {navegacao.principal.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav-link"
+              aria-current={ehRotaAtual(item.href) ? "page" : undefined}
+            >
+              {item.rotulo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="cabecalho-acoes">
+      <div class="cta-desktop">
+        <BotaoDestaque href={navegacao.ctaCabecalho.href}>
+          {navegacao.ctaCabecalho.rotulo}
+        </BotaoDestaque>
+      </div>
+      <div class="cta-mobile">
+        <BotaoDestaque href={navegacao.ctaCabecalho.href} compacto>
+          {navegacao.ctaCabecalho.rotulo}
+        </BotaoDestaque>
+      </div>
+      <button
+        type="button"
+        id="botao-menu-mobile"
+        class="botao-hamburguer"
+        aria-label={conteudoGlobal.cabecalho.abrirMenu}
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+      >
+        <Icone nome="menu" tamanho={24} />
+      </button>
+    </div>
+  </Container>
+
+  <noscript>
+    <nav class="nav-noscript" aria-label={conteudoGlobal.cabecalho.ariaNav}>
+      <Container>
+        <ul class="nav-noscript-lista">
+          {navegacao.principal.map((item) => (
+            <li>
+              <a href={item.href} aria-current={ehRotaAtual(item.href) ? "page" : undefined}>
+                {item.rotulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </nav>
+  </noscript>
+</header>
+
+<style>
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--superficie-pagina);
+    border-bottom: var(--borda-espessura) solid var(--borda-padrao);
+  }
+
+  .cabecalho-interno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-16);
+    min-height: var(--altura-cabecalho);
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-10);
+    min-height: var(--alvo-minimo);
+    color: var(--texto-destaque);
+    flex-shrink: 0;
+  }
+
+  .marca-icone {
+    display: inline-flex;
+    align-items: center;
+    color: var(--texto-destaque);
+  }
+
+  .marca-textos {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .marca-nome {
+    font-size: var(--tipo-tamanho-25);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-destaque);
+  }
+
+  .marca-assinatura {
+    display: none;
+    font-family: var(--fonte-texto);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-destaque);
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .cabecalho-acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-8);
+    flex-shrink: 0;
+  }
+
+  .cta-desktop {
+    display: none;
+  }
+
+  .cta-mobile {
+    display: flex;
+  }
+
+  .botao-hamburguer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--alvo-minimo);
+    min-height: var(--alvo-minimo);
+    border-radius: var(--raio-input);
+    color: var(--texto-principal);
+  }
+
+  .nav-noscript {
+    border-top: var(--borda-espessura) solid var(--borda-padrao);
+    padding-block: var(--espaco-8);
+  }
+
+  .nav-noscript-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-16);
+  }
+
+  @media (min-width: 1024px) {
+    .marca {
+      margin-right: auto;
+    }
+
+    .marca-assinatura {
+      display: block;
+    }
+
+    .nav-desktop {
+      display: block;
+    }
+
+    .nav-lista {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-32);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--alvo-minimo);
+      font-size: var(--tipo-tamanho-16);
+      line-height: var(--entrelinha-corpo);
+      color: var(--texto-principal);
+      transition: color var(--transicao-padrao);
+    }
+
+    .nav-link:hover {
+      color: var(--texto-destaque);
+    }
+
+    .nav-link[aria-current="page"] {
+      color: var(--nav-ativo-cor);
+      text-decoration: var(--nav-ativo-decoracao);
+    }
+
+    .cabecalho-acoes {
+      margin-left: var(--espaco-32);
+    }
+
+    .cta-desktop {
+      display: flex;
+    }
+
+    .cta-mobile,
+    .botao-hamburguer,
+    .nav-noscript {
+      display: none;
+    }
+  }
+</style>
