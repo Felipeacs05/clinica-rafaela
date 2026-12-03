@@ -1,0 +1,26 @@
+# Dependências e builds
+node_modules/
+dist/
+.astro/
+
+# Logs e ambiente
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# Relatórios e artefatos de teste
+playwright-report/
+test-results/
+.lighthouseci/
+relatorios/
+coverage/
+
+# Documentos comerciais fora do escopo do site
+apresentacao-proposta/
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
