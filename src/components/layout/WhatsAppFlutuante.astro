@@ -1,0 +1,96 @@
+---
+/**
+ * Botão flutuante de WhatsApp.
+ * Exibido somente nas rotas configuradas em modo.floatingWhatsAppEm (padrão: ["/contato"]).
+ * Desktop: pílula 170x57 com ícone + rótulo; Mobile: círculo 56x56 só com ícone.
+ * Ocultado em telas < 768px enquanto o aviso de cookies estiver visível.
+ */
+import Icone from "@/components/ui/Icone.astro";
+import { clinica, modo } from "@/config/site";
+import { conteudoDialogos } from "@/content/paginas/dialogos";
+import { conteudoGlobal } from "@/content/paginas/global";
+import { construirUrlWhatsApp } from "@/lib/whatsapp";
+
+const urlWhatsApp = construirUrlWhatsApp(clinica, modo);
+---
+
+{urlWhatsApp ? (
+  <a
+    href={urlWhatsApp}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-flutuante"
+    aria-label={conteudoGlobal.whatsappFlutuante.ariaLabel}
+  >
+    <Icone nome="message" tamanho={24} />
+    <span class="whatsapp-flutuante-texto">{conteudoGlobal.whatsappFlutuante.rotulo}</span>
+  </a>
+) : (
+  <button
+    type="button"
+    class="whatsapp-flutuante"
+    data-abre-dialogo={conteudoDialogos.whatsapp.id}
+    aria-label={conteudoGlobal.whatsappFlutuante.ariaLabel}
+  >
+    <Icone nome="message" tamanho={24} />
+    <span class="whatsapp-flutuante-texto">{conteudoGlobal.whatsappFlutuante.rotulo}</span>
+  </button>
+)}
+
+<style>
+  .whatsapp-flutuante {
+    position: fixed;
+    right: var(--espaco-24);
+    bottom: var(--espaco-24);
+    z-index: 150;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-10);
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: var(--espaco-16);
+    border-radius: var(--raio-pilula);
+    background-color: var(--superficie-rodape);
+    color: var(--texto-sobre-rodape);
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    transition: opacity var(--transicao-padrao);
+  }
+
+  .whatsapp-flutuante:hover {
+    opacity: 0.92;
+  }
+
+  .whatsapp-flutuante-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767px) {
+    :global(body.cookies-visivel) .whatsapp-flutuante {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .whatsapp-flutuante {
+      width: auto;
+      min-width: 10.625rem;
+      height: 3.5625rem;
+      padding: var(--espaco-16) var(--espaco-24);
+    }
+
+    .whatsapp-flutuante-texto {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+  }
+</style>

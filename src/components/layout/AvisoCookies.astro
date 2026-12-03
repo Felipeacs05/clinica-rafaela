@@ -1,0 +1,72 @@
+---
+/**
+ * Aviso de cookies (LGPD). Exibido via script na primeira visita até escolha do usuário.
+ * Nenhum script ou cookie opcional é carregado antes do aceite explícito.
+ */
+import BotaoContorno from "@/components/ui/BotaoContorno.astro";
+import { conteudoGlobal } from "@/content/paginas/global";
+---
+
+<aside id="aviso-cookies" class="aviso-cookies" aria-labelledby="aviso-cookies-titulo" hidden>
+  <h2 id="aviso-cookies-titulo" class="aviso-cookies-titulo">
+    {conteudoGlobal.cookies.titulo}
+  </h2>
+  <p class="aviso-cookies-texto">{conteudoGlobal.cookies.texto}</p>
+  <div class="aviso-cookies-acoes">
+    <BotaoContorno dataAcao="recusar-cookies">{conteudoGlobal.cookies.recusar}</BotaoContorno>
+    <BotaoContorno dataAcao="aceitar-cookies">{conteudoGlobal.cookies.aceitar}</BotaoContorno>
+  </div>
+</aside>
+
+<style>
+  .aviso-cookies {
+    position: fixed;
+    left: var(--espaco-24);
+    right: var(--espaco-24);
+    bottom: var(--espaco-24);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+    padding: var(--espaco-24);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-aviso);
+    background-color: var(--superficie-cartao);
+    color: var(--texto-principal);
+  }
+
+  .aviso-cookies[hidden] {
+    display: none;
+  }
+
+  .aviso-cookies-titulo {
+    font-size: var(--tipo-tamanho-22);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .aviso-cookies-texto {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+  }
+
+  .aviso-cookies-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+    padding-top: var(--espaco-4);
+  }
+
+  @media (min-width: 768px) {
+    .aviso-cookies-acoes {
+      flex-flow: row wrap;
+    }
+  }
+
+  @media (min-width: 820px) {
+    .aviso-cookies {
+      left: var(--espaco-32);
+      right: auto;
+      width: min(46.875rem, calc(100vw - (var(--espaco-32) * 2)));
+    }
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+/**
+ * Rodapé global presente em todas as páginas.
+ * Contém 3 colunas (identificação, endereço/horários, canais), gatilho de privacidade,
+ * aviso de emergência (192/188) e copyright.
+ */
+import Container from "@/components/ui/Container.astro";
+import { clinica, modo, rotas } from "@/config/site";
+import { conteudoDialogos } from "@/content/paginas/dialogos";
+import { conteudoGlobal } from "@/content/paginas/global";
+import { interpolar } from "@/lib/texto";
+import { construirUrlWhatsApp } from "@/lib/whatsapp";
+
+const urlWhatsApp = construirUrlWhatsApp(clinica, modo);
+const rodape = conteudoGlobal.rodape;
+---
+
+<footer class="rodape">
+  <Container class="rodape-interno">
+    <div class="rodape-colunas">
+      <div class="rodape-coluna">
+        <p class="rodape-marca fonte-titulo">{clinica.nome}</p>
+        <p class="rodape-linha">{interpolar(rodape.identificacaoLinha1, clinica)}</p>
+        <p class="rodape-linha">{rodape.identificacaoLinha2}</p>
+      </div>
+
+      <div class="rodape-coluna">
+        <h2 class="rodape-subtitulo">{interpolar(rodape.ondeQuandoTitulo, clinica)}</h2>
+        <p class="rodape-linha">{interpolar(rodape.ondeQuandoEndereco, clinica)}</p>
+        <p class="rodape-linha">{rodape.ondeQuandoHoraMarcada}</p>
+        <p class="rodape-linha">{clinica.diasHorarios}</p>
+      </div>
+
+      <div class="rodape-coluna">
+        {urlWhatsApp ? (
+          <a
+            href={urlWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rodape-acao-titulo fonte-titulo"
+          >
+            {rodape.faleComigoBotao}
+          </a>
+        ) : (
+          <button
+            type="button"
+            class="rodape-acao-titulo fonte-titulo"
+            data-abre-dialogo={conteudoDialogos.whatsapp.id}
+          >
+            {rodape.faleComigoBotao}
+          </button>
+        )}
+        <p class="rodape-linha">{clinica.whatsappExibicao}</p>
+        {!modo.demonstracao && clinica.emailReal ? (
+          <a href={`mailto:${clinica.emailReal}`} class="rodape-link-email">
+            {clinica.emailReal}
+          </a>
+        ) : (
+          <p class="rodape-linha">{clinica.emailExibicao}</p>
+        )}
+      </div>
+    </div>
+
+    <div class="rodape-privacidade">
+      <a
+        href={`${rotas.contato}#canais`}
+        class="rodape-botao-texto"
+        data-abre-dialogo={conteudoDialogos.privacidade.id}
+      >
+        {rodape.privacidadeBotao}
+      </a>
+    </div>
+
+    <p class="rodape-emergencia">{rodape.emergencia}</p>
+
+    <p class="rodape-copyright">{interpolar(rodape.copyright, clinica)}</p>
+  </Container>
+</footer>
+
+<style>
+  .rodape {
+    background-color: var(--superficie-rodape);
+    color: var(--texto-sobre-rodape);
+    padding-block: var(--espaco-secao-compacta);
+  }
+
+  .rodape-interno {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-32);
+  }
+
+  .rodape-colunas {
+    display: grid;
+    gap: var(--espaco-28);
+  }
+
+  @media (min-width: 1024px) {
+    .rodape-colunas {
+      grid-template-columns: 420fr 330fr 300fr;
+      gap: var(--espaco-48);
+    }
+  }
+
+  .rodape-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-8);
+    align-items: flex-start;
+  }
+
+  .rodape-marca {
+    font-size: var(--tipo-tamanho-32);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-sobre-rodape);
+    margin-bottom: var(--espaco-4);
+  }
+
+  .rodape-subtitulo {
+    font-size: var(--tipo-tamanho-20);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-sobre-rodape);
+    margin-bottom: var(--espaco-4);
+  }
+
+  .rodape-acao-titulo {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    font-size: var(--tipo-tamanho-20);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-sobre-rodape);
+    text-align: left;
+  }
+
+  .rodape-linha,
+  .rodape-link-email,
+  .rodape-emergencia,
+  .rodape-copyright {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-sobre-rodape);
+  }
+
+  .rodape-link-email {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .rodape-privacidade {
+    display: flex;
+  }
+
+  .rodape-botao-texto {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-sobre-rodape);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--transicao-padrao);
+  }
+
+  .rodape-botao-texto:hover {
+    text-decoration-color: var(--texto-sobre-rodape);
+  }
+
+  .rodape :focus-visible {
+    outline-color: var(--texto-sobre-rodape);
+  }
+</style>
