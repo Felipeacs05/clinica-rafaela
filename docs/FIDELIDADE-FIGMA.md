@@ -7,3 +7,4 @@
 | Home (S1–S8)      | `3:2` (desktop), `3:13` (mobile)            | `src/pages/index.astro`, `src/content/paginas/home.ts`    | Concluído | D1/D2/D5 e P4/P5 aplicados; placeholders SVG (`IMAGENS-REAIS`) |
 
 | Sobre (S1–S5) | `3:24` (desktop), `3:32` (mobile) | `src/pages/sobre.astro`, `VideoApresentacao.astro` | Concluído | Painel `#f1e0d5`, arco `140px`, vídeo sob demanda (`VIDEO-REAL`) |
+| Atendimento (S1–S5) | `3:40` (desktop), `3:48` (mobile) | `src/pages/atendimento.astro`, `src/content/paginas/atendimento.ts` | Concluído | Grade 2×2 de modalidades + etapas 01–03 + cuidados |
