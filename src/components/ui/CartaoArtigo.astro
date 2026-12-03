@@ -1,0 +1,98 @@
+---
+/**
+ * Cartão de artigo usado na Home (Leituras), na listagem do Blog e em Relacionados.
+ * A imagem sempre preenche 100% da largura do cartão (DECISAO D4 / P9).
+ */
+import type { SlotImagemId } from "@/config/imagens";
+import ImagemResponsiva from "./ImagemResponsiva.astro";
+
+interface Props {
+  href: string;
+  imagem: SlotImagemId;
+  categoriaTempo: string;
+  titulo: string;
+  descricao: string;
+  textoLink: string;
+  largo?: boolean;
+}
+
+const { href, imagem, categoriaTempo, titulo, descricao, textoLink, largo = false } = Astro.props;
+---
+
+<a href={href} class:list={["cartao-artigo", { "cartao-artigo-largo": largo }]}>
+  <ImagemResponsiva
+    slotId={imagem}
+    largura={largo ? 588 : 384}
+    altura={228}
+    formaMoldura="topo-cartao"
+    sizes={largo ? "(max-width: 767px) 100vw, 588px" : "(max-width: 767px) 100vw, 384px"}
+    class="cartao-artigo-midia"
+  />
+  <div class="cartao-artigo-corpo">
+    <p class="cartao-artigo-meta">{categoriaTempo}</p>
+    <h3 class="cartao-artigo-titulo">{titulo}</h3>
+    <p class="cartao-artigo-descricao">{descricao}</p>
+    <span class="cartao-artigo-link">{textoLink}</span>
+  </div>
+</a>
+
+<style>
+  .cartao-artigo {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-cartao);
+    background-color: var(--superficie-cartao);
+    transition:
+      background-color var(--transicao-padrao),
+      border-color var(--transicao-padrao);
+  }
+
+  .cartao-artigo:hover {
+    background-color: var(--estado-cartao-hover-fundo);
+    border-color: var(--estado-cartao-hover-borda);
+  }
+
+  .cartao-artigo-midia {
+    width: 100%;
+    aspect-ratio: 384 / 228;
+  }
+
+  .cartao-artigo-largo .cartao-artigo-midia {
+    aspect-ratio: 588 / 248;
+  }
+
+  .cartao-artigo-corpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--espaco-16);
+    padding: var(--espaco-24);
+  }
+
+  .cartao-artigo-meta {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-destaque);
+  }
+
+  .cartao-artigo-titulo {
+    font-size: var(--tipo-tamanho-28);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-principal);
+  }
+
+  .cartao-artigo-descricao {
+    flex: 1;
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-principal);
+  }
+
+  .cartao-artigo-link {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-destaque);
+  }
+</style>

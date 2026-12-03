@@ -1,0 +1,88 @@
+---
+/**
+ * Cartão de modalidade de atendimento (página Atendimento, grade 2x2).
+ */
+import BotaoContorno from "./BotaoContorno.astro";
+import Icone, { type NomeIcone } from "./Icone.astro";
+
+interface Props {
+  icone: NomeIcone;
+  titulo: string;
+  descricao: string;
+  meta: string;
+  textoBotao: string;
+  hrefBotao?: string;
+  dialogoId?: string;
+  externo?: boolean;
+}
+
+const {
+  icone,
+  titulo,
+  descricao,
+  meta,
+  textoBotao,
+  hrefBotao,
+  dialogoId,
+  externo = false,
+} = Astro.props;
+---
+
+<article class="cartao-modalidade">
+  <span class="cartao-modalidade-icone">
+    <Icone nome={icone} tamanho={32} />
+  </span>
+  <h2 class="cartao-modalidade-titulo">{titulo}</h2>
+  <p class="cartao-modalidade-descricao">{descricao}</p>
+  <p class="cartao-modalidade-meta">{meta}</p>
+  <div class="cartao-modalidade-acao">
+    <BotaoContorno href={hrefBotao} dialogoId={dialogoId} externo={externo}>
+      {textoBotao}
+    </BotaoContorno>
+  </div>
+</article>
+
+<style>
+  .cartao-modalidade {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-20);
+    padding: var(--espaco-28);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-cartao);
+    background-color: var(--superficie-cartao);
+  }
+
+  @media (min-width: 768px) {
+    .cartao-modalidade {
+      padding: var(--espaco-40);
+    }
+  }
+
+  .cartao-modalidade-icone {
+    color: var(--texto-destaque);
+    display: inline-flex;
+  }
+
+  .cartao-modalidade-titulo {
+    font-size: var(--tipo-tamanho-32);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .cartao-modalidade-descricao {
+    flex: 1;
+    font-size: var(--tipo-tamanho-18);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  .cartao-modalidade-meta {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-destaque);
+  }
+
+  .cartao-modalidade-acao {
+    display: flex;
+    padding-top: var(--espaco-4);
+  }
+</style>

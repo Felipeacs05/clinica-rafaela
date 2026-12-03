@@ -1,0 +1,66 @@
+---
+/**
+ * Cartão de tema (Home S3): cartão inteiro clicável (<a>) levando ao destino informado.
+ */
+import Icone, { type NomeIcone } from "./Icone.astro";
+
+interface Props {
+  icone: NomeIcone;
+  titulo: string;
+  descricao: string;
+  textoLink: string;
+  href: string;
+}
+
+const { icone, titulo, descricao, textoLink, href } = Astro.props;
+---
+
+<a href={href} class="cartao-tema">
+  <span class="cartao-tema-icone">
+    <Icone nome={icone} tamanho={32} />
+  </span>
+  <h3 class="cartao-tema-titulo">{titulo}</h3>
+  <p class="cartao-tema-descricao">{descricao}</p>
+  <span class="cartao-tema-link">{textoLink}</span>
+</a>
+
+<style>
+  .cartao-tema {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-20);
+    padding: var(--espaco-28);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-cartao);
+    background-color: var(--superficie-cartao);
+    transition: border-color var(--transicao-padrao);
+  }
+
+  .cartao-tema:hover {
+    border-color: var(--estado-cartao-hover-borda);
+  }
+
+  .cartao-tema-icone {
+    color: var(--texto-destaque);
+    display: inline-flex;
+  }
+
+  .cartao-tema-titulo {
+    font-size: var(--tipo-tamanho-26);
+    line-height: var(--entrelinha-titulo-home);
+    color: var(--texto-principal);
+  }
+
+  .cartao-tema-descricao {
+    flex: 1;
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-principal);
+  }
+
+  .cartao-tema-link {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-destaque);
+  }
+</style>
