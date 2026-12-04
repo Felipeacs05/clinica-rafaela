@@ -21,27 +21,31 @@ import LayoutBase from "@/layouts/LayoutBase.astro";
 >
   <!-- S1 · Introdução -->
   <Secao espacamento="compacta" ariaLabelledby="agendamento-intro-titulo">
-    <Container class="intro-agendamento">
-      <Eyebrow>{conteudoAgendamento.introducao.eyebrow}</Eyebrow>
-      <h1 id="agendamento-intro-titulo" class="titulo-h1">
-        {conteudoAgendamento.introducao.titulo}
-      </h1>
-      <p class="texto-18 intro-texto">{conteudoAgendamento.introducao.texto}</p>
+    <Container>
+      <div class="intro-agendamento">
+        <Eyebrow>{conteudoAgendamento.introducao.eyebrow}</Eyebrow>
+        <h1 id="agendamento-intro-titulo" class="titulo-h1">
+          {conteudoAgendamento.introducao.titulo}
+        </h1>
+        <p class="texto-18 intro-texto">{conteudoAgendamento.introducao.texto}</p>
+      </div>
     </Container>
   </Secao>
 
   <!-- S2 · Agenda e formulário -->
   <Secao espacamento="inferior-compacta" ariaLabel="Escolha de horário e dados de contato">
-    <Container class="agendamento-grade">
-      <div class="agendamento-coluna">
-        <h2 class="etapa-titulo">{conteudoAgendamento.etapa1.titulo}</h2>
-        <Calendario />
-        <SeletorModalidade titulo={conteudoAgendamento.etapa1.modalidadeTitulo} />
-      </div>
+    <Container>
+      <div class="agendamento-grade">
+        <div class="agendamento-coluna">
+          <h2 class="etapa-titulo">{conteudoAgendamento.etapa1.titulo}</h2>
+          <Calendario />
+          <SeletorModalidade titulo={conteudoAgendamento.etapa1.modalidadeTitulo} />
+        </div>
 
-      <div class="agendamento-coluna">
-        <h2 class="etapa-titulo">{conteudoAgendamento.etapa2.titulo}</h2>
-        <FormularioAgendamento />
+        <div class="agendamento-coluna">
+          <h2 class="etapa-titulo">{conteudoAgendamento.etapa2.titulo}</h2>
+          <FormularioAgendamento />
+        </div>
       </div>
     </Container>
   </Secao>

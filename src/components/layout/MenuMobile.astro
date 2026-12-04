@@ -28,7 +28,7 @@ const urlWhatsApp = construirUrlWhatsApp(clinica, modo);
       </button>
     </div>
 
-    <nav aria-label={conteudoGlobal.cabecalho.ariaNav}>
+    <nav aria-label="Menu mobile">
       <ul class="menu-mobile-lista">
         {navegacao.menuMobile.itens.map((item) => {
           const ehWhatsAppProducao = item.tipo === "dialogo" && Boolean(urlWhatsApp);

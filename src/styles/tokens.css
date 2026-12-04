@@ -159,6 +159,12 @@
     --alvo-minimo: 2.75rem; /* 44px WCAG 2.2 AA */
   }
 
+  @media (max-width: 374px) {
+    :root {
+      --gutter-pagina: 1rem; /* 16px em telas ultra-estreitas (320px) */
+    }
+  }
+
   @media (min-width: 768px) {
     :root {
       --gutter-pagina: 3rem; /* 48px tablet */

@@ -11,13 +11,15 @@ import { conteudoGlobal } from "@/content/paginas/global";
 ---
 
 <Secao superficie="faixa" espacamento="interna" ariaLabelledby="convite-titulo">
-  <Container class="convite-interno">
-    <h2 id="convite-titulo" class="convite-titulo">
-      {conteudoGlobal.convite.titulo}
-    </h2>
-    <p class="convite-texto">{conteudoGlobal.convite.texto}</p>
-    <div class="convite-acao">
-      <BotaoDestaque href={rotas.agendamento}>{conteudoGlobal.convite.botao}</BotaoDestaque>
+  <Container>
+    <div class="convite-interno">
+      <h2 id="convite-titulo" class="convite-titulo">
+        {conteudoGlobal.convite.titulo}
+      </h2>
+      <p class="convite-texto">{conteudoGlobal.convite.texto}</p>
+      <div class="convite-acao">
+        <BotaoDestaque href={rotas.agendamento}>{conteudoGlobal.convite.botao}</BotaoDestaque>
+      </div>
     </div>
   </Container>
 </Secao>

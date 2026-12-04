@@ -20,14 +20,15 @@ const { href, imagem, categoriaTempo, titulo, descricao, textoLink, largo = fals
 ---
 
 <a href={href} class:list={["cartao-artigo", { "cartao-artigo-largo": largo }]}>
-  <ImagemResponsiva
-    slotId={imagem}
-    largura={largo ? 588 : 384}
-    altura={228}
-    formaMoldura="topo-cartao"
-    sizes={largo ? "(max-width: 767px) 100vw, 588px" : "(max-width: 767px) 100vw, 384px"}
-    class="cartao-artigo-midia"
-  />
+  <div class="cartao-artigo-midia">
+    <ImagemResponsiva
+      slotId={imagem}
+      largura={largo ? 588 : 384}
+      altura={228}
+      formaMoldura="topo-cartao"
+      sizes={largo ? "(max-width: 767px) 100vw, 588px" : "(max-width: 767px) 100vw, 384px"}
+    />
+  </div>
   <div class="cartao-artigo-corpo">
     <p class="cartao-artigo-meta">{categoriaTempo}</p>
     <h3 class="cartao-artigo-titulo">{titulo}</h3>
@@ -56,11 +57,12 @@ const { href, imagem, categoriaTempo, titulo, descricao, textoLink, largo = fals
 
   .cartao-artigo-midia {
     width: 100%;
-    aspect-ratio: 384 / 228;
+    height: 14.25rem; /* 228px conforme Figma */
+    overflow: hidden;
   }
 
   .cartao-artigo-largo .cartao-artigo-midia {
-    aspect-ratio: 588 / 248;
+    height: 15.5rem;
   }
 
   .cartao-artigo-corpo {

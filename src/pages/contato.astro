@@ -30,47 +30,51 @@ const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEsta
 >
   <!-- S1 · Introdução -->
   <Secao espacamento="compacta" ariaLabelledby="contato-intro-titulo">
-    <Container class="intro-contato">
-      <Eyebrow>{conteudoContato.introducao.eyebrow}</Eyebrow>
-      <h1 id="contato-intro-titulo" class="titulo-h1">
-        {conteudoContato.introducao.titulo}
-      </h1>
-      <p class="texto-18 intro-texto">{conteudoContato.introducao.texto}</p>
+    <Container>
+      <div class="intro-contato">
+        <Eyebrow>{conteudoContato.introducao.eyebrow}</Eyebrow>
+        <h1 id="contato-intro-titulo" class="titulo-h1">
+          {conteudoContato.introducao.titulo}
+        </h1>
+        <p class="texto-18 intro-texto">{conteudoContato.introducao.texto}</p>
+      </div>
     </Container>
   </Secao>
 
   <!-- S2 · Localização -->
   <Secao espacamento="inferior-compacta" ariaLabelledby="contato-endereco-titulo">
-    <Container class="localizacao-grade">
-      <MapaIlustrativo
-        cidadeUf={mapaCidadeUf}
-        statusEndereco={conteudoContato.localizacao.mapaStatus}
-        legenda={conteudoContato.localizacao.mapaLegenda}
-      />
+    <Container>
+      <div class="localizacao-grade">
+        <MapaIlustrativo
+          cidadeUf={mapaCidadeUf}
+          statusEndereco={conteudoContato.localizacao.mapaStatus}
+          legenda={conteudoContato.localizacao.mapaLegenda}
+        />
 
-      <div class="endereco-bloco">
-        <h2 id="contato-endereco-titulo" class="endereco-titulo">
-          {conteudoContato.localizacao.tituloEndereco}
-        </h2>
+        <div class="endereco-bloco">
+          <h2 id="contato-endereco-titulo" class="endereco-titulo">
+            {conteudoContato.localizacao.tituloEndereco}
+          </h2>
 
-        <div class="endereco-linhas texto-18">
-          <p>{clinica.enderecoCompleto}</p>
-          <p>{`${clinica.bairro} • ${clinica.cep}`}</p>
-          <p>{linhaCidadeEstado}</p>
+          <div class="endereco-linhas texto-18">
+            <p>{clinica.enderecoCompleto}</p>
+            <p>{`${clinica.bairro} • ${clinica.cep}`}</p>
+            <p>{linhaCidadeEstado}</p>
+          </div>
+
+          <div class="endereco-horarios">
+            <p>{conteudoContato.localizacao.horaMarcada}</p>
+            <p>{clinica.diasHorarios}</p>
+          </div>
+
+          <div class="endereco-acao">
+            <BotaoContorno dialogoId={conteudoDialogos.comoChegar.id}>
+              {conteudoContato.localizacao.botaoComoChegar}
+            </BotaoContorno>
+          </div>
+
+          <p class="endereco-nota">{conteudoContato.localizacao.notaAcesso}</p>
         </div>
-
-        <div class="endereco-horarios">
-          <p>{conteudoContato.localizacao.horaMarcada}</p>
-          <p>{clinica.diasHorarios}</p>
-        </div>
-
-        <div class="endereco-acao">
-          <BotaoContorno dialogoId={conteudoDialogos.comoChegar.id}>
-            {conteudoContato.localizacao.botaoComoChegar}
-          </BotaoContorno>
-        </div>
-
-        <p class="endereco-nota">{conteudoContato.localizacao.notaAcesso}</p>
       </div>
     </Container>
   </Secao>
@@ -82,50 +86,54 @@ const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEsta
     espacamento="compacta"
     ariaLabelledby="contato-canais-titulo"
   >
-    <Container class="bloco-canais">
-      <h2 id="contato-canais-titulo" class="titulo-secao">
-        {conteudoContato.canais.titulo}
-      </h2>
+    <Container>
+      <div class="bloco-canais">
+        <h2 id="contato-canais-titulo" class="titulo-secao">
+          {conteudoContato.canais.titulo}
+        </h2>
 
-      <div class="grade-canais">
-        <article class="cartao-canal">
-          <h3 class="cartao-canal-titulo">{conteudoContato.canais.whatsapp.titulo}</h3>
-          <div class="cartao-canal-textos">
-            <p>{clinica.whatsappExibicao}</p>
-            <p>{conteudoContato.canais.whatsapp.descricao}</p>
-          </div>
-          <BotaoContorno
-            href={urlWhatsApp ?? undefined}
-            dialogoId={urlWhatsApp ? undefined : conteudoDialogos.whatsapp.id}
-            externo={Boolean(urlWhatsApp)}
-            larguraTotal
-          >
-            {conteudoContato.canais.whatsapp.botao}
-          </BotaoContorno>
-        </article>
+        <div class="grade-canais">
+          <article class="cartao-canal">
+            <h3 class="cartao-canal-titulo">{conteudoContato.canais.whatsapp.titulo}</h3>
+            <div class="cartao-canal-textos">
+              <p>{clinica.whatsappExibicao}</p>
+              <p>{conteudoContato.canais.whatsapp.descricao}</p>
+            </div>
+            <BotaoContorno
+              href={urlWhatsApp ?? undefined}
+              dialogoId={urlWhatsApp ? undefined : conteudoDialogos.whatsapp.id}
+              externo={Boolean(urlWhatsApp)}
+              larguraTotal
+            >
+              {conteudoContato.canais.whatsapp.botao}
+            </BotaoContorno>
+          </article>
 
-        <article class="cartao-canal">
-          <h3 class="cartao-canal-titulo">{conteudoContato.canais.agendamento.titulo}</h3>
-          <div class="cartao-canal-textos">
-            <p>{conteudoContato.canais.agendamento.descricao}</p>
-          </div>
-          <BotaoContorno href={rotas.agendamento} larguraTotal>
-            {conteudoContato.canais.agendamento.botao}
-          </BotaoContorno>
-        </article>
+          <article class="cartao-canal">
+            <h3 class="cartao-canal-titulo">{conteudoContato.canais.agendamento.titulo}</h3>
+            <div class="cartao-canal-textos">
+              <p>{conteudoContato.canais.agendamento.descricao}</p>
+            </div>
+            <BotaoContorno href={rotas.agendamento} larguraTotal>
+              {conteudoContato.canais.agendamento.botao}
+            </BotaoContorno>
+          </article>
 
-        <article class="cartao-canal">
-          <h3 class="cartao-canal-titulo">{conteudoContato.canais.email.titulo}</h3>
-          <div class="cartao-canal-textos">
-            <p>
-              {!modo.demonstracao && clinica.emailReal ? clinica.emailReal : clinica.emailExibicao}
-            </p>
-            <p>{conteudoContato.canais.email.descricao}</p>
-          </div>
-          <BotaoContorno href={hrefEmail} larguraTotal>
-            {conteudoContato.canais.email.botao}
-          </BotaoContorno>
-        </article>
+          <article class="cartao-canal">
+            <h3 class="cartao-canal-titulo">{conteudoContato.canais.email.titulo}</h3>
+            <div class="cartao-canal-textos">
+              <p>
+                {!modo.demonstracao && clinica.emailReal
+                  ? clinica.emailReal
+                  : clinica.emailExibicao}
+              </p>
+              <p>{conteudoContato.canais.email.descricao}</p>
+            </div>
+            <BotaoContorno href={hrefEmail} larguraTotal>
+              {conteudoContato.canais.email.botao}
+            </BotaoContorno>
+          </article>
+        </div>
       </div>
     </Container>
   </Secao>

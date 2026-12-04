@@ -18,18 +18,20 @@ import LayoutBase from "@/layouts/LayoutBase.astro";
   mostrarConvite={false}
 >
   <Secao espacamento="interna" ariaLabelledby="erro-404-titulo">
-    <Container class="erro-404">
-      <Eyebrow>ERRO 404</Eyebrow>
-      <h1 id="erro-404-titulo" class="erro-404-titulo">
-        Esta página não foi encontrada.
-      </h1>
-      <p class="erro-404-texto">
-        O endereço pode ter sido digitado incorretamente ou não estar mais disponível. Você pode
-        voltar ao início ou explorar as leituras do blog.
-      </p>
-      <div class="erro-404-acoes">
-        <BotaoDestaque href={rotas.inicio}>Voltar ao início</BotaoDestaque>
-        <BotaoContorno href={rotas.blog}>Explorar o blog</BotaoContorno>
+    <Container>
+      <div class="erro-404">
+        <Eyebrow>ERRO 404</Eyebrow>
+        <h1 id="erro-404-titulo" class="erro-404-titulo">
+          Esta página não foi encontrada.
+        </h1>
+        <p class="erro-404-texto">
+          O endereço pode ter sido digitado incorretamente ou não estar mais disponível. Você pode
+          voltar ao início ou explorar as leituras do blog.
+        </p>
+        <div class="erro-404-acoes">
+          <BotaoDestaque href={rotas.inicio}>Voltar ao início</BotaoDestaque>
+          <BotaoContorno href={rotas.blog}>Explorar o blog</BotaoContorno>
+        </div>
       </div>
     </Container>
   </Secao>

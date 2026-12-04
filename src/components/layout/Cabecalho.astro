@@ -25,59 +25,61 @@ function ehRotaAtual(href: string): boolean {
 ---
 
 <header class="cabecalho">
-  <Container class="cabecalho-interno">
-    <a href={rotas.inicio} class="marca">
-      <span class="marca-icone">
-        <Icone nome="leaf" tamanho={28} />
-      </span>
-      <span class="marca-textos">
-        <span class="marca-nome fonte-titulo">{clinica.nome}</span>
-        <span class="marca-assinatura">{clinica.assinatura}</span>
-      </span>
-    </a>
+  <Container>
+    <div class="cabecalho-interno">
+      <a href={rotas.inicio} class="marca">
+        <span class="marca-icone">
+          <Icone nome="leaf" tamanho={28} />
+        </span>
+        <span class="marca-textos">
+          <span class="marca-nome fonte-titulo">{clinica.nome}</span>
+          <span class="marca-assinatura">{clinica.assinatura}</span>
+        </span>
+      </a>
 
-    <nav class="nav-desktop" aria-label={conteudoGlobal.cabecalho.ariaNav}>
-      <ul class="nav-lista">
-        {navegacao.principal.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="nav-link"
-              aria-current={ehRotaAtual(item.href) ? "page" : undefined}
-            >
-              {item.rotulo}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+      <nav class="nav-desktop" aria-label={conteudoGlobal.cabecalho.ariaNav}>
+        <ul class="nav-lista">
+          {navegacao.principal.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="nav-link"
+                aria-current={ehRotaAtual(item.href) ? "page" : undefined}
+              >
+                {item.rotulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-    <div class="cabecalho-acoes">
-      <div class="cta-desktop">
-        <BotaoDestaque href={navegacao.ctaCabecalho.href}>
-          {navegacao.ctaCabecalho.rotulo}
-        </BotaoDestaque>
+      <div class="cabecalho-acoes">
+        <div class="cta-desktop">
+          <BotaoDestaque href={navegacao.ctaCabecalho.href}>
+            {navegacao.ctaCabecalho.rotulo}
+          </BotaoDestaque>
+        </div>
+        <div class="cta-mobile">
+          <BotaoDestaque href={navegacao.ctaCabecalho.href} compacto>
+            {navegacao.ctaCabecalho.rotulo}
+          </BotaoDestaque>
+        </div>
+        <button
+          type="button"
+          id="botao-menu-mobile"
+          class="botao-hamburguer"
+          aria-label={conteudoGlobal.cabecalho.abrirMenu}
+          aria-expanded="false"
+          aria-controls="menu-mobile"
+        >
+          <Icone nome="menu" tamanho={24} />
+        </button>
       </div>
-      <div class="cta-mobile">
-        <BotaoDestaque href={navegacao.ctaCabecalho.href} compacto>
-          {navegacao.ctaCabecalho.rotulo}
-        </BotaoDestaque>
-      </div>
-      <button
-        type="button"
-        id="botao-menu-mobile"
-        class="botao-hamburguer"
-        aria-label={conteudoGlobal.cabecalho.abrirMenu}
-        aria-expanded="false"
-        aria-controls="menu-mobile"
-      >
-        <Icone nome="menu" tamanho={24} />
-      </button>
     </div>
   </Container>
 
   <noscript>
-    <nav class="nav-noscript" aria-label={conteudoGlobal.cabecalho.ariaNav}>
+    <nav class="nav-noscript" aria-label="Navegação sem JavaScript">
       <Container>
         <ul class="nav-noscript-lista">
           {navegacao.principal.map((item) => (
@@ -106,34 +108,38 @@ function ehRotaAtual(href: string): boolean {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--espaco-16);
+    gap: var(--espaco-8);
     min-height: var(--altura-cabecalho);
   }
 
   .marca {
     display: inline-flex;
     align-items: center;
-    gap: var(--espaco-10);
+    gap: var(--espaco-8);
+    min-width: 0;
     min-height: var(--alvo-minimo);
     color: var(--texto-destaque);
-    flex-shrink: 0;
+    flex-shrink: 1;
   }
 
   .marca-icone {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     color: var(--texto-destaque);
   }
 
   .marca-textos {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
   .marca-nome {
-    font-size: var(--tipo-tamanho-25);
+    font-size: clamp(1rem, 4.4vw, var(--tipo-tamanho-20));
     line-height: var(--entrelinha-titulo);
     color: var(--texto-destaque);
+    white-space: nowrap;
   }
 
   .marca-assinatura {
@@ -151,7 +157,7 @@ function ehRotaAtual(href: string): boolean {
   .cabecalho-acoes {
     display: flex;
     align-items: center;
-    gap: var(--espaco-8);
+    gap: var(--espaco-4);
     flex-shrink: 0;
   }
 
@@ -161,6 +167,40 @@ function ehRotaAtual(href: string): boolean {
 
   .cta-mobile {
     display: flex;
+  }
+
+  @media (max-width: 374px) {
+    .marca {
+      gap: var(--espaco-4);
+    }
+
+    .marca-icone :global(svg) {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+
+    .cta-mobile :global(.botao-compacto) {
+      padding-inline: var(--espaco-12);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cabecalho-interno {
+      gap: var(--espaco-16);
+    }
+
+    .marca {
+      gap: var(--espaco-10);
+      flex-shrink: 0;
+    }
+
+    .marca-nome {
+      font-size: var(--tipo-tamanho-25);
+    }
+
+    .cabecalho-acoes {
+      gap: var(--espaco-8);
+    }
   }
 
   .botao-hamburguer {
