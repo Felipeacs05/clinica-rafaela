@@ -11,3 +11,4 @@
 | Blog (S1–S3) | `3:68` (desktop), `3:74` (mobile) | `src/pages/blog/index.astro`, `src/content/paginas/blog.ts` | Concluído | 3 cartões ordenados + caixa Cuidado editorial (P9 aplicado) |
 | Artigo (S1–S4) | `3:80`/`3:87`, `4:2673`, `4:2815` | `src/pages/blog/[slug].astro`, `src/content/blog/*.md` | Concluído | Artigo 1 literal; artigos 2 e 3 rascunho (`P3`); imagem relacionada 100% (`D4`) |
 | Contato (S1–S4) | `3:94` (desktop), `3:101` (mobile) | `src/pages/contato.astro`, `MapaIlustrativo.astro` | Concluído | Mapa ilustrativo de 20 quadras por dados + 3 canais + WhatsApp flutuante |
+| Agendamento (S1–S3) | `3:56` (desktop), `3:62` (mobile) | `src/pages/agendamento.astro`, `src/components/agendamento/*` | Concluído | Calendário Junho/2026 por dados (`D3`, `P7`), máscara BR, adaptadores demo/WhatsApp |
