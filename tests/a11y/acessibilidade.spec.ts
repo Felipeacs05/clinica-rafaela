@@ -12,6 +12,7 @@ const ROTAS_ATIVAS = [
   "/blog",
   "/blog/o-que-esperar-da-primeira-sessao",
   "/contato",
+  "/agendamento",
 ];
 
 for (const rota of ROTAS_ATIVAS) {
