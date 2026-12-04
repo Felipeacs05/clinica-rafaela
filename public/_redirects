@@ -1,0 +1,9 @@
+# Redirecionamentos estáticos para Cloudflare Pages
+# Formato: <origem> <destino> [código HTTP]
+# A página 404 personalizada é servida automaticamente por dist/404.html.
+
+/inicio / 301
+/home / 301
+/agendar /agendamento 301
+/artigos /blog 301
+/artigos/:slug /blog/:slug 301
