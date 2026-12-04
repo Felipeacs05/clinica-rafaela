@@ -1,0 +1,174 @@
+---
+/**
+ * Formulário acessível de agendamento com validação em pt-BR, máscara de WhatsApp,
+ * honeypot oculto, link para diálogo LGPD e fallback <noscript>.
+ */
+import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
+import CampoCheckbox from "@/components/ui/CampoCheckbox.astro";
+import CampoTexto from "@/components/ui/CampoTexto.astro";
+import { disponibilidade } from "@/config/disponibilidade";
+import { clinica, modo, rotas } from "@/config/site";
+import { conteudoAgendamento } from "@/content/paginas/agendamento";
+import { conteudoDialogos } from "@/content/paginas/dialogos";
+
+const etapa2 = conteudoAgendamento.etapa2;
+---
+
+<form
+  id="form-agendamento"
+  class="formulario-agendamento"
+  novalidate
+  data-modo-demo={modo.demonstracao ? "true" : "false"}
+  data-preencher-ao-tocar={modo.demonstracao && modo.preencherAoTocar ? "true" : "false"}
+  data-whatsapp-e164={clinica.whatsappE164 ?? ""}
+  data-rota-confirmacao={rotas.confirmacao}
+  data-erros-json={JSON.stringify(etapa2.erros)}
+>
+  {modo.demonstracao && <p class="formulario-aviso-demo">{etapa2.avisoDemoTopo}</p>}
+
+  <div id="form-resumo-erros" class="formulario-resumo-erros" role="alert" hidden></div>
+
+  <input
+    type="hidden"
+    id="campo-dia"
+    name="dia"
+    value={String(disponibilidade.diaInicialSelecionado)}
+  />
+  <input
+    type="hidden"
+    id="campo-horario"
+    name="horario"
+    value={disponibilidade.horarioInicialSelecionado}
+  />
+  <input
+    type="hidden"
+    id="campo-modalidade"
+    name="modalidade"
+    value={disponibilidade.modalidadeInicial}
+  />
+
+  <div class="sr-only" aria-hidden="true">
+    <label for="campo-website">Não preencha este campo</label>
+    <input id="campo-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <CampoTexto
+    id="campo-nome"
+    name="nome"
+    rotulo={etapa2.campoNomeRotulo}
+    placeholder={etapa2.campoNomePlaceholder}
+    obrigatorio={true}
+    autocomplete="name"
+    valorDemo={etapa2.campoNomeValorDemo}
+  />
+
+  <CampoTexto
+    id="campo-whatsapp"
+    name="whatsapp"
+    tipo="tel"
+    rotulo={etapa2.campoWhatsAppRotulo}
+    placeholder={etapa2.campoWhatsAppPlaceholder}
+    obrigatorio={true}
+    autocomplete="tel"
+    inputmode="tel"
+    valorDemo={etapa2.campoWhatsAppValorDemo}
+  />
+
+  <CampoTexto
+    id="campo-motivo"
+    name="motivo"
+    rotulo={etapa2.campoMotivoRotulo}
+    placeholder={etapa2.campoMotivoPlaceholder}
+    multiline={true}
+    linhas={4}
+    valorDemo={etapa2.campoMotivoValorDemo}
+  />
+
+  <div class="formulario-lgpd">
+    <CampoCheckbox
+      id="campo-autorizacao"
+      name="autorizacao"
+      rotulo={etapa2.autorizacaoRotulo}
+      obrigatorio={true}
+    />
+    <a
+      href={`${rotas.contato}#canais`}
+      class="formulario-link-privacidade"
+      data-abre-dialogo={conteudoDialogos.privacidade.id}
+    >
+      {etapa2.linkPrivacidade}
+    </a>
+  </div>
+
+  <div class="formulario-submit">
+    <BotaoDestaque type="submit" larguraTotal>
+      {etapa2.botaoEnviar}
+    </BotaoDestaque>
+  </div>
+
+  {modo.demonstracao && <p class="formulario-nota-demo">{etapa2.notaDemoRodape}</p>}
+
+  <noscript>
+    <p class="formulario-noscript">
+      {etapa2.noscriptAviso} ({clinica.whatsappExibicao} • {clinica.emailExibicao})
+    </p>
+  </noscript>
+</form>
+
+<style>
+  .formulario-agendamento {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-24);
+  }
+
+  .formulario-aviso-demo,
+  .formulario-nota-demo {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-secundario);
+  }
+
+  .formulario-resumo-erros {
+    padding: var(--espaco-16);
+    border: var(--borda-espessura) solid var(--estado-erro-borda);
+    border-radius: var(--raio-input);
+    background-color: var(--estado-erro-fundo);
+    color: var(--estado-erro-texto);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+  }
+
+  .formulario-lgpd {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-8);
+  }
+
+  .formulario-link-privacidade {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-destaque);
+  }
+
+  .formulario-link-privacidade:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .formulario-submit {
+    display: flex;
+  }
+
+  .formulario-noscript {
+    padding: var(--espaco-16);
+    border-radius: var(--raio-input);
+    background-color: var(--superficie-faixa);
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+  }
+</style>

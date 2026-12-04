@@ -1,0 +1,90 @@
+---
+/**
+ * Seletor de modalidade (Presencial / Online) com nota contextual atualizada em aria-live.
+ */
+import { disponibilidade } from "@/config/disponibilidade";
+
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+const modalidadeInicial = disponibilidade.modalidades.find(
+  (m) => m.id === disponibilidade.modalidadeInicial
+);
+---
+
+<div class="seletor-modalidade" data-seletor-modalidade>
+  <h3 id="modalidade-titulo" class="modalidade-titulo">
+    {titulo}
+  </h3>
+  <div class="modalidade-pilulas" role="group" aria-labelledby="modalidade-titulo">
+    {disponibilidade.modalidades.map((mod) => (
+      <button
+        type="button"
+        class="modalidade-pilula"
+        data-modalidade={mod.id}
+        data-nota={mod.nota}
+        aria-pressed={mod.id === disponibilidade.modalidadeInicial ? "true" : "false"}
+      >
+        {mod.rotulo}
+      </button>
+    ))}
+  </div>
+  <p id="agendamento-nota-modalidade" class="modalidade-nota" aria-live="polite">
+    {modalidadeInicial?.nota}
+  </p>
+</div>
+
+<style>
+  .seletor-modalidade {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-16);
+  }
+
+  .modalidade-titulo {
+    font-size: var(--tipo-tamanho-22);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .modalidade-pilulas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-12);
+  }
+
+  .modalidade-pilula {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-12) var(--espaco-24);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-pilula);
+    background-color: var(--superficie-cartao);
+    color: var(--texto-destaque);
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    transition:
+      background-color var(--transicao-padrao),
+      color var(--transicao-padrao),
+      border-color var(--transicao-padrao);
+  }
+
+  .modalidade-pilula:hover {
+    background-color: var(--superficie-faixa);
+  }
+
+  .modalidade-pilula[aria-pressed="true"] {
+    background-color: var(--texto-destaque);
+    border-color: var(--texto-destaque);
+    color: var(--texto-sobre-rodape);
+  }
+
+  .modalidade-nota {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-secundario);
+  }
+</style>

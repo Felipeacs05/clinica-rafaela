@@ -1,0 +1,238 @@
+---
+/**
+ * Calendário interativo de agendamento alimentado por src/config/disponibilidade.ts.
+ * Apenas os dias configurados em diasDisponiveis são botões interativos;
+ * os demais recebem aria-disabled="true" e não respondem a clique ou teclado.
+ */
+import { disponibilidade } from "@/config/disponibilidade";
+import { modo } from "@/config/site";
+import {
+  formatarResumoSelecao,
+  formatarTituloHorarios,
+  gerarGradeMes,
+  obterHorariosDoDia,
+} from "@/lib/calendario";
+
+const grade = gerarGradeMes(disponibilidade);
+const diaInicial = disponibilidade.diaInicialSelecionado;
+const horarioInicial = disponibilidade.horarioInicialSelecionado;
+const horariosIniciais = obterHorariosDoDia(disponibilidade, diaInicial);
+const legenda = modo.demonstracao ? disponibilidade.legendaDemo : disponibilidade.legendaProducao;
+---
+
+<div
+  class="calendario-cartao"
+  data-calendario
+  data-mes-minusculo={disponibilidade.mesMinusculo}
+  data-dias-json={JSON.stringify(disponibilidade.diasDisponiveis)}
+>
+  <div class="calendario-topo">
+    <h3 class="calendario-mes">{disponibilidade.mesTitulo}</h3>
+    <p class="calendario-legenda">{legenda}</p>
+  </div>
+
+  <div
+    class="calendario-grade"
+    role="group"
+    aria-label={`Calendário de ${disponibilidade.mesTitulo}`}
+  >
+    {disponibilidade.cabecalhoSemana.map((diaSemana) => (
+      <span class="calendario-semana" aria-hidden="true">
+        {diaSemana}
+      </span>
+    ))}
+
+    {grade.map((celula) => {
+      if (celula.dia === null) {
+        return <span class="calendario-vazia" aria-hidden="true" />;
+      }
+
+      if (!celula.disponivel) {
+        return (
+          <button
+            type="button"
+            class="calendario-dia calendario-dia-indisponivel"
+            disabled
+            aria-disabled="true"
+            tabindex="-1"
+          >
+            {celula.dia}
+          </button>
+        );
+      }
+
+      const selecionado = celula.dia === diaInicial;
+      return (
+        <button
+          type="button"
+          class="calendario-dia calendario-dia-disponivel"
+          data-dia={celula.dia}
+          aria-pressed={selecionado ? "true" : "false"}
+          aria-label={`${celula.dia} de ${disponibilidade.mesMinusculo}`}
+        >
+          {celula.dia}
+        </button>
+      );
+    })}
+  </div>
+
+  <div class="calendario-horarios-bloco">
+    <h4 id="calendario-titulo-horarios" class="calendario-horarios-titulo">
+      {formatarTituloHorarios(diaInicial, disponibilidade.mesMinusculo)}
+    </h4>
+
+    <div
+      id="calendario-lista-horarios"
+      class="calendario-horarios-lista"
+      role="group"
+      aria-labelledby="calendario-titulo-horarios"
+    >
+      {horariosIniciais.map((horario) => (
+        <button
+          type="button"
+          class="horario-pilula"
+          data-horario={horario}
+          aria-pressed={horario === horarioInicial ? "true" : "false"}
+        >
+          {horario}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <p id="agendamento-resumo" class="calendario-resumo" aria-live="polite">
+    {formatarResumoSelecao(diaInicial, disponibilidade.mesMinusculo, horarioInicial)}
+  </p>
+</div>
+
+<style>
+  .calendario-cartao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-24);
+    padding: var(--espaco-24);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-cartao);
+    background-color: var(--superficie-cartao);
+  }
+
+  .calendario-topo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+  }
+
+  .calendario-mes {
+    font-size: var(--tipo-tamanho-26);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .calendario-legenda {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-secundario);
+  }
+
+  .calendario-grade {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--espaco-4) var(--espaco-2);
+    text-align: center;
+  }
+
+  .calendario-semana {
+    padding-block: var(--espaco-4);
+    font-size: var(--tipo-tamanho-16);
+    color: var(--texto-secundario);
+  }
+
+  .calendario-vazia {
+    min-height: var(--alvo-minimo);
+  }
+
+  .calendario-dia {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: var(--alvo-minimo);
+    border-radius: var(--raio-pilula);
+    font-size: var(--tipo-tamanho-16);
+    line-height: 1;
+  }
+
+  .calendario-dia-indisponivel {
+    color: var(--texto-secundario);
+    cursor: default;
+    user-select: none;
+  }
+
+  .calendario-dia-disponivel {
+    color: var(--texto-destaque);
+    font-weight: var(--peso-medio);
+    transition:
+      background-color var(--transicao-padrao),
+      color var(--transicao-padrao);
+  }
+
+  .calendario-dia-disponivel:hover {
+    background-color: var(--superficie-faixa);
+  }
+
+  .calendario-dia-disponivel[aria-pressed="true"] {
+    background-color: var(--texto-destaque);
+    color: var(--texto-sobre-rodape);
+  }
+
+  .calendario-horarios-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+  }
+
+  .calendario-horarios-titulo {
+    font-size: var(--tipo-tamanho-20);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .calendario-horarios-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-12);
+  }
+
+  .calendario-horarios-lista :global(.horario-pilula) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-10) var(--espaco-20);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-pilula);
+    background-color: var(--superficie-pagina);
+    color: var(--texto-destaque);
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    transition:
+      background-color var(--transicao-padrao),
+      color var(--transicao-padrao),
+      border-color var(--transicao-padrao);
+  }
+
+  .calendario-horarios-lista :global(.horario-pilula:hover) {
+    background-color: var(--superficie-faixa);
+  }
+
+  .calendario-horarios-lista :global(.horario-pilula[aria-pressed="true"]) {
+    background-color: var(--texto-destaque);
+    border-color: var(--texto-destaque);
+    color: var(--texto-sobre-rodape);
+  }
+
+  .calendario-resumo {
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-destaque);
+  }
+</style>
