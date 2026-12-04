@@ -15,6 +15,12 @@ export default defineConfig({
   trailingSlash: "never",
   build: {
     format: "directory",
+    inlineStylesheets: "never",
+  },
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
   },
   integrations: modoDemonstracao ? [] : [sitemap()],
   image: {
