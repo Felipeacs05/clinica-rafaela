@@ -63,6 +63,7 @@ test.describe("Agendamento (/agendamento) — Fluxos F11 a F14", () => {
 
     await page.getByRole("button", { name: "Solicitar agendamento" }).click();
     await page.waitForURL(/\/confirmacao$/);
+    await expect(page.getByText("Simulação concluída")).toBeVisible();
 
     const urlFinal = new URL(page.url());
     expect(urlFinal.pathname).toBe("/confirmacao");
