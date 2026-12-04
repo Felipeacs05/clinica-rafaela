@@ -30,3 +30,9 @@
 - **Contexto**: o Figma exige `font-variation-settings: "SOFT" 0, "WONK" 1` em todos os títulos com Fraunces, e o projeto proíbe CDNs externos por LGPD.
 - **Decisão**: usar `@fontsource-variable/fraunces` via arquivo `fraunces-latin-full-normal.woff2` (que inclui os eixos `wght`, `opsz`, `SOFT` e `WONK` no subset latino) e `@fontsource-variable/inter` via `inter-latin-wght-normal.woff2`, declarados em `src/styles/fontes.css` com `font-display: swap` e pré-carregados no `LayoutBase.astro`.
 - **Consequências**: fidelidade tipográfica completa em português sem baixar subsets desnecessários (`cyrillic`, `greek`, `vietnamese`).
+
+## ADR-006 — CSP Estrita sem `unsafe-inline`
+
+- **Contexto**: `public/_headers` aplica `Content-Security-Policy` restritiva (`script-src 'self'; style-src 'self'`) no Cloudflare Pages.
+- **Decisão**: configurar `build.inlineStylesheets: "never"` e `vite.build.assetsInlineLimit: 0` em `astro.config.mjs`, além de substituir estilos inline em `ImagemResponsiva.astro` e `sprite.svg` por classes CSS.
+- **Consequências**: todos os estilos e scripts saem em arquivos externos em `/_astro/*` com cache imutável de 1 ano e zero violações de CSP.
