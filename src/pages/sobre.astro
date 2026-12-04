@@ -29,52 +29,57 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
 >
   <!-- S1 · Introdução -->
   <Secao espacamento="interna" ariaLabelledby="sobre-intro-titulo">
-    <Container class="sobre-intro-grade">
-      <div class="sobre-intro-texto">
-        <Eyebrow>{conteudoSobre.introducao.eyebrow}</Eyebrow>
-        <h1 id="sobre-intro-titulo" class="sobre-h1">
-          {conteudoSobre.introducao.titulo}
-        </h1>
-        <p class="sobre-subtitulo fonte-titulo">{subtituloIntro}</p>
-        <p class="texto-18">{conteudoSobre.introducao.texto}</p>
-        <div class="sobre-intro-acao">
-          <BotaoDestaque href={rotas.agendamento}>{conteudoSobre.introducao.botao}</BotaoDestaque>
+    <Container>
+      <div class="sobre-intro-grade">
+        <div class="sobre-intro-texto">
+          <Eyebrow>{conteudoSobre.introducao.eyebrow}</Eyebrow>
+          <h1 id="sobre-intro-titulo" class="sobre-h1">
+            {conteudoSobre.introducao.titulo}
+          </h1>
+          <p class="sobre-subtitulo fonte-titulo">{subtituloIntro}</p>
+          <p class="texto-18">{conteudoSobre.introducao.texto}</p>
+          <div class="sobre-intro-acao">
+            <BotaoDestaque href={rotas.agendamento}>{conteudoSobre.introducao.botao}</BotaoDestaque>
+          </div>
         </div>
-      </div>
 
-      <figure class="sobre-figura">
-        <ImagemResponsiva
-          slotId="retrato"
-          largura={520}
-          altura={600}
-          formaMoldura="arco-140"
-          sizes="(max-width: 1023px) 100vw, 520px"
-          prioridade={true}
-          class="sobre-retrato"
-        />
-        <figcaption class="sobre-legenda">{conteudoSobre.introducao.legendaRetrato}</figcaption>
-      </figure>
+        <figure class="sobre-figura">
+          <div class="sobre-retrato">
+            <ImagemResponsiva
+              slotId="retrato"
+              largura={520}
+              altura={600}
+              formaMoldura="arco-140"
+              sizes="(max-width: 1023px) 100vw, 520px"
+              prioridade={true}
+            />
+          </div>
+          <figcaption class="sobre-legenda">{conteudoSobre.introducao.legendaRetrato}</figcaption>
+        </figure>
+      </div>
     </Container>
   </Secao>
 
   <!-- S2 · Trajetória -->
   <Secao espacamento="interna" ariaLabelledby="sobre-trajetoria-titulo">
-    <Container class="sobre-trajetoria-grade">
-      <h2 id="sobre-trajetoria-titulo" class="titulo-secao">
-        {conteudoSobre.trajetoria.titulo}
-      </h2>
+    <Container>
+      <div class="sobre-trajetoria-grade">
+        <h2 id="sobre-trajetoria-titulo" class="titulo-secao">
+          {conteudoSobre.trajetoria.titulo}
+        </h2>
 
-      <div class="sobre-trajetoria-conteudo">
-        <h3 class="sobre-trajetoria-subtitulo">{conteudoSobre.trajetoria.subtitulo}</h3>
-        <div class="sobre-trajetoria-paragrafos">
-          {conteudoSobre.trajetoria.paragrafos.map((p) => (
-            <p class="texto-16">{p}</p>
-          ))}
-        </div>
-        <div class="sobre-cartoes-formacao">
-          {conteudoSobre.trajetoria.cartoes.map((cartao) => (
-            <CartaoFormacao titulo={cartao.titulo} texto={interpolar(cartao.texto, clinica)} />
-          ))}
+        <div class="sobre-trajetoria-conteudo">
+          <h3 class="sobre-trajetoria-subtitulo">{conteudoSobre.trajetoria.subtitulo}</h3>
+          <div class="sobre-trajetoria-paragrafos">
+            {conteudoSobre.trajetoria.paragrafos.map((p) => (
+              <p class="texto-16">{p}</p>
+            ))}
+          </div>
+          <div class="sobre-cartoes-formacao">
+            {conteudoSobre.trajetoria.cartoes.map((cartao) => (
+              <CartaoFormacao titulo={cartao.titulo} texto={interpolar(cartao.texto, clinica)} />
+            ))}
+          </div>
         </div>
       </div>
     </Container>
@@ -82,37 +87,41 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
 
   <!-- S3 · Abordagem -->
   <Secao superficie="faixa" espacamento="interna" ariaLabelledby="sobre-abordagem-titulo">
-    <Container class="bloco-secao">
-      <h2 id="sobre-abordagem-titulo" class="titulo-secao">
-        {conteudoSobre.abordagem.titulo}
-      </h2>
-      <p class="texto-18 sobre-abordagem-intro">{conteudoSobre.abordagem.texto}</p>
-      <div class="sobre-pilares">
-        {conteudoSobre.abordagem.pilares.map((pilar) => (
-          <div class="sobre-pilar">
-            <h3 class="sobre-pilar-titulo">{pilar.titulo}</h3>
-            <p class="texto-16">{pilar.texto}</p>
-          </div>
-        ))}
+    <Container>
+      <div class="bloco-secao">
+        <h2 id="sobre-abordagem-titulo" class="titulo-secao">
+          {conteudoSobre.abordagem.titulo}
+        </h2>
+        <p class="texto-18 sobre-abordagem-intro">{conteudoSobre.abordagem.texto}</p>
+        <div class="sobre-pilares">
+          {conteudoSobre.abordagem.pilares.map((pilar) => (
+            <div class="sobre-pilar">
+              <h3 class="sobre-pilar-titulo">{pilar.titulo}</h3>
+              <p class="texto-16">{pilar.texto}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </Container>
   </Secao>
 
   <!-- S4 · Vídeo -->
   <Secao espacamento="interna" ariaLabelledby="sobre-video-titulo">
-    <Container class="bloco-secao">
-      <h2 id="sobre-video-titulo" class="titulo-secao">
-        {conteudoSobre.video.tituloSecao}
-      </h2>
-      <VideoApresentacao
-        config={videoApresentacao}
-        tituloPainel={tituloPainelVideo}
-        textoPainel={conteudoSobre.video.textoPainel}
-        textoBotao={conteudoSobre.video.botao}
-        notaSemVideo={conteudoSobre.video.notaSemVideo}
-        dialogoSemVideoId={conteudoDialogos.video.id}
-        tituloAcessivel={tituloAcessivelVideo}
-      />
+    <Container>
+      <div class="bloco-secao">
+        <h2 id="sobre-video-titulo" class="titulo-secao">
+          {conteudoSobre.video.tituloSecao}
+        </h2>
+        <VideoApresentacao
+          config={videoApresentacao}
+          tituloPainel={tituloPainelVideo}
+          textoPainel={conteudoSobre.video.textoPainel}
+          textoBotao={conteudoSobre.video.botao}
+          notaSemVideo={conteudoSobre.video.notaSemVideo}
+          dialogoSemVideoId={conteudoDialogos.video.id}
+          tituloAcessivel={tituloAcessivelVideo}
+        />
+      </div>
     </Container>
   </Secao>
 </LayoutBase>
