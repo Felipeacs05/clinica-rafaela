@@ -60,9 +60,9 @@ describe("Configuração central e schemas Zod", () => {
     expect(disponibilidade.horarioInicialSelecionado).toBe("10h30");
   });
 
-  it("expõe os 5 links principais e os 7 botões do menu mobile", () => {
-    expect(navegacao.principal).toHaveLength(5);
+  it("expõe os links temporários de Início e Contato na main parcial", () => {
+    expect(navegacao.principal).toHaveLength(2);
     expect(navegacao.menuMobile.titulo).toBe("Explore com calma");
-    expect(navegacao.menuMobile.itens).toHaveLength(7);
+    expect(navegacao.menuMobile.itens).toHaveLength(3);
   });
 });

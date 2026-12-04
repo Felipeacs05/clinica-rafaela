@@ -1,0 +1,94 @@
+---
+/**
+ * Tela temporária "Em construção" para páginas ainda não liberadas na main.
+ * Mantém a identidade visual, acessibilidade e tokens de src/styles/tokens.css.
+ */
+import BotaoContorno from "@/components/ui/BotaoContorno.astro";
+import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
+import Container from "@/components/ui/Container.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icone from "@/components/ui/Icone.astro";
+import Secao from "@/components/ui/Secao.astro";
+import { conteudoEmConstrucao } from "@/content/paginas/em-construcao";
+
+interface Props {
+  nomePagina: string;
+}
+
+const { nomePagina } = Astro.props;
+---
+
+<Secao superficie="pagina" espacamento="interna">
+  <Container>
+    <div class="em-construcao-caixa">
+      <span class="em-construcao-icone" aria-hidden="true">
+        <Icone nome="leaf" tamanho={28} />
+      </span>
+      <Eyebrow>{`${conteudoEmConstrucao.eyebrow} • ${nomePagina}`}</Eyebrow>
+      <h1 class="em-construcao-titulo fonte-titulo">{conteudoEmConstrucao.tituloPadrao}</h1>
+      <p class="em-construcao-descricao">{conteudoEmConstrucao.descricao}</p>
+      <div class="em-construcao-acoes">
+        <BotaoDestaque href={conteudoEmConstrucao.ctaContato.href}>
+          {conteudoEmConstrucao.ctaContato.rotulo}
+        </BotaoDestaque>
+        <BotaoContorno href={conteudoEmConstrucao.ctaInicio.href}>
+          {conteudoEmConstrucao.ctaInicio.rotulo}
+        </BotaoContorno>
+      </div>
+    </div>
+  </Container>
+</Secao>
+
+<style>
+  .em-construcao-caixa {
+    max-width: var(--caixa-confirmacao-max);
+    margin-inline: auto;
+    padding: var(--espaco-40) var(--espaco-24);
+    border-radius: var(--raio-cartao);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    background-color: var(--superficie-elevada);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--espaco-16);
+  }
+
+  .em-construcao-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--raio-pilula);
+    background-color: var(--superficie-alternada);
+    color: var(--texto-destaque);
+  }
+
+  .em-construcao-titulo {
+    font-size: var(--tipo-h2);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-principal);
+  }
+
+  .em-construcao-descricao {
+    max-width: 36rem;
+    font-size: var(--tipo-tamanho-17);
+    line-height: var(--entrelinha-corpo);
+    color: var(--texto-secundario);
+  }
+
+  .em-construcao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espaco-12);
+    margin-top: var(--espaco-8);
+  }
+
+  @media (min-width: 768px) {
+    .em-construcao-caixa {
+      padding: var(--espaco-56) var(--espaco-48);
+    }
+  }
+</style>
