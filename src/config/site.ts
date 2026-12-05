@@ -5,12 +5,6 @@
  *
  * Refs: DECISAO(D1), DECISAO(D2)
  */
-import logoMono from "@/assets/marca/logo-principal-mono.png";
-import logoNegativo from "@/assets/marca/logo-principal-negativa.png";
-import logoPrincipal from "@/assets/marca/logo-principal-colorida.png";
-import marcaDagua from "@/assets/marca/marca-dagua-01.png";
-import pattern from "@/assets/marca/pattern-01.png";
-import submarca from "@/assets/marca/submarca.png";
 import { esquemaClinica, esquemaMapa, esquemaModo, esquemaVisual } from "./esquemas";
 
 const flagDemoEnv =
@@ -48,12 +42,12 @@ export const clinica = esquemaClinica.parse({
 });
 
 export const marca = {
-  logoPrincipal,
-  logoNegativo,
-  logoMono,
-  submarca,
-  pattern,
-  marcaDagua,
+  logoPrincipal: "src/assets/marca/logo-principal-colorida.png",
+  logoNegativo: "src/assets/marca/logo-principal-negativa.png",
+  logoMono: "src/assets/marca/logo-principal-mono.png",
+  submarca: "src/assets/marca/submarca.png",
+  pattern: "src/assets/marca/pattern-01.png",
+  marcaDagua: "src/assets/marca/marca-dagua-01.png",
   altTexto: "Espaço Terapêutico Entrelinhas — Rafaela Amorim, Psicóloga CRP-03/8012",
 } as const;
 

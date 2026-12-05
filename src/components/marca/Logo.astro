@@ -4,7 +4,7 @@
  * Garante proporção natural preservada (object-fit: contain), sem cortes e sem filtros de cor.
  */
 import { Image } from "astro:assets";
-import { marca } from "@/config/site";
+import { ativosMarca } from "@/config/marca";
 
 export type VarianteLogo = "principal" | "negativa" | "mono" | "submarca";
 export type TamanhoLogo = "header" | "footer" | "destaque" | "sm" | "md" | "lg";
@@ -24,14 +24,14 @@ const {
 } = Astro.props;
 
 const mapaAtivo = {
-  principal: marca.logoPrincipal,
-  negativa: marca.logoNegativo,
-  mono: marca.logoMono,
-  submarca: marca.submarca,
+  principal: ativosMarca.logoPrincipal,
+  negativa: ativosMarca.logoNegativo,
+  mono: ativosMarca.logoMono,
+  submarca: ativosMarca.submarca,
 } as const;
 
 const ativo = mapaAtivo[variante];
-const alt = decorativo ? "" : marca.altTexto;
+const alt = decorativo ? "" : ativosMarca.altTexto;
 ---
 
 <Image
