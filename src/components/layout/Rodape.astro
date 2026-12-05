@@ -4,6 +4,8 @@
  * Contém 3 colunas (identificação, endereço/horários, canais), gatilho de privacidade,
  * aviso de emergência (192/188) e copyright.
  */
+import Logo from "@/components/marca/Logo.astro";
+import Pattern from "@/components/marca/Pattern.astro";
 import Container from "@/components/ui/Container.astro";
 import { clinica, modo, rotas } from "@/config/site";
 import { conteudoDialogos } from "@/content/paginas/dialogos";
@@ -16,11 +18,14 @@ const rodape = conteudoGlobal.rodape;
 ---
 
 <footer class="rodape">
+  <Pattern variante="sobre-escuro" />
   <Container>
     <div class="rodape-interno">
       <div class="rodape-colunas">
         <div class="rodape-coluna">
-          <p class="rodape-marca fonte-titulo">{clinica.nome}</p>
+          <div class="rodape-logo-wrap">
+            <Logo variante="negativa" tamanho="footer" />
+          </div>
           <p class="rodape-linha">{interpolar(rodape.identificacaoLinha1, clinica)}</p>
           <p class="rodape-linha">{rodape.identificacaoLinha2}</p>
         </div>
@@ -59,6 +64,14 @@ const rodape = conteudoGlobal.rodape;
           ) : (
             <p class="rodape-linha">{clinica.emailExibicao}</p>
           )}
+          <a
+            href={clinica.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rodape-link-email"
+          >
+            {`Instagram ${clinica.instagramUsuario} ↗`}
+          </a>
         </div>
       </div>
 
@@ -81,12 +94,16 @@ const rodape = conteudoGlobal.rodape;
 
 <style>
   .rodape {
+    position: relative;
+    overflow: hidden;
     background-color: var(--superficie-rodape);
     color: var(--texto-sobre-rodape);
     padding-block: var(--espaco-secao-compacta);
   }
 
   .rodape-interno {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: var(--espaco-32);
@@ -111,11 +128,8 @@ const rodape = conteudoGlobal.rodape;
     align-items: flex-start;
   }
 
-  .rodape-marca {
-    font-size: var(--tipo-tamanho-32);
-    line-height: var(--entrelinha-titulo);
-    color: var(--texto-sobre-rodape);
-    margin-bottom: var(--espaco-4);
+  .rodape-logo-wrap {
+    margin-bottom: var(--espaco-8);
   }
 
   .rodape-subtitulo {
