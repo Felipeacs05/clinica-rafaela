@@ -5,7 +5,13 @@
  *
  * Refs: DECISAO(D1), DECISAO(D2)
  */
-import { esquemaClinica, esquemaMapa, esquemaModo } from "./esquemas";
+import logoMono from "@/assets/marca/logo-principal-mono.png";
+import logoNegativo from "@/assets/marca/logo-principal-negativa.png";
+import logoPrincipal from "@/assets/marca/logo-principal-colorida.png";
+import marcaDagua from "@/assets/marca/marca-dagua-01.png";
+import pattern from "@/assets/marca/pattern-01.png";
+import submarca from "@/assets/marca/submarca.png";
+import { esquemaClinica, esquemaMapa, esquemaModo, esquemaVisual } from "./esquemas";
 
 const flagDemoEnv =
   typeof import.meta !== "undefined" && import.meta.env
@@ -21,9 +27,10 @@ const urlSiteEnv =
 
 export const clinica = esquemaClinica.parse({
   nome: "Rafaela Amorim", // DECISAO(D1): usado em toda ocorrência do nome da psicóloga
+  nomeEspaco: "Espaço Terapêutico Entrelinhas",
   primeiroNome: "Rafaela",
-  assinatura: "PSICOLOGIA • BAHIA", // DECISAO(D2)
-  crp: "[Nº]",
+  assinatura: "ESPAÇO TERAPÊUTICO ENTRELINHAS",
+  crp: "03/8012",
   cidade: "Feira de Santana",
   uf: "BA",
   estado: "Bahia",
@@ -36,6 +43,22 @@ export const clinica = esquemaClinica.parse({
   whatsappE164: null, // ex.: "5575999999999"
   emailExibicao: "[E-MAIL]",
   emailReal: null,
+  instagramUsuario: "@psi.rafaelamorim",
+  instagramUrl: "https://www.instagram.com/psi.rafaelamorim/",
+});
+
+export const marca = {
+  logoPrincipal,
+  logoNegativo,
+  logoMono,
+  submarca,
+  pattern,
+  marcaDagua,
+  altTexto: "Espaço Terapêutico Entrelinhas — Rafaela Amorim, Psicóloga CRP-03/8012",
+} as const;
+
+export const visual = esquemaVisual.parse({
+  usarPattern: true,
 });
 
 export const modo = esquemaModo.parse({

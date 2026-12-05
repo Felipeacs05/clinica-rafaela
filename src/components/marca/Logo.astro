@@ -1,0 +1,81 @@
+---
+/**
+ * Componente único de exibição da logomarca e submarca oficial do Espaço Terapêutico Entrelinhas.
+ * Garante proporção natural preservada (object-fit: contain), sem cortes e sem filtros de cor.
+ */
+import { Image } from "astro:assets";
+import { marca } from "@/config/site";
+
+export type VarianteLogo = "principal" | "negativa" | "mono" | "submarca";
+export type TamanhoLogo = "header" | "footer" | "destaque" | "sm" | "md" | "lg";
+
+interface Props {
+  variante?: VarianteLogo;
+  tamanho?: TamanhoLogo;
+  decorativo?: boolean;
+  prioridade?: boolean;
+}
+
+const {
+  variante = "principal",
+  tamanho = "header",
+  decorativo = false,
+  prioridade = false,
+} = Astro.props;
+
+const mapaAtivo = {
+  principal: marca.logoPrincipal,
+  negativa: marca.logoNegativo,
+  mono: marca.logoMono,
+  submarca: marca.submarca,
+} as const;
+
+const ativo = mapaAtivo[variante];
+const alt = decorativo ? "" : marca.altTexto;
+---
+
+<Image
+  src={ativo}
+  alt={alt}
+  width={ativo.width}
+  height={ativo.height}
+  class:list={["logo-marca", `logo-marca--${tamanho}`, `logo-marca--${variante}`]}
+  loading={prioridade ? "eager" : "lazy"}
+  fetchpriority={prioridade ? "high" : undefined}
+  decoding="async"
+  aria-hidden={decorativo ? "true" : undefined}
+/>
+
+<style>
+  .logo-marca {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .logo-marca--header {
+    height: var(--logo-altura-header, 3.25rem);
+  }
+
+  .logo-marca--footer {
+    height: var(--logo-altura-footer, 4rem);
+  }
+
+  .logo-marca--destaque {
+    height: 6rem;
+  }
+
+  .logo-marca--sm {
+    height: 2.75rem;
+  }
+
+  .logo-marca--md {
+    height: 4rem;
+  }
+
+  .logo-marca--lg {
+    height: 5.5rem;
+  }
+</style>
