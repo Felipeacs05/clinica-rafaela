@@ -25,6 +25,7 @@
     "test:html": "html-validate \"dist/**/*.html\"",
     "lhci": "lhci autorun",
     "pendencias": "node scripts/verificar-pendencias.mjs",
+    "paginas:status": "node scripts/status-paginas.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e && npm run test:a11y",
     "prepare": "husky"
   },

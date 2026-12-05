@@ -3,7 +3,6 @@
  * Página inicial (Home — rota /).
  * Reproduz integralmente as seções S1 a S8 do protótipo Figma (desktop 3:2, mobile 3:13).
  */
-import { getCollection } from "astro:content";
 import Acordeao from "@/components/ui/Acordeao.astro";
 import BotaoContorno from "@/components/ui/BotaoContorno.astro";
 import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
@@ -15,15 +14,13 @@ import type { NomeIcone } from "@/components/ui/Icone.astro";
 import ImagemResponsiva from "@/components/ui/ImagemResponsiva.astro";
 import Passo from "@/components/ui/Passo.astro";
 import Secao from "@/components/ui/Secao.astro";
+import { paginas } from "@/config/paginas";
 import { clinica, rotas } from "@/config/site";
 import { conteudoHome } from "@/content/paginas/home";
 import LayoutBase from "@/layouts/LayoutBase.astro";
 import { interpolar } from "@/lib/texto";
 
-const artigos = (await getCollection("blog")).sort(
-  (a, b) => a.data.ordemDestaque - b.data.ordemDestaque
-);
-
+const blogAtivo = paginas.blog.status === "ativa";
 const faixaConfianca = interpolar(conteudoHome.confianca.texto, clinica);
 const textoApresentacao = interpolar(conteudoHome.apresentacao.paragrafoPrincipal, clinica);
 ---
@@ -170,13 +167,13 @@ const textoApresentacao = interpolar(conteudoHome.apresentacao.paragrafoPrincipa
           <p class="texto-16">{conteudoHome.leituras.texto}</p>
         </div>
         <div class="grade-artigos">
-          {artigos.map((artigo) => (
+          {conteudoHome.leituras.destaques.map((artigo) => (
             <CartaoArtigo
-              href={`${rotas.blog}/${artigo.data.slug}`}
-              imagem={artigo.data.imagem}
-              categoriaTempo={`${artigo.data.categoria} • ${artigo.data.tempoLeituraMin} MIN`}
-              titulo={artigo.data.titulo}
-              descricao={artigo.data.descricaoCartao}
+              href={blogAtivo ? `${rotas.blog}/${artigo.slug}` : rotas.blog}
+              imagem={artigo.imagem}
+              categoriaTempo={artigo.categoriaTempo}
+              titulo={artigo.titulo}
+              descricao={artigo.descricao}
               textoLink={conteudoHome.leituras.textoLinkCartao}
             />
           ))}

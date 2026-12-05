@@ -1,21 +1,18 @@
 /**
- * Conteúdo centralizado das telas temporárias "Em construção" na main parcial.
- * Os arquivos originais completos permanecem preservados na branch release/site-completo.
+ * Textos editáveis da tela "Em construção" para páginas com status "em-construcao" em paginas.ts.
  */
 import { rotas } from "@/config/site";
 
 export const conteudoEmConstrucao = {
-  eyebrow: "EM CONSTRUÇÃO",
-  tituloPadrao: "Esta página está em construção.",
-  descricao:
-    "Estamos preparando este conteúdo com calma e cuidado. Enquanto isso, você pode falar diretamente pelos canais de contato ou voltar à página inicial.",
-  ctaContato: {
-    rotulo: "Ir para Contato",
-    href: rotas.contato,
-  },
+  titulo: "Tela em construção",
+  descricao: "Esta página estará disponível em breve.",
   ctaInicio: {
     rotulo: "Voltar ao início",
     href: rotas.inicio,
   },
-  seoDescricao: "Página temporariamente em construção. Entre em contato ou volte ao início.",
+  ctaContato: {
+    rotulo: "Falar comigo",
+    href: rotas.contato,
+  },
+  seoDescricao: "Esta página estará disponível em breve. Volte ao início ou entre em contato.",
 } as const;

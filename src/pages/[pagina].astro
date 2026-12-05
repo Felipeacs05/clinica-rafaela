@@ -1,0 +1,37 @@
+---
+/**
+ * Rota dinâmica que gera automaticamente apenas as páginas com status "em-construcao"
+ * em src/config/paginas.ts. Quando uma branch de página é mergeada e muda seu status
+ * para "ativa", esta rota deixa de gerar o slug e não ocorre colisão de rotas.
+ */
+import EmConstrucao from "@/components/EmConstrucao.astro";
+import { listarPaginasPorStatus } from "@/config/paginas";
+import { clinica } from "@/config/site";
+import { conteudoEmConstrucao } from "@/content/paginas/em-construcao";
+import LayoutBase from "@/layouts/LayoutBase.astro";
+
+export function getStaticPaths() {
+  return listarPaginasPorStatus("em-construcao")
+    .filter(([, def]) => def.rota !== "/")
+    .map(([, def]) => ({
+      params: { pagina: def.rota.replace(/^\/+/, "") },
+      props: { tituloPagina: def.titulo },
+    }));
+}
+
+interface Props {
+  tituloPagina: string;
+}
+
+const { tituloPagina } = Astro.props;
+---
+
+<LayoutBase
+  titulo={`Tela em construção — ${tituloPagina} | ${clinica.nome}`}
+  descricao={conteudoEmConstrucao.seoDescricao}
+  tituloExato
+  noindex
+  mostrarConvite={false}
+>
+  <EmConstrucao nomePagina={tituloPagina} />
+</LayoutBase>

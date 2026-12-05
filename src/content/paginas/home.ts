@@ -63,6 +63,17 @@ const esquemaConteudoHome = z.object({
     texto: z.string().min(1),
     textoLinkCartao: z.string().min(1),
     botao: z.string().min(1),
+    destaques: z
+      .array(
+        z.object({
+          slug: z.string().min(1),
+          imagem: z.enum(["ambiente", "natureza", "pausa", "retrato"]),
+          categoriaTempo: z.string().min(1),
+          titulo: z.string().min(1),
+          descricao: z.string().min(1),
+        })
+      )
+      .length(3),
   }),
   duvidas: z.object({
     titulo: z.string().min(1),
@@ -161,6 +172,29 @@ export const conteudoHome = esquemaConteudoHome.parse({
     texto: "Reflexões sobre saúde emocional, sem receitas prontas.",
     textoLinkCartao: "Ler com calma ↗",
     botao: "Explorar o blog",
+    destaques: [
+      {
+        slug: "o-que-esperar-da-primeira-sessao",
+        imagem: "ambiente",
+        categoriaTempo: "COMEÇAR TERAPIA • 4 MIN",
+        titulo: "O que esperar da primeira sessão?",
+        descricao: "Um primeiro encontro para se conhecer, tirar dúvidas e encontrar seu ritmo.",
+      },
+      {
+        slug: "ansiedade-quando-buscar-apoio",
+        imagem: "natureza",
+        categoriaTempo: "EMOÇÕES • 5 MIN",
+        titulo: "Ansiedade: quando buscar apoio?",
+        descricao: "Reconhecer o que você sente também pode ser uma forma de cuidado.",
+      },
+      {
+        slug: "um-espaco-para-a-terapia-onde-voce-estiver",
+        imagem: "pausa",
+        categoriaTempo: "TERAPIA ONLINE • 3 MIN",
+        titulo: "Um espaço para a terapia, onde você estiver",
+        descricao: "Pequenos cuidados para uma conversa online com mais privacidade.",
+      },
+    ],
   },
   duvidas: {
     titulo: "É natural ter dúvidas.",
