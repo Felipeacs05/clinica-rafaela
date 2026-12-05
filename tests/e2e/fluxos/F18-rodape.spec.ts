@@ -17,8 +17,10 @@ test("F18: Dado o rodapé da página, Quando verifico seu conteúdo e gatilhos, 
 
   const rodape = page.locator("footer.rodape");
   await expect(rodape.locator(".rodape-coluna")).toHaveCount(3);
-  await expect(rodape).toContainText("Psicóloga Rafaela Amorim • CRP [Nº]");
+  await expect(rodape.locator("img.logo-marca")).toBeVisible();
+  await expect(rodape).toContainText("Psicóloga Rafaela Amorim • CRP 03/8012");
   await expect(rodape).toContainText("Em Feira de Santana, Bahia");
+  await expect(rodape).toContainText("@psi.rafaelamorim");
   await expect(rodape).toContainText("192 (SAMU)");
   await expect(rodape).toContainText("CVV: 188");
   await expect(rodape).toContainText("© Rafaela Amorim • Psicologia com ética, respeito e sigilo.");

@@ -5,18 +5,17 @@
  * zero requisições externas e zero inline styles/scripts violando CSP.
  */
 import { expect, test } from "@playwright/test";
+import { paginas } from "@/config/paginas";
 
 const ROTAS_PRINCIPAIS = [
-  "/",
-  "/sobre",
-  "/atendimento",
-  "/blog",
-  "/blog/o-que-esperar-da-primeira-sessao",
-  "/blog/ansiedade-quando-buscar-apoio",
-  "/blog/um-espaco-para-a-terapia-onde-voce-estiver",
-  "/contato",
-  "/agendamento",
-  "/confirmacao",
+  ...Object.values(paginas).map((p) => p.rota),
+  ...(paginas.blog.status === "ativa"
+    ? [
+        "/blog/o-que-esperar-da-primeira-sessao",
+        "/blog/ansiedade-quando-buscar-apoio",
+        "/blog/um-espaco-para-a-terapia-onde-voce-estiver",
+      ]
+    : []),
 ];
 
 test("F23: todas as rotas têm lang pt-BR, title único, description, canonical, noindex e robots.txt coerente", async ({

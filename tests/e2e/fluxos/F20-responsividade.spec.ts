@@ -3,17 +3,12 @@
  * zero rolagem horizontal, alvos clicáveis >= 44px, imagens dentro da viewport e texto >= 16px.
  */
 import { expect, test } from "@playwright/test";
+import { paginas } from "@/config/paginas";
 
 const LARGURAS = [320, 390, 768, 820, 1024, 1280, 1440, 1920];
 const ROTAS = [
-  "/",
-  "/sobre",
-  "/atendimento",
-  "/blog",
-  "/blog/o-que-esperar-da-primeira-sessao",
-  "/contato",
-  "/agendamento",
-  "/confirmacao",
+  ...Object.values(paginas).map((p) => p.rota),
+  ...(paginas.blog.status === "ativa" ? ["/blog/o-que-esperar-da-primeira-sessao"] : []),
 ];
 
 test("F20: em 8 larguras (320 a 1920px), zero rolagem horizontal, alvos >= 44px e fontes >= 16px", async ({

@@ -4,16 +4,11 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { paginas } from "@/config/paginas";
 
 const ROTAS_ATIVAS = [
-  "/",
-  "/sobre",
-  "/atendimento",
-  "/blog",
-  "/blog/o-que-esperar-da-primeira-sessao",
-  "/contato",
-  "/agendamento",
-  "/confirmacao",
+  ...Object.values(paginas).map((p) => p.rota),
+  ...(paginas.blog.status === "ativa" ? ["/blog/o-que-esperar-da-primeira-sessao"] : []),
 ];
 
 async function checarAxeSemGraves(page: import("@playwright/test").Page) {

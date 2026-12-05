@@ -4,6 +4,7 @@
  * 4 cartões de tema, 3 cartões de leitura + links auxiliares e 4 acordeões acessíveis.
  */
 import { expect, test } from "@playwright/test";
+import { paginas } from "@/config/paginas";
 
 test.describe("Home (/) — Fluxos F04 a F08", () => {
   test.beforeEach(async ({ page }) => {
@@ -56,12 +57,21 @@ test.describe("Home (/) — Fluxos F04 a F08", () => {
   }) => {
     const artigos = page.locator("a.cartao-artigo");
     await expect(artigos).toHaveCount(3);
-    await expect(artigos.nth(0)).toHaveAttribute("href", "/blog/o-que-esperar-da-primeira-sessao");
-    await expect(artigos.nth(1)).toHaveAttribute("href", "/blog/ansiedade-quando-buscar-apoio");
-    await expect(artigos.nth(2)).toHaveAttribute(
-      "href",
-      "/blog/um-espaco-para-a-terapia-onde-voce-estiver"
-    );
+    if (paginas.blog.status === "ativa") {
+      await expect(artigos.nth(0)).toHaveAttribute(
+        "href",
+        "/blog/o-que-esperar-da-primeira-sessao"
+      );
+      await expect(artigos.nth(1)).toHaveAttribute("href", "/blog/ansiedade-quando-buscar-apoio");
+      await expect(artigos.nth(2)).toHaveAttribute(
+        "href",
+        "/blog/um-espaco-para-a-terapia-onde-voce-estiver"
+      );
+    } else {
+      await expect(artigos.nth(0)).toHaveAttribute("href", "/blog");
+      await expect(artigos.nth(1)).toHaveAttribute("href", "/blog");
+      await expect(artigos.nth(2)).toHaveAttribute("href", "/blog");
+    }
 
     await expect(page.getByRole("link", { name: "Explorar o blog" })).toHaveAttribute(
       "href",

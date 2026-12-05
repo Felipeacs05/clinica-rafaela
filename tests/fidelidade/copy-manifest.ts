@@ -19,7 +19,7 @@ const i = (texto: string, extras?: Record<string, string | number>) =>
 export const manifestoFidelidade: EntradaManifesto[] = [
   {
     rota: "/",
-    textosDesktop: ["PSICOLOGIA EM FEIRA DE SANTANA • BA", "PSICOLOGIA • BAHIA"],
+    textosDesktop: ["PSICOLOGIA EM FEIRA DE SANTANA • BA"],
     textosMobile: ["Psicologia em Feira de Santana-BA"],
     preservarEspacosExatos: [i("CRP {crp}  •  Presencial e online  •  Sigilo e ética")],
     textosExatos: [
