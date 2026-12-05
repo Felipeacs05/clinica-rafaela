@@ -13,9 +13,12 @@ import { clinica, modo, rotas } from "@/config/site";
 import { videoApresentacao } from "@/config/videos";
 
 describe("Configuração central e schemas Zod", () => {
-  it("valida clinica e modo com valores iniciais do protótipo", () => {
+  it("valida clinica e modo com valores oficiais da identidade Entrelinhas", () => {
     expect(clinica.nome).toBe("Rafaela Amorim");
-    expect(clinica.assinatura).toBe("PSICOLOGIA • BAHIA");
+    expect(clinica.nomeEspaco).toBe("Espaço Terapêutico Entrelinhas");
+    expect(clinica.assinatura).toBe("ESPAÇO TERAPÊUTICO ENTRELINHAS");
+    expect(clinica.crp).toBe("03/8012");
+    expect(clinica.instagramUsuario).toBe("@psi.rafaelamorim");
     expect(clinica.cidade).toBe("Feira de Santana");
     expect(modo.floatingWhatsAppEm).toContain(rotas.contato);
   });

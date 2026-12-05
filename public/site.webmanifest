@@ -1,0 +1,22 @@
+{
+  "name": "Espaço Terapêutico Entrelinhas — Rafaela Amorim",
+  "short_name": "Entrelinhas",
+  "description": "Psicologia clínica presencial em Feira de Santana-BA e online para adultos — Rafaela Amorim, CRP-03/8012.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf5ef",
+  "theme_color": "#f2e2d2",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { z } from "zod";
 
 export const esquemaClinica = z.object({
   nome: z.string().min(1, "Informe o nome da psicóloga"),
+  nomeEspaco: z.string().min(1, "Informe o nome do espaço terapêutico"),
   primeiroNome: z.string().min(1, "Informe o primeiro nome"),
   assinatura: z.string().min(1, "Informe a linha de assinatura"),
   crp: z.string().min(1, "Informe o número do CRP ou placeholder"),
@@ -24,6 +25,12 @@ export const esquemaClinica = z.object({
     .nullable(),
   emailExibicao: z.string().min(1),
   emailReal: z.email("E-mail real inválido").nullable(),
+  instagramUsuario: z.string().min(1),
+  instagramUrl: z.url("URL do Instagram inválida"),
+});
+
+export const esquemaVisual = z.object({
+  usarPattern: z.boolean(),
 });
 
 export const esquemaModo = z.object({
