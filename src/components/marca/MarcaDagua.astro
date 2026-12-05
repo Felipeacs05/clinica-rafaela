@@ -1,0 +1,75 @@
+---
+/**
+ * Componente opcional de marca d'água da submarca Entrelinhas para fotos e posters de vídeo.
+ * Desligado por padrão (controlado pela flag marcaDagua em src/config/imagens.ts).
+ */
+import { Image } from "astro:assets";
+import { marca } from "@/config/site";
+
+export type CantoMarcaDagua =
+  "inferior-direito" | "inferior-esquerdo" | "superior-direito" | "superior-esquerdo";
+
+interface Props {
+  ativo?: boolean;
+  canto?: CantoMarcaDagua;
+  tamanho?: "sm" | "md";
+}
+
+const { ativo = false, canto = "inferior-direito", tamanho = "sm" } = Astro.props;
+---
+
+{ativo && (
+  <span
+    class:list={["marca-dagua", `marca-dagua--${canto}`, `marca-dagua--${tamanho}`]}
+    aria-hidden="true"
+  >
+    <Image
+      src={marca.marcaDagua}
+      alt=""
+      width={160}
+      height={166}
+      class="marca-dagua-img"
+      loading="lazy"
+      decoding="async"
+    />
+  </span>
+)}
+
+<style>
+  .marca-dagua {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.28;
+  }
+
+  .marca-dagua--inferior-direito {
+    right: var(--espaco-16);
+    bottom: var(--espaco-16);
+  }
+
+  .marca-dagua--inferior-esquerdo {
+    left: var(--espaco-16);
+    bottom: var(--espaco-16);
+  }
+
+  .marca-dagua--superior-direito {
+    top: var(--espaco-16);
+    right: var(--espaco-16);
+  }
+
+  .marca-dagua--superior-esquerdo {
+    top: var(--espaco-16);
+    left: var(--espaco-16);
+  }
+
+  .marca-dagua--sm .marca-dagua-img {
+    width: 3.5rem;
+    height: auto;
+  }
+
+  .marca-dagua--md .marca-dagua-img {
+    width: 5rem;
+    height: auto;
+  }
+</style>

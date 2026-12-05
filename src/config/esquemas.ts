@@ -52,6 +52,7 @@ export const esquemaSlotImagem = z.object({
   focoObjeto: z.string().default("center"),
   formaMoldura: z.enum(["arco-180", "arco-140", "retangular-28", "retangular-24"]),
   legendaPadrao: z.string().optional(),
+  marcaDagua: z.boolean().default(false),
 });
 
 export const esquemaVideoApresentacao = z
