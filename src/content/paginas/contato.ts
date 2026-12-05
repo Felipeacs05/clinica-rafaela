@@ -44,6 +44,27 @@ const esquemaConteudoContato = z.object({
       botao: z.string().min(1),
     }),
   }),
+  formulario: z.object({
+    titulo: z.string().min(1),
+    subtitulo: z.string().min(1),
+    nomeRotulo: z.string().min(1),
+    nomePlaceholder: z.string().min(1),
+    emailRotulo: z.string().min(1),
+    emailPlaceholder: z.string().min(1),
+    mensagemRotulo: z.string().min(1),
+    mensagemPlaceholder: z.string().min(1),
+    consentimento: z.string().min(1),
+    botaoEnviar: z.string().min(1),
+    botaoEnviando: z.string().min(1),
+    sucessoDemo: z.string().min(1),
+    sucessoProducao: z.string().min(1),
+    erros: z.object({
+      nome: z.string().min(1),
+      email: z.string().min(1),
+      mensagem: z.string().min(1),
+      consentimento: z.string().min(1),
+    }),
+  }),
 });
 
 export const conteudoContato = esquemaConteudoContato.parse({
@@ -85,6 +106,29 @@ export const conteudoContato = esquemaConteudoContato.parse({
       titulo: "E-mail",
       descricao: "Para informações gerais e privacidade.",
       botao: "Ver canais de contato",
+    },
+  },
+  formulario: {
+    titulo: "Envie uma mensagem com calma.",
+    subtitulo:
+      "Se preferir escrever antes de agendar, deixe sua mensagem. Retorno assim que possível.",
+    nomeRotulo: "Seu nome",
+    nomePlaceholder: "Como prefere ser chamado(a)",
+    emailRotulo: "Seu e-mail",
+    emailPlaceholder: "nome@exemplo.com",
+    mensagemRotulo: "Mensagem",
+    mensagemPlaceholder: "Conte brevemente como posso ajudar",
+    consentimento: "Concordo com o uso destes dados apenas para responder ao meu contato.",
+    botaoEnviar: "Enviar mensagem",
+    botaoEnviando: "Enviando...",
+    sucessoDemo:
+      "Simulação concluída: em modo demonstração, sua mensagem não é enviada nem armazenada.",
+    sucessoProducao: "Mensagem preparada com sucesso. Em breve retornaremos pelo canal informado.",
+    erros: {
+      nome: "Informe seu nome para que possamos responder.",
+      email: "Informe um endereço de e-mail válido.",
+      mensagem: "Escreva uma breve mensagem (mínimo de 10 caracteres).",
+      consentimento: "Confirme o consentimento para enviar a mensagem.",
     },
   },
 });

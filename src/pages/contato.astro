@@ -4,6 +4,9 @@
  * conforme ESPECIFICACAO-FIGMA.md 5.8 (desktop 3:94, mobile 3:101).
  */
 import BotaoContorno from "@/components/ui/BotaoContorno.astro";
+import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
+import CampoCheckbox from "@/components/ui/CampoCheckbox.astro";
+import CampoTexto from "@/components/ui/CampoTexto.astro";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import MapaIlustrativo from "@/components/ui/MapaIlustrativo.astro";
@@ -74,6 +77,16 @@ const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEsta
           </div>
 
           <p class="endereco-nota">{conteudoContato.localizacao.notaAcesso}</p>
+          <p class="endereco-instagram">
+            <a
+              href={clinica.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-instagram"
+            >
+              {`Instagram: ${clinica.instagramUsuario} ↗`}
+            </a>
+          </p>
         </div>
       </div>
     </Container>
@@ -137,7 +150,81 @@ const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEsta
       </div>
     </Container>
   </Secao>
+
+  <!-- S4 · Formulário de Contato -->
+  <Secao espacamento="compacta" ariaLabelledby="contato-form-titulo">
+    <Container>
+      <div class="bloco-formulario">
+        <div class="cabecalho-formulario">
+          <h2 id="contato-form-titulo" class="titulo-secao">
+            {conteudoContato.formulario.titulo}
+          </h2>
+          <p class="texto-18">{conteudoContato.formulario.subtitulo}</p>
+        </div>
+
+        <form id="formulario-contato" class="formulario-contato" novalidate>
+          <div class="campo-honeypot" aria-hidden="true">
+            <label for="contato-website">Site</label>
+            <input
+              id="contato-website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="grade-campos">
+            <CampoTexto
+              id="contato-nome"
+              name="nome"
+              rotulo={conteudoContato.formulario.nomeRotulo}
+              placeholder={conteudoContato.formulario.nomePlaceholder}
+              autocomplete="name"
+              obrigatorio
+            />
+            <CampoTexto
+              id="contato-email"
+              name="email"
+              tipo="email"
+              rotulo={conteudoContato.formulario.emailRotulo}
+              placeholder={conteudoContato.formulario.emailPlaceholder}
+              autocomplete="email"
+              obrigatorio
+            />
+          </div>
+
+          <CampoTexto
+            id="contato-mensagem"
+            name="mensagem"
+            rotulo={conteudoContato.formulario.mensagemRotulo}
+            placeholder={conteudoContato.formulario.mensagemPlaceholder}
+            multiline
+            linhas={4}
+            obrigatorio
+          />
+
+          <CampoCheckbox
+            id="contato-consentimento"
+            name="consentimento"
+            rotulo={conteudoContato.formulario.consentimento}
+            obrigatorio
+          />
+
+          <div class="acoes-formulario">
+            <BotaoDestaque type="submit">{conteudoContato.formulario.botaoEnviar}</BotaoDestaque>
+          </div>
+
+          <p id="contato-status" class="contato-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </Container>
+  </Secao>
 </LayoutBase>
+
+<script>
+  import "@/scripts/contato";
+</script>
 
 <style>
   .intro-contato {
@@ -201,6 +288,81 @@ const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEsta
     font-size: var(--tipo-tamanho-16);
     line-height: var(--entrelinha-corpo);
     color: var(--texto-secundario);
+  }
+
+  .endereco-instagram {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  .link-instagram {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    color: var(--texto-destaque);
+    font-weight: var(--peso-medio);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .bloco-formulario {
+    max-width: var(--acordeao-max);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-28);
+  }
+
+  .cabecalho-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+  }
+
+  .formulario-contato {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-20);
+    padding: var(--espaco-28);
+    border-radius: var(--raio-cartao);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    background-color: var(--superficie-cartao);
+  }
+
+  .campo-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .grade-campos {
+    display: grid;
+    gap: var(--espaco-20);
+  }
+
+  .acoes-formulario {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .contato-status {
+    padding: var(--espaco-16);
+    border-radius: var(--raio-input);
+    background-color: var(--superficie-faixa);
+    color: var(--texto-principal);
+    font-size: var(--tipo-tamanho-16);
+  }
+
+  .contato-status[data-estado="erro"] {
+    background-color: var(--estado-erro-fundo);
+    color: var(--estado-erro-texto);
+  }
+
+  @media (min-width: 768px) {
+    .grade-campos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .bloco-canais {
