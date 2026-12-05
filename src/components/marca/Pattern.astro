@@ -5,7 +5,8 @@
  * nunca prejudicando contraste WCAG AA. Controlado por site.ts → visual.usarPattern.
  */
 import { Image } from "astro:assets";
-import { marca, visual } from "@/config/site";
+import { ativosMarca } from "@/config/marca";
+import { visual } from "@/config/site";
 
 interface Props {
   variante?: "suave" | "sobre-escuro";
@@ -17,10 +18,10 @@ const { variante = "suave" } = Astro.props;
 {visual.usarPattern && (
   <div class:list={["pattern-decorativo", `pattern-decorativo--${variante}`]} aria-hidden="true">
     <Image
-      src={marca.pattern}
+      src={ativosMarca.pattern}
       alt=""
-      width={marca.pattern.width}
-      height={marca.pattern.height}
+      width={ativosMarca.pattern.width}
+      height={ativosMarca.pattern.height}
       class="pattern-imagem"
       loading="lazy"
       decoding="async"

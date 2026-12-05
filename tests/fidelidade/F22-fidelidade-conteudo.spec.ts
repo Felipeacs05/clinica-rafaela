@@ -3,16 +3,22 @@
  * em desktop e mobile, incluindo espaços duplos literais na faixa de confiança.
  */
 import { expect, test } from "@playwright/test";
+import { paginas } from "@/config/paginas";
 import { manifestoFidelidade } from "./copy-manifest";
 
-test("F22: todos os textos literais da especificação estão presentes em cada rota", async ({
+function rotaEstaAtiva(rota: string): boolean {
+  if (rota.startsWith("/blog/")) return paginas.blog.status === "ativa";
+  return Object.values(paginas).some((p) => p.rota === rota && p.status === "ativa");
+}
+
+test("F22: todos os textos literais da especificação estão presentes em cada rota ativa", async ({
   page,
   viewport,
 }) => {
   const ehDesktop = (viewport?.width ?? 1440) >= 1024;
   const ehMobile = (viewport?.width ?? 1440) < 768;
 
-  for (const entrada of manifestoFidelidade) {
+  for (const entrada of manifestoFidelidade.filter((e) => rotaEstaAtiva(e.rota))) {
     await page.goto(entrada.rota);
 
     const textoNormalizado = await page.evaluate(() =>

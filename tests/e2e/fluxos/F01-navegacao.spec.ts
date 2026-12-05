@@ -14,10 +14,13 @@ test("F01: Dado o cabeçalho na página inicial, Quando inspeciono marca, links 
 
   const linkMarca = cabecalho.locator("a.marca");
   await expect(linkMarca).toHaveAttribute("href", "/");
-  await expect(linkMarca).toContainText("Rafaela Amorim");
+  await expect(linkMarca).toHaveAttribute(
+    "aria-label",
+    /Espaço Terapêutico Entrelinhas — Rafaela Amorim/
+  );
+  await expect(linkMarca.locator("img.logo-marca")).toBeVisible();
 
   if (viewport && viewport.width >= 1024) {
-    await expect(linkMarca).toContainText("PSICOLOGIA • BAHIA");
     const navDesktop = cabecalho.locator("nav.nav-desktop");
     await expect(navDesktop.getByRole("link", { name: "Início" })).toHaveAttribute(
       "aria-current",

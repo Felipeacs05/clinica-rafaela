@@ -4,7 +4,7 @@
  * Desligado por padrão (controlado pela flag marcaDagua em src/config/imagens.ts).
  */
 import { Image } from "astro:assets";
-import { marca } from "@/config/site";
+import { ativosMarca } from "@/config/marca";
 
 export type CantoMarcaDagua =
   "inferior-direito" | "inferior-esquerdo" | "superior-direito" | "superior-esquerdo";
@@ -24,7 +24,7 @@ const { ativo = false, canto = "inferior-direito", tamanho = "sm" } = Astro.prop
     aria-hidden="true"
   >
     <Image
-      src={marca.marcaDagua}
+      src={ativosMarca.marcaDagua}
       alt=""
       width={160}
       height={166}

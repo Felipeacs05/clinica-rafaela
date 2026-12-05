@@ -5,21 +5,31 @@
  * F27: Varredura de todos os links internos (<a href>) e âncoras sem 404.
  */
 import { expect, test } from "@playwright/test";
+import { paginas } from "@/config/paginas";
 
 const ROTAS_SITE = [
-  "/",
-  "/sobre",
-  "/atendimento",
-  "/blog",
-  "/blog/o-que-esperar-da-primeira-sessao",
-  "/blog/ansiedade-quando-buscar-apoio",
-  "/blog/um-espaco-para-a-terapia-onde-voce-estiver",
-  "/contato",
-  "/agendamento",
-  "/confirmacao",
+  ...Object.values(paginas).map((p) => p.rota),
+  ...(paginas.blog.status === "ativa"
+    ? [
+        "/blog/o-que-esperar-da-primeira-sessao",
+        "/blog/ansiedade-quando-buscar-apoio",
+        "/blog/um-espaco-para-a-terapia-onde-voce-estiver",
+      ]
+    : []),
 ];
 
-test("F25: é possível completar o agendamento inteiro somente pelo teclado", async ({ page }) => {
+test("F25: é possível operar a página principal ou agendamento somente pelo teclado", async ({
+  page,
+}) => {
+  if (paginas.agendamento.status !== "ativa") {
+    await page.goto("/");
+    const primeiroAcordeao = page.locator("details.acordeao summary").first();
+    await primeiroAcordeao.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("details.acordeao").first()).toHaveAttribute("open", "");
+    return;
+  }
+
   await page.goto("/agendamento");
   await page.evaluate(() =>
     localStorage.setItem(
