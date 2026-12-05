@@ -28,7 +28,7 @@ export const paginas: Record<string, DefinicaoPagina> = {
   agendamento: {
     rota: "/agendamento",
     titulo: "Agendamento",
-    status: "em-construcao",
+    status: "ativa",
     branch: "feat/pagina-agendamento",
   },
 
