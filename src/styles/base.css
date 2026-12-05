@@ -89,11 +89,7 @@
   h4,
   .fonte-titulo {
     font-family: var(--fonte-titulo);
-    font-weight: var(--peso-regular);
-    font-variation-settings:
-      "SOFT" 0,
-      "WONK" 1;
-    font-optical-sizing: auto;
+    font-weight: var(--peso-medio);
     line-height: var(--entrelinha-titulo);
     color: var(--texto-principal);
   }

@@ -84,6 +84,6 @@ export const rotas = {
 export const seoBase = {
   siteUrl: urlSiteEnv || "https://clinica-rafaela.pages.dev",
   idioma: "pt-BR",
-  corTema: "#faf7f2", // hex-permitido: meta theme-color exige literal de --cor-creme
+  corTema: "#f2e2d2", // hex-permitido: meta theme-color exige literal de --marca-areia
   padraoTitulo: "{titulo} — {nome}",
 } as const;
