@@ -32,7 +32,7 @@ export const paginas: Record<string, DefinicaoPagina> = {
     branch: "feat/pagina-agendamento",
   },
 
-  blog: { rota: "/blog", titulo: "Blog", status: "em-construcao", branch: "feat/pagina-blog" },
+  blog: { rota: "/blog", titulo: "Blog", status: "ativa", branch: "feat/pagina-blog" },
 
   contato: { rota: "/contato", titulo: "Contato", status: "ativa", branch: "feat/pagina-contato" },
 
