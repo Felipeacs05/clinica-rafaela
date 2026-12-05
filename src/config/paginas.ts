@@ -16,7 +16,7 @@ export interface DefinicaoPagina {
 export const paginas: Record<string, DefinicaoPagina> = {
   inicio: { rota: "/", titulo: "Início", status: "ativa", branch: "feat/pagina-home" },
 
-  sobre: { rota: "/sobre", titulo: "Sobre", status: "em-construcao", branch: "feat/pagina-sobre" },
+  sobre: { rota: "/sobre", titulo: "Sobre", status: "ativa", branch: "feat/pagina-sobre" },
 
   atendimento: {
     rota: "/atendimento",
