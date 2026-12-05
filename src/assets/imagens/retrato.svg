@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1200" width="1040" height="1200" role="img" aria-hidden="true">
   <defs>
     <linearGradient id="g-retrato" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#f1e0d5" />
-      <stop offset="60%" stop-color="#e8ede5" />
-      <stop offset="100%" stop-color="#dadbd1" />
+      <stop offset="0%" stop-color="#f2e2d2" />
+      <stop offset="60%" stop-color="#faf5ef" />
+      <stop offset="100%" stop-color="#e2d0be" />
     </linearGradient>
   </defs>
   <rect width="1040" height="1200" fill="url(#g-retrato)" />
-  <circle cx="520" cy="430" r="165" fill="#c98b6b" opacity="0.2" />
-  <path d="M220 1200 C240 840 360 720 520 720 C680 720 800 840 820 1200 Z" fill="#8fa88f" opacity="0.22" />
+  <circle cx="520" cy="430" r="165" fill="#db8b72" opacity="0.22" />
+  <path d="M220 1200 C240 840 360 720 520 720 C680 720 800 840 820 1200 Z" fill="#906749" opacity="0.18" />
 </svg>
