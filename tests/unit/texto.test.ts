@@ -8,7 +8,7 @@ import { interpolar } from "@/lib/texto";
 describe("interpolar (src/lib/texto.ts)", () => {
   it("substitui marcadores da clínica corretamente", () => {
     const resultado = interpolar("Sou {nome}, psicóloga, CRP {crp}.", clinica);
-    expect(resultado).toBe("Sou Rafaela Amorim, psicóloga, CRP [Nº].");
+    expect(resultado).toBe("Sou Rafaela Amorim, psicóloga, CRP 03/8012.");
   });
 
   it("reflete alteração de clinica.nome sem alterar o template", () => {
@@ -25,7 +25,7 @@ describe("interpolar (src/lib/texto.ts)", () => {
       clinica,
       { tempo: 4 }
     );
-    expect(resultado).toBe("Por psicóloga Rafaela • CRP [Nº] • 4 min de leitura");
+    expect(resultado).toBe("Por psicóloga Rafaela • CRP 03/8012 • 4 min de leitura");
   });
 
   it("mantém marcadores desconhecidos intactos", () => {
