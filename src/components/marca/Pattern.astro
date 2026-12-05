@@ -1,0 +1,50 @@
+---
+/**
+ * Padrão gráfico decorativo da marca (Pattern oficial Entrelinhas).
+ * Aplicado apenas em blocos decorativos com opacidade sutil (6–15%),
+ * nunca prejudicando contraste WCAG AA. Controlado por site.ts → visual.usarPattern.
+ */
+import { Image } from "astro:assets";
+import { marca, visual } from "@/config/site";
+
+interface Props {
+  variante?: "suave" | "sobre-escuro";
+}
+
+const { variante = "suave" } = Astro.props;
+---
+
+{visual.usarPattern && (
+  <div class:list={["pattern-decorativo", `pattern-decorativo--${variante}`]} aria-hidden="true">
+    <Image
+      src={marca.pattern}
+      alt=""
+      width={marca.pattern.width}
+      height={marca.pattern.height}
+      class="pattern-imagem"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+)}
+
+<style>
+  .pattern-decorativo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .pattern-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.1;
+  }
+
+  .pattern-decorativo--sobre-escuro .pattern-imagem {
+    opacity: 0.07;
+  }
+</style>

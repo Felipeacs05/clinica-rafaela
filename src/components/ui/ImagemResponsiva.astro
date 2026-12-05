@@ -5,8 +5,9 @@
  * preservando dimensões intrínsecas (evita CLS) e molduras do Figma.
  */
 import { Image, Picture } from "astro:assets";
-import { imagens, type SlotImagemId } from "@/config/imagens";
+import MarcaDagua from "@/components/marca/MarcaDagua.astro";
 import type { SlotImagemMeta } from "@/config/esquemas";
+import { imagens, type SlotImagemId } from "@/config/imagens";
 
 interface Props {
   slotId: SlotImagemId;
@@ -68,10 +69,12 @@ const classeFoco = slotConfig.focoObjeto === "center top" ? "foco-topo" : "foco-
       class:list={["imagem-conteudo", classeFoco]}
     />
   )}
+  <MarcaDagua ativo={slotConfig.marcaDagua} />
 </div>
 
 <style>
   .moldura-imagem {
+    position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
