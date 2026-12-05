@@ -16,8 +16,9 @@ test-results/
 relatorios/
 coverage/
 
-# Documentos comerciais fora do escopo do site
+# Documentos comerciais e originais brutos de identidade visual fora do deploy
 apresentacao-proposta/
+docs/visual/
 
 # Sistema operacional e editor
 .DS_Store

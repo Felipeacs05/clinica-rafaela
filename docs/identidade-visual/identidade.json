@@ -1,0 +1,76 @@
+{
+  "cores": {
+    "areia": {
+      "hex": "#f2e2d2",
+      "rgb": "rgb(242, 226, 210)",
+      "cmyk": "C:6 M:13 Y:19 K:0",
+      "origem": "Tipografia e Paleta de Cores/E-tipografia.jpg",
+      "metodo": "texto"
+    },
+    "marrom": {
+      "hex": "#906749",
+      "rgb": "rgb(144, 103, 73)",
+      "cmyk": "C:32 M:52 Y:66 K:31",
+      "origem": "Tipografia e Paleta de Cores/E-tipografia.jpg",
+      "metodo": "texto"
+    },
+    "terracota": {
+      "hex": "#db8b72",
+      "rgb": "rgb(219, 139, 114)",
+      "cmyk": "C:12 M:53 Y:53 K:2",
+      "origem": "Tipografia e Paleta de Cores/E-tipografia.jpg",
+      "metodo": "texto"
+    }
+  },
+  "tipografia": {
+    "assinatura": {
+      "familia": "Halimun",
+      "uso": "Caligrafia da logomarca 'Entrelinhas' (embutida na arte do logo; sem licença web/woff2 na pasta)",
+      "origem": "Tipografia e Paleta de Cores/E-tipografia.jpg"
+    },
+    "corpo": {
+      "familia": "Poppins",
+      "pesos": [400, 500, 600],
+      "pacoteSelfHosted": "@fontsource/poppins",
+      "origem": "Tipografia e Paleta de Cores/E-tipografia.jpg"
+    },
+    "titulos": {
+      "familia": "Poppins",
+      "pesos": [500, 600],
+      "observacao": "Manual define apenas Halimun (caligráfica do logo) e Poppins; títulos editoriais usam Poppins (self-hosted) para coerência estrita com a marca",
+      "origem": "Tipografia e Paleta de Cores/E-tipografia.jpg"
+    }
+  },
+  "logo": {
+    "arquivos": {
+      "principal": "src/assets/marca/logo-principal-colorida.png",
+      "negativa": "src/assets/marca/logo-principal-negativa.png",
+      "mono": "src/assets/marca/logo-principal-mono.png",
+      "submarca": "src/assets/marca/submarca.png",
+      "pattern": "src/assets/marca/pattern-01.png",
+      "marcaDagua": "src/assets/marca/marca-dagua-01.png"
+    },
+    "proporcao": "2.91:1",
+    "areaDeRespeito": "Margem interna mínima de 3% em todos os lados na arte processada + padding vertical no cabeçalho",
+    "tamanhoMinimo": "Altura mínima de 44px no mobile e 64px no desktop para manter a assinatura legível"
+  },
+  "dados": {
+    "nomeEspaco": "Espaço Terapêutico Entrelinhas",
+    "nome": "Rafaela Amorim",
+    "primeiroNome": "Rafaela",
+    "profissao": "Psicóloga",
+    "crp": "03/8012",
+    "instagramUsuario": "@psi.rafaelamorim",
+    "instagramUrl": "https://www.instagram.com/psi.rafaelamorim/",
+    "cidade": "Feira de Santana",
+    "uf": "BA",
+    "estado": "Bahia",
+    "endereco": "[ENDEREÇO]",
+    "enderecoCompleto": "[ENDEREÇO COMPLETO]",
+    "bairro": "[BAIRRO]",
+    "cep": "[CEP]",
+    "diasHorarios": "[DIAS E HORÁRIOS]",
+    "whatsappExibicao": "[NÚMERO COM DDD]",
+    "emailExibicao": "[E-MAIL]"
+  }
+}
