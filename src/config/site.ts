@@ -14,6 +14,15 @@ const flagDemoEnv =
 
 const demonstracaoAtiva = flagDemoEnv !== "false";
 
+const flagContatoRealEnv =
+  typeof import.meta !== "undefined" && import.meta.env
+    ? import.meta.env.PUBLIC_CONTATO_ENVIO_REAL
+    : process.env.PUBLIC_CONTATO_ENVIO_REAL;
+
+// Permite testar o envio real de e-mail (/api/contato) mesmo enquanto PUBLIC_MODO_DEMO=true
+// mantém o site em noindex; em produção (PUBLIC_MODO_DEMO=false), o envio real fica ativo por padrão.
+const contatoEnvioRealAtivo = flagContatoRealEnv === "true" || !demonstracaoAtiva;
+
 const urlSiteEnv =
   typeof import.meta !== "undefined" && import.meta.env
     ? import.meta.env.PUBLIC_SITE_URL
@@ -57,6 +66,7 @@ export const visual = esquemaVisual.parse({
 
 export const modo = esquemaModo.parse({
   demonstracao: demonstracaoAtiva,
+  contatoEnvioReal: contatoEnvioRealAtivo,
   preencherAoTocar: true, // válido somente quando modo.demonstracao = true
   floatingWhatsAppEm: ["/contato"],
 });
