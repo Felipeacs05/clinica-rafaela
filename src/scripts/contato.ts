@@ -1,10 +1,10 @@
 /**
  * Interatividade do formulário de contato (/contato).
- * Validação acessível (aria-invalid + aria-live), proteção honeypot e zero envio em modo demo.
+ * Validação acessível (aria-invalid + aria-live), proteção honeypot,
+ * zero envio em modo demo local e envio real via POST /api/contato quando ativado.
  */
-import { clinica, modo } from "@/config/site";
+import { modo } from "@/config/site";
 import { conteudoContato } from "@/content/paginas/contato";
-import { construirUrlWhatsApp } from "@/lib/whatsapp";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -75,7 +75,7 @@ export function iniciarFormularioContato(): void {
     return primeiroInvalido;
   };
 
-  form.addEventListener("submit", (ev) => {
+  form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
 
     // Proteção honeypot: bots que preenchem o campo oculto são bloqueados silenciosamente
@@ -98,7 +98,7 @@ export function iniciarFormularioContato(): void {
     botao.disabled = true;
     botao.textContent = conteudoContato.formulario.botaoEnviando;
 
-    if (modo.demonstracao) {
+    if (!modo.contatoEnvioReal) {
       statusEl.textContent = conteudoContato.formulario.sucessoDemo;
       statusEl.dataset.estado = "sucesso";
       statusEl.hidden = false;
@@ -108,17 +108,45 @@ export function iniciarFormularioContato(): void {
       return;
     }
 
-    const texto = `Olá, ${clinica.primeiroNome}. Meu nome é ${nome.value.trim()} (${email.value.trim()}). ${mensagem.value.trim()}`;
-    const urlWpp = construirUrlWhatsApp(clinica, modo, texto);
-    if (urlWpp) {
-      window.open(urlWpp, "_blank", "noopener,noreferrer");
+    try {
+      const resposta = await fetch("/api/contato", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          nome: nome.value.trim(),
+          email: email.value.trim(),
+          mensagem: mensagem.value.trim(),
+          consentimento: consentimento.checked,
+          website: honeypot?.value ?? "",
+        }),
+      });
+
+      const dados = (await resposta.json().catch(() => null)) as {
+        ok?: boolean;
+        erro?: string;
+      } | null;
+
+      if (resposta.ok && dados?.ok) {
+        statusEl.textContent = conteudoContato.formulario.sucessoProducao;
+        statusEl.dataset.estado = "sucesso";
+        statusEl.hidden = false;
+        form.reset();
+      } else {
+        statusEl.textContent = dados?.erro || conteudoContato.formulario.erroEnvio;
+        statusEl.dataset.estado = "erro";
+        statusEl.hidden = false;
+      }
+    } catch {
+      statusEl.textContent = conteudoContato.formulario.erroEnvio;
+      statusEl.dataset.estado = "erro";
+      statusEl.hidden = false;
+    } finally {
+      botao.disabled = false;
+      botao.textContent = conteudoContato.formulario.botaoEnviar;
     }
-    statusEl.textContent = conteudoContato.formulario.sucessoProducao;
-    statusEl.dataset.estado = "sucesso";
-    statusEl.hidden = false;
-    form.reset();
-    botao.disabled = false;
-    botao.textContent = conteudoContato.formulario.botaoEnviar;
   });
 }
 

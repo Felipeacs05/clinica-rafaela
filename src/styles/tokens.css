@@ -83,6 +83,10 @@
     --cor-backdrop: var(--marca-backdrop);
     --nav-ativo-cor: var(--texto-destaque);
     --nav-ativo-decoracao: underline;
+    --rolagem-trilha: var(--superficie-pagina);
+    --rolagem-barra: color-mix(in srgb, var(--marca-marrom) 45%, var(--marca-areia));
+    --rolagem-barra-hover: var(--marca-marrom);
+    --rolagem-barra-ativa: var(--marca-terracota);
     --transicao-padrao: 180ms ease;
 
     /* =====================================================================

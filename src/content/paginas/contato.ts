@@ -58,6 +58,7 @@ const esquemaConteudoContato = z.object({
     botaoEnviando: z.string().min(1),
     sucessoDemo: z.string().min(1),
     sucessoProducao: z.string().min(1),
+    erroEnvio: z.string().min(1),
     erros: z.object({
       nome: z.string().min(1),
       email: z.string().min(1),
@@ -123,7 +124,8 @@ export const conteudoContato = esquemaConteudoContato.parse({
     botaoEnviando: "Enviando...",
     sucessoDemo:
       "Simulação concluída: em modo demonstração, sua mensagem não é enviada nem armazenada.",
-    sucessoProducao: "Mensagem preparada com sucesso. Em breve retornaremos pelo canal informado.",
+    sucessoProducao: "Mensagem enviada com sucesso. Em breve retornaremos pelo e-mail informado.",
+    erroEnvio: "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.",
     erros: {
       nome: "Informe seu nome para que possamos responder.",
       email: "Informe um endereço de e-mail válido.",
