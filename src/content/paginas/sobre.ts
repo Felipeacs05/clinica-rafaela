@@ -44,6 +44,24 @@ const esquemaConteudoSobre = z.object({
       )
       .length(3),
   }),
+  publicacoes: z.object({
+    eyebrow: z.string().min(1),
+    titulo: z.string().min(1),
+    subtitulo: z.string().min(1),
+    textoBotao: z.string().min(1),
+    itens: z
+      .array(
+        z.object({
+          titulo: z.string().min(1),
+          revista: z.string().min(1),
+          ano: z.string().min(4),
+          autores: z.string().min(1),
+          resumo: z.string().min(1),
+          arquivoPdf: z.string().startsWith("/"),
+        })
+      )
+      .min(1),
+  }),
   video: z.object({
     tituloSecao: z.string().min(1),
     tituloPainel: z.string().min(1),
@@ -67,7 +85,7 @@ export const conteudoSobre = esquemaConteudoSobre.parse({
     texto:
       "Acredito em um cuidado construído com presença, respeito e espaço para a singularidade de cada pessoa. Você não precisa chegar com uma história organizada para ser escutado.",
     botao: "Agendar primeira conversa",
-    legendaRetrato: "Retrato ilustrativo • substituir pela foto autorizada da profissional.",
+    legendaRetrato: "Rafaela Amorim • Psicóloga, CRP 03/8012",
   },
   trajetoria: {
     titulo: "Uma trajetória feita de estudo e escuta.",
@@ -111,6 +129,24 @@ export const conteudoSobre = esquemaConteudoSobre.parse({
       {
         titulo: "Seu ritmo é respeitado",
         texto: "Não há um roteiro que você precise seguir nem uma forma certa de sentir.",
+      },
+    ],
+  },
+  publicacoes: {
+    eyebrow: "PRODUÇÃO CIENTÍFICA",
+    titulo: "Artigos e publicações.",
+    subtitulo:
+      "Estudos publicados em revistas científicas sobre saúde mental, cuidado em rede e políticas públicas.",
+    textoBotao: "Ler artigo em PDF ↗",
+    itens: [
+      {
+        titulo: "Atenção em saúde mental em municípios de pequeno porte",
+        revista: "Mudanças – Psicologia da Saúde • v. 27, n. 1, p. 63–68",
+        ano: "2019",
+        autores: "Rafaela Silva Amorim Suzarte Ferreira, Helena Moraes Cortes e Paula Hayasi Pinho",
+        resumo:
+          "Revisão narrativa sobre os desafios do cuidado comunitário em saúde mental no SUS, destacando a Reforma Psiquiátrica, o fortalecimento da rede psicossocial (RAPS) e a importância do suporte também às famílias.",
+        arquivoPdf: "/documentos/atencao-saude-mental-municipios-pequeno-porte-2019.pdf",
       },
     ],
   },
