@@ -75,7 +75,7 @@ export const conteudoAgendamento = esquemaConteudoAgendamento.parse({
   etapa2: {
     titulo: "2. Como posso te encontrar?",
     avisoDemoTopo:
-      "Protótipo: toque nos campos para usar dados fictícios. Não digite nem envie dados pessoais.",
+      "Escolha os dias e o turno de sua preferência e informe seus dados para iniciar a conversa pelo WhatsApp.",
     campoNomeRotulo: "Nome *",
     campoNomePlaceholder: "Seu nome",
     campoNomeValorDemo: "Ana Silva (exemplo)",
@@ -89,8 +89,7 @@ export const conteudoAgendamento = esquemaConteudoAgendamento.parse({
       "Autorizo o contato sobre este agendamento. Li como meus dados serão tratados (LGPD).",
     linkPrivacidade: "Como seus dados são tratados ↗",
     botaoEnviar: "Solicitar agendamento",
-    notaDemoRodape:
-      "Demonstração sem envio de dados. No site publicado, o pedido só será confirmado após o retorno da clínica.",
+    notaDemoRodape: "O horário será confirmado diretamente pela clínica após o seu contato.",
     noscriptAviso:
       "Para solicitar o agendamento sem JavaScript, entre em contato diretamente pelos canais disponíveis na página de Contato.",
     erros: {
