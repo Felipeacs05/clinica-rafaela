@@ -18,6 +18,8 @@ describe("Configuração central e schemas Zod", () => {
     expect(clinica.nomeEspaco).toBe("Espaço Terapêutico Entrelinhas");
     expect(clinica.assinatura).toBe("ESPAÇO TERAPÊUTICO ENTRELINHAS");
     expect(clinica.crp).toBe("03/8012");
+    expect(clinica.endereco).toBe("Av. Getúlio Vargas, nº 2525 — 12º andar, Sala 1213");
+    expect(clinica.cep).toBe("44077-015");
     expect(clinica.whatsappExibicao).toBe("(75) 99271-9233");
     expect(clinica.whatsappE164).toBe("5575992719233");
     expect(clinica.emailExibicao).toBe("rafaela0403@hotmail.com");
@@ -59,12 +61,19 @@ describe("Configuração central e schemas Zod", () => {
     expect(videoApresentacao.poster).toBe("ambiente");
   });
 
-  it("valida disponibilidade demonstrativa de Junho de 2026 com dias 16 e 18", () => {
+  it("valida preferências de agendamento por dias da semana, turnos e modalidades", () => {
     expect(esquemaDisponibilidade.safeParse(disponibilidade).success).toBe(true);
-    expect(disponibilidade.mesTitulo).toBe("Junho de 2026");
-    expect(disponibilidade.diasDisponiveis.map((d) => d.dia)).toEqual([16, 18]);
-    expect(disponibilidade.diaInicialSelecionado).toBe(16);
-    expect(disponibilidade.horarioInicialSelecionado).toBe("10h30");
+    expect(disponibilidade.diasSemana.map((d) => d.id)).toEqual([
+      "segunda",
+      "terca",
+      "quarta",
+      "quinta",
+      "sexta",
+      "sabado",
+    ]);
+    expect(disponibilidade.turnos.map((t) => t.id)).toEqual(["manha", "tarde", "noite"]);
+    expect(disponibilidade.diaInicialSelecionado).toBe("segunda");
+    expect(disponibilidade.turnoInicialSelecionado).toBe("manha");
   });
 
   it("expõe os 5 links principais e os 7 botões do menu mobile", () => {

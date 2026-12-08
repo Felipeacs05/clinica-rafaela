@@ -1,107 +1,82 @@
 ---
 /**
- * Calendário interativo de agendamento alimentado por src/config/disponibilidade.ts.
- * Apenas os dias configurados em diasDisponiveis são botões interativos;
- * os demais recebem aria-disabled="true" e não respondem a clique ou teclado.
+ * Seletor de preferência de dias da semana e turno alimentado por src/config/disponibilidade.ts.
+ * Substitui calendário fixo por preferências perenes (sem datas vencidas).
  */
 import { disponibilidade } from "@/config/disponibilidade";
-import { modo } from "@/config/site";
-import {
-  formatarResumoSelecao,
-  formatarTituloHorarios,
-  gerarGradeMes,
-  obterHorariosDoDia,
-} from "@/lib/calendario";
+import { formatarResumoPreferencia, obterRotuloDia, obterRotuloTurno } from "@/lib/calendario";
 
-const grade = gerarGradeMes(disponibilidade);
-const diaInicial = disponibilidade.diaInicialSelecionado;
-const horarioInicial = disponibilidade.horarioInicialSelecionado;
-const horariosIniciais = obterHorariosDoDia(disponibilidade, diaInicial);
-const legenda = modo.demonstracao ? disponibilidade.legendaDemo : disponibilidade.legendaProducao;
+const diaInicialId = disponibilidade.diaInicialSelecionado;
+const turnoInicialId = disponibilidade.turnoInicialSelecionado;
+const diaInicialRotulo = obterRotuloDia(disponibilidade, diaInicialId);
+const turnoInicialRotulo = obterRotuloTurno(disponibilidade, turnoInicialId);
 ---
 
-<div
-  class="calendario-cartao"
-  data-calendario
-  data-mes-minusculo={disponibilidade.mesMinusculo}
-  data-dias-json={JSON.stringify(disponibilidade.diasDisponiveis)}
->
+<div class="calendario-cartao" data-calendario>
   <div class="calendario-topo">
-    <h3 class="calendario-mes">{disponibilidade.mesTitulo}</h3>
-    <p class="calendario-legenda">{legenda}</p>
+    <h3 class="calendario-mes">{disponibilidade.titulo}</h3>
+    <p class="calendario-legenda">{disponibilidade.legenda}</p>
   </div>
 
-  <div
-    class="calendario-grade"
-    role="group"
-    aria-label={`Calendário de ${disponibilidade.mesTitulo}`}
-  >
-    {disponibilidade.cabecalhoSemana.map((diaSemana) => (
-      <span class="calendario-semana" aria-hidden="true">
-        {diaSemana}
-      </span>
-    ))}
-
-    {grade.map((celula) => {
-      if (celula.dia === null) {
-        return <span class="calendario-vazia" aria-hidden="true" />;
-      }
-
-      if (!celula.disponivel) {
-        return (
-          <button
-            type="button"
-            class="calendario-dia calendario-dia-indisponivel"
-            disabled
-            aria-disabled="true"
-            tabindex="-1"
-          >
-            {celula.dia}
-          </button>
-        );
-      }
-
-      const selecionado = celula.dia === diaInicial;
-      return (
-        <button
-          type="button"
-          class="calendario-dia calendario-dia-disponivel"
-          data-dia={celula.dia}
-          aria-pressed={selecionado ? "true" : "false"}
-          aria-label={`${celula.dia} de ${disponibilidade.mesMinusculo}`}
-        >
-          {celula.dia}
-        </button>
-      );
-    })}
-  </div>
-
-  <div class="calendario-horarios-bloco">
-    <h4 id="calendario-titulo-horarios" class="calendario-horarios-titulo">
-      {formatarTituloHorarios(diaInicial, disponibilidade.mesMinusculo)}
+  <div class="calendario-bloco">
+    <h4 id="agendamento-titulo-dias" class="calendario-subtitulo">
+      {disponibilidade.tituloDias}
     </h4>
 
     <div
-      id="calendario-lista-horarios"
-      class="calendario-horarios-lista"
+      id="agendamento-lista-dias"
+      class="calendario-dias-lista"
       role="group"
-      aria-labelledby="calendario-titulo-horarios"
+      aria-labelledby="agendamento-titulo-dias"
     >
-      {horariosIniciais.map((horario) => (
-        <button
-          type="button"
-          class="horario-pilula"
-          data-horario={horario}
-          aria-pressed={horario === horarioInicial ? "true" : "false"}
-        >
-          {horario}
-        </button>
-      ))}
+      {disponibilidade.diasSemana.map((dia) => {
+        const selecionado = dia.id === diaInicialId;
+        return (
+          <button
+            type="button"
+            class="preferencia-pilula"
+            data-dia-semana={dia.id}
+            data-rotulo={dia.rotulo}
+            aria-pressed={selecionado ? "true" : "false"}
+          >
+            {dia.rotulo}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="calendario-bloco">
+    <h4 id="agendamento-titulo-turnos" class="calendario-subtitulo">
+      {disponibilidade.tituloTurnos}
+    </h4>
+
+    <div
+      id="agendamento-lista-turnos"
+      class="calendario-turnos-lista"
+      role="group"
+      aria-labelledby="agendamento-titulo-turnos"
+    >
+      {disponibilidade.turnos.map((turno) => {
+        const selecionado = turno.id === turnoInicialId;
+        return (
+          <button
+            type="button"
+            class="preferencia-pilula preferencia-turno"
+            data-turno={turno.id}
+            data-rotulo={turno.rotulo}
+            aria-pressed={selecionado ? "true" : "false"}
+          >
+            <span class="turno-rotulo">{turno.rotulo}</span>
+            <span class="turno-detalhe">{turno.detalhe}</span>
+          </button>
+        );
+      })}
     </div>
   </div>
 
   <p id="agendamento-resumo" class="calendario-resumo" aria-live="polite">
-    {formatarResumoSelecao(diaInicial, disponibilidade.mesMinusculo, horarioInicial)}
+    {formatarResumoPreferencia([diaInicialRotulo], turnoInicialRotulo)}
   </p>
 </div>
 
@@ -133,82 +108,45 @@ const legenda = modo.demonstracao ? disponibilidade.legendaDemo : disponibilidad
     color: var(--texto-secundario);
   }
 
-  .calendario-grade {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: var(--espaco-4) var(--espaco-2);
-    text-align: center;
-  }
-
-  .calendario-semana {
-    padding-block: var(--espaco-4);
-    font-size: var(--tipo-tamanho-16);
-    color: var(--texto-secundario);
-  }
-
-  .calendario-vazia {
-    min-height: var(--alvo-minimo);
-  }
-
-  .calendario-dia {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: var(--alvo-minimo);
-    border-radius: var(--raio-pilula);
-    font-size: var(--tipo-tamanho-16);
-    line-height: 1;
-  }
-
-  .calendario-dia-indisponivel {
-    color: var(--texto-secundario);
-    cursor: default;
-    user-select: none;
-  }
-
-  .calendario-dia-disponivel {
-    color: var(--texto-destaque);
-    font-weight: var(--peso-medio);
-    transition:
-      background-color var(--transicao-padrao),
-      color var(--transicao-padrao);
-  }
-
-  .calendario-dia-disponivel:hover {
-    background-color: var(--superficie-faixa);
-  }
-
-  .calendario-dia-disponivel[aria-pressed="true"] {
-    background-color: var(--texto-destaque);
-    color: var(--texto-sobre-rodape);
-  }
-
-  .calendario-horarios-bloco {
+  .calendario-bloco {
     display: flex;
     flex-direction: column;
     gap: var(--espaco-12);
   }
 
-  .calendario-horarios-titulo {
+  .calendario-subtitulo {
     font-size: var(--tipo-tamanho-20);
     line-height: var(--entrelinha-titulo);
   }
 
-  .calendario-horarios-lista {
-    display: flex;
-    flex-wrap: wrap;
+  .calendario-dias-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--espaco-12);
   }
 
-  .calendario-horarios-lista :global(.horario-pilula) {
+  @media (min-width: 480px) {
+    .calendario-dias-lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .calendario-turnos-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--espaco-12);
+  }
+
+  .preferencia-pilula {
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--espaco-2);
     min-height: var(--alvo-minimo);
-    padding: var(--espaco-10) var(--espaco-20);
+    padding: var(--espaco-10) var(--espaco-16);
     border: var(--borda-espessura) solid var(--borda-padrao);
-    border-radius: var(--raio-pilula);
+    border-radius: var(--raio-input);
     background-color: var(--superficie-pagina);
     color: var(--texto-destaque);
     font-size: var(--tipo-tamanho-16);
@@ -219,14 +157,25 @@ const legenda = modo.demonstracao ? disponibilidade.legendaDemo : disponibilidad
       border-color var(--transicao-padrao);
   }
 
-  .calendario-horarios-lista :global(.horario-pilula:hover) {
+  .preferencia-pilula:hover {
     background-color: var(--superficie-faixa);
   }
 
-  .calendario-horarios-lista :global(.horario-pilula[aria-pressed="true"]) {
+  .preferencia-pilula[aria-pressed="true"] {
     background-color: var(--texto-destaque);
     border-color: var(--texto-destaque);
     color: var(--texto-sobre-rodape);
+  }
+
+  .turno-rotulo {
+    font-weight: var(--peso-medio);
+    line-height: 1.2;
+  }
+
+  .turno-detalhe {
+    font-size: 0.875rem;
+    font-weight: var(--peso-regular);
+    opacity: 0.88;
   }
 
   .calendario-resumo {

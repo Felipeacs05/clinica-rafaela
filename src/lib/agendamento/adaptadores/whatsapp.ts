@@ -1,5 +1,5 @@
 /**
- * Adaptador de produção via WhatsApp (wa.me): não armazena dados em servidor,
+ * Adaptador via WhatsApp (wa.me): não armazena dados em servidor,
  * monta uma mensagem cordial com as preferências selecionadas e direciona para o WhatsApp oficial.
  */
 import { construirUrlWhatsApp } from "@/lib/whatsapp";
@@ -10,11 +10,14 @@ import type { AdaptadorEnvio, PedidoAgendamento, ResultadoEnvio } from "../tipos
  */
 export function montarMensagemAgendamento(pedido: PedidoAgendamento): string {
   const modalidadeRotulo = pedido.modalidade === "online" ? "Online" : "Presencial";
+  const diasTexto =
+    pedido.diasPreferencia.length > 0 ? pedido.diasPreferencia.join(", ") : "A combinar";
+
   const linhas = [
-    `Olá! Gostaria de solicitar uma primeira conversa.`,
+    `Olá, Rafaela! Gostaria de agendar uma primeira conversa.`,
     `Nome: ${pedido.nome}`,
     `WhatsApp: ${pedido.whatsapp}`,
-    `Preferência: ${pedido.dia} de ${pedido.mesMinusculo} • ${pedido.horario} (${modalidadeRotulo})`,
+    `Preferência: ${diasTexto} • ${pedido.turno} (${modalidadeRotulo})`,
   ];
 
   if (pedido.motivo && pedido.motivo.trim().length > 0) {
