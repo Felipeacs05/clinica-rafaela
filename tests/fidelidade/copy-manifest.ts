@@ -67,7 +67,7 @@ export const manifestoFidelidade: EntradaManifesto[] = [
       "SOBRE A PSICÓLOGA",
       "Antes de tudo, um encontro entre pessoas.",
       i("Sou {nome}, psicóloga, CRP {crp}."),
-      "Retrato ilustrativo • substituir pela foto autorizada da profissional.",
+      "Rafaela Amorim • Psicóloga, CRP 03/8012",
       "Uma trajetória feita de estudo e escuta.",
       "Minha trajetória",
       "Formação",
