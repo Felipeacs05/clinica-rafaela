@@ -55,9 +55,42 @@
 
 @layer base {
   html {
+    color-scheme: light;
     font-size: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--altura-cabecalho) + var(--espaco-24));
+  }
+
+  /* Barra de rolagem harmônica com a paleta da marca (Chrome/Edge/Safari) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--rolagem-trilha);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--rolagem-barra);
+    border-radius: var(--raio-pilula);
+    border: 2px solid var(--rolagem-trilha);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--rolagem-barra-hover);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--rolagem-barra-ativa);
+  }
+
+  /* Fallback padrão para navegadores sem ::-webkit-scrollbar (ex.: Firefox) */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--rolagem-barra) var(--rolagem-trilha);
+    }
   }
 
   body {

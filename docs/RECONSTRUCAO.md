@@ -45,7 +45,16 @@ Registro cronológico das Fases 0 a 8 de reconstrução do repositório `clinica
 
 ## Registro de Hashes e Entregas por Fase
 
-_(Atualizado ao final de cada fase)_
-
 - **Fase 0 (Backup)**: `backup/antes-da-reconstrucao` = `f8563a5` | `backup/release/site-completo` = `66b4ebd`
-- **Fase 1–2 (`docs/auditoria-e-inventario`)**: em execução
+- **Fases 1–2 (`docs/auditoria-e-inventario`)**: `19f76f8` (mergeada na `main`)
+- **Fase 3 (`fix/identidade-assets-marca`)**: `64d133a` (mergeada na `main`)
+- **Fase 4 (`fix/identidade-tokens`)**: `59bc3cd` (mergeada na `main`)
+- **Fase 5 (`fix/identidade-layout-global`)**: `1fe37c8` (mergeada na `main`)
+- **Fase 6 (`feat/em-construcao`)**: `4c03aea` (mergeada na `main`)
+- **Fase 7 (`feat/pagina-contato` + `feat/pagina-home`)**: `cde2df8` (merge `7e63237`) e `d93b4f4` (merge `93a6be7`)
+- **Fase 8 (Branches prontas, NÃO mergeadas na `main`)**:
+  - `feat/pagina-sobre`: `7d96e78`
+  - `feat/pagina-atendimento`: `ccf1a8d`
+  - `feat/pagina-agendamento`: `0301039`
+  - `feat/pagina-blog`: `6b60070`
+  - `feat/pagina-confirmacao`: `948602e`

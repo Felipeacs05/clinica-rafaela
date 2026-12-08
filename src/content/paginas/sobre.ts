@@ -22,7 +22,7 @@ const esquemaConteudoSobre = z.object({
   trajetoria: z.object({
     titulo: z.string().min(1),
     subtitulo: z.string().min(1),
-    paragrafos: z.array(z.string().min(1)).length(2),
+    paragrafos: z.array(z.string().min(1)).min(2),
     cartoes: z
       .array(
         z.object({
@@ -73,28 +73,31 @@ export const conteudoSobre = esquemaConteudoSobre.parse({
     titulo: "Uma trajetória feita de estudo e escuta.",
     subtitulo: "Minha trajetória",
     paragrafos: [
-      "[APRESENTAÇÃO DA TRAJETÓRIA PROFISSIONAL]",
-      "Este espaço contará como a psicóloga chegou à Psicologia, suas experiências e os temas que atravessam sua prática.",
+      "Há 15 anos, iniciei uma caminhada pela Psicologia que, ao longo do tempo, foi me ensinando que cuidar do outro exige, antes de tudo, disponibilidade para escutar, acolher e reconhecer a singularidade de cada história. Comecei na assistência social, atuando no CRAS, e encontrei depois na saúde mental outro campo profundo de aprendizado — em ambulatório de saúde mental, no Hospital-Dia e, por seis anos, na clínica e no ambulatório como psicóloga clínica.",
+      "Cada espaço por onde passei deixou marcas importantes na profissional que sou hoje. Aprendi que não existem histórias iguais, que o sofrimento não pode ser reduzido a um diagnóstico e que, muitas vezes, aquilo que alguém não consegue dizer encontra nas entrelinhas uma forma de se revelar.",
+      "Costumo dizer que não fui eu quem escolheu a Psicologia — foi a Psicologia que me escolheu. Ao longo desses 15 anos, fui compreendendo que a escuta é muito mais do que ouvir: é oferecer presença, reconhecer singularidades, acolher contradições e respeitar o tempo de cada sujeito.",
+      "“O melhor ainda não foi escrito. O melhor está nas entrelinhas.” — Clarice Lispector, Água Viva.",
     ],
     cartoes: [
       {
         titulo: "Formação",
-        texto: "Graduação em Psicologia • [INSTITUIÇÃO]",
+        texto: "Graduação em Psicologia • Faculdade de Tecnologia e Ciências (FTC)",
       },
       {
         titulo: "Aprofundamento",
-        texto: "[FORMAÇÃO COMPLEMENTAR OU ESPECIALIZAÇÃO]",
+        texto:
+          "Especializações em Gestão em Saúde (UFRB) e Saúde Mental e Atenção Psicossocial (IESFAC). Aluna especial do Mestrado em Saúde Coletiva (ISC/UFBA, 2024) e pós-graduação em andamento em ABA (CBI Miami).",
       },
       {
         titulo: "Prática profissional",
-        texto: "Registro CRP {crp} • Feira de Santana-BA",
+        texto: "15 anos de atuação • Registro CRP {crp} • Feira de Santana-BA",
       },
     ],
   },
   abordagem: {
     titulo: "Mais escuta. Menos rótulos.",
     texto:
-      "A abordagem é o caminho que orienta o trabalho clínico. A profissional apresentará aqui sua linha de atuação — [ABORDAGEM] — em palavras simples, explicando como ela aparece nos encontros.",
+      "Trabalho com a abordagem psicanalítica, em uma escuta qualificada, atenta e sem julgamentos. Antes de olhar para o sintoma, existe uma pessoa; antes de uma queixa, existe uma história — e é por meio dessa história que construímos possibilidades de elaborar vivências e descobrir novos caminhos.",
     pilares: [
       {
         titulo: "Sua história importa",
