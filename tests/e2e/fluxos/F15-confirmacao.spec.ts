@@ -19,7 +19,7 @@ test("F15: Dado /confirmacao, Quando verifico CTAs, blocos e ausência da faixa 
   await expect(
     page.getByRole("heading", { level: 1, name: "Um primeiro passo, com calma." })
   ).toBeVisible();
-  await expect(page.getByText("Simulação concluída")).toBeVisible();
+  await expect(page.getByText("Pedido encaminhado")).toBeVisible();
   await expect(page.getByRole("link", { name: "Voltar ao início" })).toHaveAttribute("href", "/");
   await expect(page.getByRole("link", { name: "Rever agendamento" })).toHaveAttribute(
     "href",
