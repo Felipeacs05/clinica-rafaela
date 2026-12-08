@@ -1,35 +1,23 @@
 /**
- * Testes unitários do gerador de calendário (src/lib/calendario.ts).
+ * Testes unitários dos utilitários de preferência de agendamento (src/lib/calendario.ts).
  */
 import { describe, expect, it } from "vitest";
 import { disponibilidade } from "@/config/disponibilidade";
-import {
-  formatarResumoSelecao,
-  formatarTituloHorarios,
-  gerarGradeMes,
-  obterHorariosDoDia,
-} from "@/lib/calendario";
+import { formatarResumoPreferencia, obterRotuloDia, obterRotuloTurno } from "@/lib/calendario";
 
-describe("calendário (src/lib/calendario.ts)", () => {
-  it("gera grade 7x5 (35 células) para Junho de 2026 com 5 vazias no final", () => {
-    const grade = gerarGradeMes(disponibilidade);
-    expect(grade).toHaveLength(35);
-    expect(grade[0]?.dia).toBe(1);
-    expect(grade[29]?.dia).toBe(30);
-    expect(grade.slice(30).every((c) => c.dia === null)).toBe(true);
+describe("preferências de agendamento (src/lib/calendario.ts)", () => {
+  it("resolve rótulos legíveis para dias da semana e turnos", () => {
+    expect(obterRotuloDia(disponibilidade, "segunda")).toBe("Segunda");
+    expect(obterRotuloDia(disponibilidade, "quarta")).toBe("Quarta");
+    expect(obterRotuloTurno(disponibilidade, "manha")).toBe("Manhã");
+    expect(obterRotuloTurno(disponibilidade, "tarde")).toBe("Tarde");
   });
 
-  it("marca apenas os dias 16 e 18 como disponíveis", () => {
-    const grade = gerarGradeMes(disponibilidade);
-    const disponiveis = grade.filter((c) => c.disponivel).map((c) => c.dia);
-    expect(disponiveis).toEqual([16, 18]);
-  });
-
-  it("retorna horários corretos por dia e formata título e resumo", () => {
-    expect(obterHorariosDoDia(disponibilidade, 16)).toEqual(["10h30", "14h00"]);
-    expect(obterHorariosDoDia(disponibilidade, 18)).toEqual(["09h00", "15h30"]);
-    expect(obterHorariosDoDia(disponibilidade, 15)).toEqual([]);
-    expect(formatarTituloHorarios(16, "junho")).toBe("Horários para 16 de junho");
-    expect(formatarResumoSelecao(16, "junho", "10h30")).toBe("Seleção: 16 de junho • 10h30");
+  it("formata o resumo da seleção com um ou múltiplos dias e turno", () => {
+    expect(formatarResumoPreferencia(["Segunda"], "Manhã")).toBe("Seleção: Segunda • Manhã");
+    expect(formatarResumoPreferencia(["Segunda", "Quarta"], "Tarde")).toBe(
+      "Seleção: Segunda, Quarta • Tarde"
+    );
+    expect(formatarResumoPreferencia([], "Noite")).toBe("Seleção: A combinar • Noite");
   });
 });
