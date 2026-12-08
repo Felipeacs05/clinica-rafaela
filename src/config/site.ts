@@ -14,6 +14,15 @@ const flagDemoEnv =
 
 const demonstracaoAtiva = flagDemoEnv !== "false";
 
+const flagContatoRealEnv =
+  typeof import.meta !== "undefined" && import.meta.env
+    ? import.meta.env.PUBLIC_CONTATO_ENVIO_REAL
+    : process.env.PUBLIC_CONTATO_ENVIO_REAL;
+
+// Permite testar o envio real de e-mail (/api/contato) mesmo enquanto PUBLIC_MODO_DEMO=true
+// mantém o site em noindex; em produção (PUBLIC_MODO_DEMO=false), o envio real fica ativo por padrão.
+const contatoEnvioRealAtivo = flagContatoRealEnv === "true" || !demonstracaoAtiva;
+
 const urlSiteEnv =
   typeof import.meta !== "undefined" && import.meta.env
     ? import.meta.env.PUBLIC_SITE_URL
@@ -33,10 +42,10 @@ export const clinica = esquemaClinica.parse({
   bairro: "[BAIRRO]",
   cep: "[CEP]",
   diasHorarios: "[DIAS E HORÁRIOS]",
-  whatsappExibicao: "[NÚMERO COM DDD]",
-  whatsappE164: null, // ex.: "5575999999999"
-  emailExibicao: "[E-MAIL]",
-  emailReal: null,
+  whatsappExibicao: "(75) 99271-9233",
+  whatsappE164: "5575992719233",
+  emailExibicao: "rafaela0403@hotmail.com",
+  emailReal: "rafaela0403@hotmail.com",
   instagramUsuario: "@psi.rafaelamorim",
   instagramUrl: "https://www.instagram.com/psi.rafaelamorim/",
 });
@@ -57,6 +66,7 @@ export const visual = esquemaVisual.parse({
 
 export const modo = esquemaModo.parse({
   demonstracao: demonstracaoAtiva,
+  contatoEnvioReal: contatoEnvioRealAtivo,
   preencherAoTocar: true, // válido somente quando modo.demonstracao = true
   floatingWhatsAppEm: ["/contato"],
 });

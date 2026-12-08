@@ -61,45 +61,45 @@ export const conteudoAtendimento = esquemaConteudoAtendimento.parse({
     // TODO(figma-P10): meta title e description derivados do H1 e subtítulo
     titulo: "Atendimento psicológico",
     descricao:
-      "Psicoterapia individual, atendimento online, terapia de casal e adolescentes com escuta ética e acolhedora.",
+      "Psicoterapia individual, atendimento online, adolescentes e infância com escuta psicanalítica, ética e acolhedora em Feira de Santana-BA.",
   },
   introducao: {
     eyebrow: "COMO POSSO TE ACOMPANHAR",
     titulo: "O cuidado encontra o seu momento.",
     texto:
-      "Diferentes formas de encontro, o mesmo compromisso com uma escuta ética e acolhedora. A indicação do atendimento é conversada com você.",
+      "Meu trabalho começa pelo encontro: uma escuta qualificada, atenta e sem julgamentos que acolhe não apenas o que chega em palavras, mas também os silêncios e aquilo que ainda não conseguiu ser dito.",
   },
   modalidades: {
     textoBotao: "Conversar sobre o atendimento",
-    nota: "Durações ilustrativas. Modalidades, públicos e tempos de sessão devem ser validados pela profissional antes da publicação.",
+    nota: "Sessões com duração aproximada de 50 minutos, nas modalidades presencial e online. Emissão de recibo para reembolso.",
     itens: [
       {
         icone: "sprout" satisfies NomeIcone,
         titulo: "Psicoterapia individual",
         descricao:
-          "Um espaço só seu para conversar sobre emoções, escolhas, relações e o que pede cuidado.",
+          "Um espaço só seu para olhar ansiedade, depressão, estresse, vínculos e autoconhecimento com escuta psicanalítica.",
         meta: "Adultos • cerca de 50 min",
       },
       {
         icone: "wind" satisfies NomeIcone,
         titulo: "Atendimento online",
         descricao:
-          "O encontro acontece por videochamada, com os mesmos cuidados de privacidade e sigilo.",
-        meta: "Adultos • cerca de 50 min",
-      },
-      {
-        icone: "heart" satisfies NomeIcone,
-        titulo: "Terapia de casal",
-        descricao:
-          "Um espaço de diálogo para olhar os vínculos e as formas de se relacionar, sem buscar culpados.",
-        meta: "Casais • de 60 a 80 min",
+          "O encontro acontece por videochamada, com os mesmos cuidados de privacidade, ética e sigilo do consultório.",
+        meta: "Adultos e adolescentes • cerca de 50 min",
       },
       {
         icone: "shield" satisfies NomeIcone,
         titulo: "Adolescentes",
         descricao:
-          "Escuta que considera essa etapa da vida, com combinados de sigilo e participação dos responsáveis.",
+          "Escuta que considera essa etapa da vida, com combinados de sigilo e participação cuidadosa dos responsáveis.",
         meta: "Adolescentes • cerca de 50 min",
+      },
+      {
+        icone: "heart" satisfies NomeIcone,
+        titulo: "Infância e desenvolvimento",
+        descricao:
+          "Olhar atento às primeiras relações, vínculos parentais, desenvolvimento infantil e acompanhamento a pessoas neurodivergentes.",
+        meta: "Infância • cerca de 50 min",
       },
     ],
   },
@@ -109,17 +109,20 @@ export const conteudoAtendimento = esquemaConteudoAtendimento.parse({
       {
         numero: "01",
         titulo: "Primeira conversa",
-        texto: "Conhecemos sua demanda e conversamos sobre o que você espera deste espaço.",
+        texto:
+          "Uma primeira escuta para conhecer sua história de vida, seus vínculos e o que trouxe você até a clínica — para além da queixa apresentada.",
       },
       {
         numero: "02",
         titulo: "Combinados claros",
-        texto: "Falamos sobre honorários, frequência, cancelamentos e modalidade, sem surpresas.",
+        texto:
+          "Falamos sobre honorários (com emissão de recibo para reembolso), frequência, cancelamentos e modalidade, sem surpresas.",
       },
       {
         numero: "03",
         titulo: "Um caminho possível",
-        texto: "A continuidade é construída em conjunto, de acordo com sua necessidade.",
+        texto:
+          "A continuidade é construída em conjunto, respeitando seu tempo e sua singularidade.",
       },
     ],
   },
