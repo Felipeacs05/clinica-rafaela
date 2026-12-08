@@ -8,7 +8,7 @@ import type { ImageMetadata } from "astro";
 import ambienteImg from "@/assets/imagens/ambiente.svg";
 import naturezaImg from "@/assets/imagens/natureza.svg";
 import pausaImg from "@/assets/imagens/pausa.svg";
-import retratoImg from "@/assets/imagens/retrato.svg";
+import retratoImg from "@/assets/imagens/retrato-rafaela.jpeg";
 import { esquemaSlotImagem, type SlotImagemMeta } from "./esquemas";
 
 export type SlotImagemId = SlotImagemMeta["id"];
@@ -45,12 +45,12 @@ const metadados = {
   }),
   retrato: esquemaSlotImagem.parse({
     id: "retrato",
-    alt: "Retrato ilustrativo de uma psicóloga sorrindo de forma serena em ambiente claro com plantas ao fundo",
+    alt: "Retrato da psicóloga Rafaela Amorim (CRP 03/8012), sorrindo de forma acolhedora",
     largura: 520,
     altura: 600,
     focoObjeto: "center top",
     formaMoldura: "arco-140",
-    legendaPadrao: "Retrato ilustrativo • substituir pela foto autorizada da profissional.",
+    legendaPadrao: "Rafaela Amorim • Psicóloga, CRP 03/8012",
   }),
 } as const;
 
