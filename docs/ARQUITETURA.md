@@ -59,7 +59,20 @@ Quando a profissional desejar integração futura com backend (e-mail, agenda ou
 
 ---
 
-## 4. Decisões de Stack
+## 4. Modelo de Publicação Progressiva (`paginas.ts` → `[pagina].astro`)
+
+Na `main`, apenas as páginas marcadas como `status: "ativa"` em `src/config/paginas.ts` possuem arquivo de rota dedicado. Todas as demais são geradas dinamicamente por `src/pages/[pagina].astro` exibindo `<EmConstrucao />` com `noindex, nofollow` e excluídas de `/sitemap.xml`:
+
+```mermaid
+flowchart LR
+  BR["Branch da página<br/>(ex.: feat/pagina-sobre)"] --> M["git merge --no-ff na main"]
+  M --> PG["src/config/paginas.ts<br/>sobre.status = 'ativa'"]
+  PG --> DYN["src/pages/[pagina].astro<br/>deixa de gerar /sobre"]
+  PG --> REAL["src/pages/sobre.astro<br/>assume a rota /sobre"]
+  PG --> MAP["src/pages/sitemap.xml.ts<br/>inclui /sobre no sitemap"]
+```
+
+## 5. Decisões de Stack
 
 | Camada         | Tecnologia                                                                                                                            | Motivo                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
