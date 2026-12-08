@@ -42,10 +42,10 @@ export const clinica = esquemaClinica.parse({
   bairro: "[BAIRRO]",
   cep: "[CEP]",
   diasHorarios: "[DIAS E HORÁRIOS]",
-  whatsappExibicao: "[NÚMERO COM DDD]",
-  whatsappE164: null, // ex.: "5575999999999"
-  emailExibicao: "[E-MAIL]",
-  emailReal: null,
+  whatsappExibicao: "(75) 99271-9233",
+  whatsappE164: "5575992719233",
+  emailExibicao: "rafaela0403@hotmail.com",
+  emailReal: "rafaela0403@hotmail.com",
   instagramUsuario: "@psi.rafaelamorim",
   instagramUrl: "https://www.instagram.com/psi.rafaelamorim/",
 });

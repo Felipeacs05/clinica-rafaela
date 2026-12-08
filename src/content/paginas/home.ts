@@ -93,7 +93,7 @@ export const conteudoHome = esquemaConteudoHome.parse({
     // TODO(figma-P10): meta title e description derivados do H1 e subtítulo
     titulo: "Um espaço seguro para cuidar de você",
     descricao:
-      "Psicologia em Feira de Santana-BA e atendimento online para adultos. Um espaço de escuta ética, respeito e cuidado.",
+      "Psicologia em Feira de Santana-BA e atendimento online. Um espaço de escuta psicanalítica, ética, respeito e cuidado.",
   },
   acolhimento: {
     // DECISAO(D5): eyebrow alterna entre desktop e mobile conforme protótipo
@@ -104,7 +104,7 @@ export const conteudoHome = esquemaConteudoHome.parse({
       "Não é preciso dar conta de tudo sem apoio. Aqui, você encontra escuta, respeito e tempo para olhar para o que sente.",
     ctaPrimario: "Agendar primeira conversa",
     ctaSecundario: "Como funciona",
-    nota: "Presencial em Feira de Santana e online para adultos.",
+    nota: "Presencial em Feira de Santana e atendimento online.",
     legendaFoto: "Imagem ilustrativa de um espaço de cuidado.",
   },
   confianca: {
@@ -163,8 +163,9 @@ export const conteudoHome = esquemaConteudoHome.parse({
     eyebrow: "QUEM VAI TE ESCUTAR",
     titulo: "Escuta atenta, de pessoa para pessoa.",
     paragrafoPrincipal:
-      "Sou {nome}, psicóloga, CRP {crp}. Este espaço nasce do compromisso com uma escuta respeitosa, que considera sua história e seu jeito de estar no mundo.",
-    paragrafoApoio: "Você não precisa se encaixar em uma expectativa para ser acolhido aqui.",
+      "Sou {nome}, psicóloga, CRP {crp}, com 15 anos de caminhada na Psicologia e atuação pela abordagem psicanalítica. Este espaço nasce do compromisso com uma escuta respeitosa, que reconhece a singularidade de cada história.",
+    paragrafoApoio:
+      "Antes de olhar para o sintoma, existe uma pessoa. Antes de uma queixa, existe uma história.",
     botao: "Conheça a psicóloga",
   },
   leituras: {
@@ -213,12 +214,12 @@ export const conteudoHome = esquemaConteudoHome.parse({
       {
         pergunta: "Posso fazer terapia online?",
         resposta:
-          "O encontro acontece por videochamada, com os mesmos cuidados de privacidade e sigilo. Atendimento online para adultos.",
+          "Sim. O encontro acontece por videochamada, com duração aproximada de 50 minutos e os mesmos cuidados de privacidade e sigilo do atendimento presencial.",
       },
       {
         pergunta: "Como funcionam valores e frequência?",
         resposta:
-          "Honorários, frequência e política de cancelamento são combinados antes do início do atendimento.",
+          "As sessões duram aproximadamente 50 minutos, com emissão de recibo para reembolso. Honorários, frequência e política de cancelamento são combinados antes do início do atendimento.",
       },
     ],
   },
