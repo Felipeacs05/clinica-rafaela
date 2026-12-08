@@ -61,6 +61,8 @@ const classeFoco = slotConfig.focoObjeto === "center top" ? "foco-topo" : "foco-
       alt={textoAlt}
       width={w}
       height={h}
+      widths={[w, w * 2, w * 3]}
+      quality={95}
       formats={["avif", "webp"]}
       sizes={sizes}
       loading={loading}
@@ -81,7 +83,14 @@ const classeFoco = slotConfig.focoObjeto === "center top" ? "foco-topo" : "foco-
     background-color: var(--superficie-faixa);
   }
 
+  .moldura-imagem :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   .imagem-conteudo {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -92,7 +101,7 @@ const classeFoco = slotConfig.focoObjeto === "center top" ? "foco-topo" : "foco-
   }
 
   .foco-topo {
-    object-position: center top;
+    object-position: 50% 8%;
   }
 
   .moldura-arco-180 {
