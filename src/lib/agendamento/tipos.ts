@@ -2,9 +2,8 @@
  * Contratos do fluxo de envio de agendamento (desacoplado por adaptadores).
  */
 export interface PedidoAgendamento {
-  dia: number;
-  mesMinusculo: string;
-  horario: string;
+  diasPreferencia: string[];
+  turno: string;
   modalidade: "presencial" | "online";
   nome: string;
   whatsapp: string;

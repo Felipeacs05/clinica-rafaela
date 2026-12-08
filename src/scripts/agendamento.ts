@@ -1,16 +1,11 @@
 /**
  * Interatividade da página de Agendamento:
- * seleção de dia/horário, seletor de modalidade, máscara de telefone BR,
- * preenchimento opcional por toque em demonstração, validação acessível e envio via adaptador.
+ * seleção de dias da semana (multi-seleção) e turno, seletor de modalidade,
+ * máscara de telefone BR, validação acessível e abertura do WhatsApp oficial com mensagem pronta.
  */
 import { escolherAdaptadorAgendamento } from "@/lib/agendamento/escolher-adaptador";
-import { formatarResumoSelecao, formatarTituloHorarios } from "@/lib/calendario";
+import { formatarResumoPreferencia } from "@/lib/calendario";
 import { aplicarMascaraTelefoneBr, validarTelefoneBr } from "@/lib/telefone";
-
-interface DiaConfig {
-  dia: number;
-  horarios: string[];
-}
 
 interface MensagensErro {
   resumo: string;
@@ -40,22 +35,18 @@ function definirErroCampo(
 
 export function inicializarAgendamento(): void {
   const form = document.getElementById("form-agendamento");
-  const calendario = document.querySelector<HTMLElement>("[data-calendario]");
+  const seletorPreferencias = document.querySelector<HTMLElement>("[data-calendario]");
   const seletorModalidade = document.querySelector<HTMLElement>("[data-seletor-modalidade]");
 
-  if (!(form instanceof HTMLFormElement) || !calendario || !seletorModalidade) return;
+  if (!(form instanceof HTMLFormElement) || !seletorPreferencias || !seletorModalidade) return;
   if (form.dataset.agendamentoInicializado === "true") return;
   form.dataset.agendamentoInicializado = "true";
 
-  const mesMinusculo = calendario.dataset.mesMinusculo || "junho";
-  const diasDisponiveis = JSON.parse(calendario.dataset.diasJson || "[]") as DiaConfig[];
   const erros = JSON.parse(form.dataset.errosJson || "{}") as MensagensErro;
 
-  const campoDia = document.getElementById("campo-dia") as HTMLInputElement | null;
-  const campoHorario = document.getElementById("campo-horario") as HTMLInputElement | null;
+  const campoDias = document.getElementById("campo-dias") as HTMLInputElement | null;
+  const campoTurno = document.getElementById("campo-turno") as HTMLInputElement | null;
   const campoModalidade = document.getElementById("campo-modalidade") as HTMLInputElement | null;
-  const tituloHorarios = document.getElementById("calendario-titulo-horarios");
-  const listaHorarios = document.getElementById("calendario-lista-horarios");
   const resumoSelecao = document.getElementById("agendamento-resumo");
   const notaModalidade = document.getElementById("agendamento-nota-modalidade");
   const resumoErros = document.getElementById("form-resumo-erros");
@@ -67,11 +58,9 @@ export function inicializarAgendamento(): void {
   const inputHoneypot = document.getElementById("campo-website") as HTMLInputElement | null;
 
   if (
-    !campoDia ||
-    !campoHorario ||
+    !campoDias ||
+    !campoTurno ||
     !campoModalidade ||
-    !tituloHorarios ||
-    !listaHorarios ||
     !resumoSelecao ||
     !notaModalidade ||
     !inputNome ||
@@ -82,61 +71,51 @@ export function inicializarAgendamento(): void {
     return;
   }
 
-  let diaAtual = Number(campoDia.value);
-  let horarioAtual = campoHorario.value;
+  let turnoAtual = campoTurno.value || "Manhã";
   let modalidadeAtual: "presencial" | "online" =
     campoModalidade.value === "online" ? "online" : "presencial";
 
+  const obterDiasSelecionados = (): string[] => {
+    const botoes = seletorPreferencias.querySelectorAll<HTMLButtonElement>(
+      'button[data-dia-semana][aria-pressed="true"]'
+    );
+    return Array.from(botoes)
+      .map((b) => b.dataset.rotulo || b.textContent?.trim() || "")
+      .filter(Boolean);
+  };
+
   const atualizarResumo = () => {
-    campoDia.value = String(diaAtual);
-    campoHorario.value = horarioAtual;
-    tituloHorarios.textContent = formatarTituloHorarios(diaAtual, mesMinusculo);
-    resumoSelecao.textContent = formatarResumoSelecao(diaAtual, mesMinusculo, horarioAtual);
+    const dias = obterDiasSelecionados();
+    campoDias.value = dias.join(", ");
+    campoTurno.value = turnoAtual;
+    resumoSelecao.textContent = formatarResumoPreferencia(dias, turnoAtual);
   };
 
-  const renderizarHorarios = (horarios: string[]) => {
-    listaHorarios.innerHTML = "";
-    horarios.forEach((h, indice) => {
-      const botao = document.createElement("button");
-      botao.type = "button";
-      botao.className = "horario-pilula";
-      botao.dataset.horario = h;
-      botao.setAttribute("aria-pressed", indice === 0 ? "true" : "false");
-      botao.textContent = h;
-      listaHorarios.appendChild(botao);
-    });
-    horarioAtual = horarios[0] ?? horarioAtual;
-    atualizarResumo();
-  };
-
-  // Delegação de clique nos dias selecionáveis
-  calendario.addEventListener("click", (evento) => {
+  // Delegação de clique nos dias da semana (multi-seleção, mantendo ao menos 1 ativo) e nos turnos
+  seletorPreferencias.addEventListener("click", (evento) => {
     const alvo = evento.target instanceof Element ? evento.target : null;
 
-    const botaoDia = alvo?.closest<HTMLButtonElement>("button[data-dia]");
+    const botaoDia = alvo?.closest<HTMLButtonElement>("button[data-dia-semana]");
     if (botaoDia) {
-      const novoDia = Number(botaoDia.dataset.dia);
-      const encontrado = diasDisponiveis.find((d) => d.dia === novoDia);
-      if (!encontrado) return;
+      const ativo = botaoDia.getAttribute("aria-pressed") === "true";
+      const totalAtivos = obterDiasSelecionados().length;
 
-      const todosDias = calendario.querySelectorAll<HTMLButtonElement>("button[data-dia]");
-      for (const btn of todosDias) {
-        btn.setAttribute("aria-pressed", btn === botaoDia ? "true" : "false");
-      }
+      // Garante que sempre reste pelo menos 1 dia selecionado
+      if (ativo && totalAtivos <= 1) return;
 
-      diaAtual = novoDia;
-      renderizarHorarios(encontrado.horarios);
+      botaoDia.setAttribute("aria-pressed", ativo ? "false" : "true");
+      atualizarResumo();
       return;
     }
 
-    const botaoHorario = alvo?.closest<HTMLButtonElement>("button[data-horario]");
-    if (botaoHorario && botaoHorario.dataset.horario) {
-      const todosHorarios =
-        listaHorarios.querySelectorAll<HTMLButtonElement>("button[data-horario]");
-      for (const btn of todosHorarios) {
-        btn.setAttribute("aria-pressed", btn === botaoHorario ? "true" : "false");
+    const botaoTurno = alvo?.closest<HTMLButtonElement>("button[data-turno]");
+    if (botaoTurno) {
+      const todosTurnos =
+        seletorPreferencias.querySelectorAll<HTMLButtonElement>("button[data-turno]");
+      for (const btn of todosTurnos) {
+        btn.setAttribute("aria-pressed", btn === botaoTurno ? "true" : "false");
       }
-      horarioAtual = botaoHorario.dataset.horario;
+      turnoAtual = botaoTurno.dataset.rotulo || turnoAtual;
       atualizarResumo();
     }
   });
@@ -179,21 +158,7 @@ export function inicializarAgendamento(): void {
     }
   });
 
-  // Preenchimento opcional ao tocar no modo demonstração (apenas em clique intencional)
-  const preencherAoTocar = form.dataset.preencherAoTocar === "true";
-  if (preencherAoTocar) {
-    for (const campo of [inputNome, inputWhatsApp, inputMotivo]) {
-      campo.addEventListener("click", () => {
-        const valorDemo = campo.dataset.demoValor;
-        if (valorDemo && campo.value.trim() === "" && !campo.hasAttribute("aria-invalid")) {
-          campo.value = valorDemo;
-          campo.select();
-        }
-      });
-    }
-  }
-
-  // Validação acessível e envio via adaptador
+  // Validação acessível e abertura do WhatsApp com mensagem pré-preenchida
   form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
@@ -244,19 +209,19 @@ export function inicializarAgendamento(): void {
     }
 
     const demonstracao = form.dataset.modoDemo !== "false";
+    const whatsappDireto = form.dataset.whatsappDireto === "true";
     const whatsappE164 = form.dataset.whatsappE164 || null;
     const rotaConfirmacao = form.dataset.rotaConfirmacao || "/confirmacao";
 
     const adaptador = escolherAdaptadorAgendamento(
-      { demonstracao },
+      { demonstracao, whatsappDireto },
       { whatsappE164 },
       rotaConfirmacao
     );
 
     const resultado = await adaptador.enviar({
-      dia: diaAtual,
-      mesMinusculo,
-      horario: horarioAtual,
+      diasPreferencia: obterDiasSelecionados(),
+      turno: turnoAtual,
       modalidade: modalidadeAtual,
       nome: inputNome.value.trim(),
       whatsapp: inputWhatsApp.value.trim(),
