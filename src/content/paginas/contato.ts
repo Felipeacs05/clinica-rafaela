@@ -82,7 +82,7 @@ export const conteudoContato = esquemaConteudoContato.parse({
   },
   localizacao: {
     mapaCidade: "{cidade}-{uf}",
-    mapaStatus: "Endereço a confirmar",
+    mapaStatus: "Av. Getúlio Vargas, 2525",
     mapaLegenda: "Mapa ilustrativo. O ponto não representa o endereço da clínica.",
     tituloEndereco: "Um lugar para ser acolhido.",
     linhaCidadeEstado: "{cidade}, {estado}",

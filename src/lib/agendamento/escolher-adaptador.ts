@@ -6,12 +6,16 @@ import { criarAdaptadorDemonstracao } from "./adaptadores/demonstracao";
 import { criarAdaptadorWhatsApp } from "./adaptadores/whatsapp";
 import type { AdaptadorEnvio } from "./tipos";
 
+export interface OpcoesAdaptadorAgendamento extends Pick<ConfigModo, "demonstracao"> {
+  whatsappDireto?: boolean;
+}
+
 export function escolherAdaptadorAgendamento(
-  configModo: Pick<ConfigModo, "demonstracao">,
+  configModo: OpcoesAdaptadorAgendamento,
   dadosClinica: Pick<DadosClinica, "whatsappE164">,
   rotaConfirmacao: string = "/confirmacao"
 ): AdaptadorEnvio {
-  if (!configModo.demonstracao && dadosClinica.whatsappE164) {
+  if (dadosClinica.whatsappE164 && (configModo.whatsappDireto || !configModo.demonstracao)) {
     return criarAdaptadorWhatsApp(dadosClinica.whatsappE164, rotaConfirmacao);
   }
   return criarAdaptadorDemonstracao(rotaConfirmacao);

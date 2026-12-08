@@ -1,7 +1,7 @@
 ---
 /**
  * Formulário acessível de agendamento com validação em pt-BR, máscara de WhatsApp,
- * honeypot oculto, link para diálogo LGPD e fallback <noscript>.
+ * honeypot oculto, envio direto para o WhatsApp oficial da clínica e fallback <noscript>.
  */
 import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
 import CampoCheckbox from "@/components/ui/CampoCheckbox.astro";
@@ -10,8 +10,15 @@ import { disponibilidade } from "@/config/disponibilidade";
 import { clinica, modo, rotas } from "@/config/site";
 import { conteudoAgendamento } from "@/content/paginas/agendamento";
 import { conteudoDialogos } from "@/content/paginas/dialogos";
+import { obterRotuloDia, obterRotuloTurno } from "@/lib/calendario";
 
 const etapa2 = conteudoAgendamento.etapa2;
+const diaInicialRotulo = obterRotuloDia(disponibilidade, disponibilidade.diaInicialSelecionado);
+const turnoInicialRotulo = obterRotuloTurno(
+  disponibilidade,
+  disponibilidade.turnoInicialSelecionado
+);
+const whatsappDiretoAtivo = Boolean(clinica.whatsappE164);
 ---
 
 <form
@@ -19,27 +26,22 @@ const etapa2 = conteudoAgendamento.etapa2;
   class="formulario-agendamento"
   novalidate
   data-modo-demo={modo.demonstracao ? "true" : "false"}
+  data-whatsapp-direto={whatsappDiretoAtivo ? "true" : "false"}
   data-preencher-ao-tocar={modo.demonstracao && modo.preencherAoTocar ? "true" : "false"}
   data-whatsapp-e164={clinica.whatsappE164 ?? ""}
   data-rota-confirmacao={rotas.confirmacao}
   data-erros-json={JSON.stringify(etapa2.erros)}
 >
-  {modo.demonstracao && <p class="formulario-aviso-demo">{etapa2.avisoDemoTopo}</p>}
+  <p class="formulario-aviso-demo">
+    {whatsappDiretoAtivo
+      ? "Ao enviar, abriremos o WhatsApp da clínica com sua mensagem já preenchida para confirmação do horário."
+      : etapa2.avisoDemoTopo}
+  </p>
 
   <div id="form-resumo-erros" class="formulario-resumo-erros" role="alert" hidden></div>
 
-  <input
-    type="hidden"
-    id="campo-dia"
-    name="dia"
-    value={String(disponibilidade.diaInicialSelecionado)}
-  />
-  <input
-    type="hidden"
-    id="campo-horario"
-    name="horario"
-    value={disponibilidade.horarioInicialSelecionado}
-  />
+  <input type="hidden" id="campo-dias" name="dias" value={diaInicialRotulo} />
+  <input type="hidden" id="campo-turno" name="turno" value={turnoInicialRotulo} />
   <input
     type="hidden"
     id="campo-modalidade"
@@ -106,7 +108,11 @@ const etapa2 = conteudoAgendamento.etapa2;
     </BotaoDestaque>
   </div>
 
-  {modo.demonstracao && <p class="formulario-nota-demo">{etapa2.notaDemoRodape}</p>}
+  <p class="formulario-nota-demo">
+    {whatsappDiretoAtivo
+      ? `WhatsApp oficial: ${clinica.whatsappExibicao}. Nenhum dado fica armazenado neste site.`
+      : etapa2.notaDemoRodape}
+  </p>
 
   <noscript>
     <p class="formulario-noscript">
