@@ -3,6 +3,7 @@
  * Página Sobre (/sobre) — seções S1 a S5 conforme ESPECIFICACAO-FIGMA.md 5.2
  * (desktop 3:24, mobile 3:32).
  */
+import BotaoContorno from "@/components/ui/BotaoContorno.astro";
 import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
 import CartaoFormacao from "@/components/ui/CartaoFormacao.astro";
 import Container from "@/components/ui/Container.astro";
@@ -105,7 +106,40 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
     </Container>
   </Secao>
 
-  <!-- S4 · Vídeo -->
+  <!-- S4 · Publicações científicas (lista escalável via src/content/paginas/sobre.ts) -->
+  <Secao espacamento="interna" ariaLabelledby="sobre-publicacoes-titulo">
+    <Container>
+      <div class="bloco-secao">
+        <div class="sobre-publicacoes-topo">
+          <Eyebrow>{conteudoSobre.publicacoes.eyebrow}</Eyebrow>
+          <h2 id="sobre-publicacoes-titulo" class="titulo-secao">
+            {conteudoSobre.publicacoes.titulo}
+          </h2>
+          <p class="texto-18 sobre-abordagem-intro">{conteudoSobre.publicacoes.subtitulo}</p>
+        </div>
+
+        <div class="sobre-publicacoes-lista">
+          {conteudoSobre.publicacoes.itens.map((pub) => (
+            <article class="cartao-publicacao">
+              <div class="cartao-publicacao-corpo">
+                <p class="cartao-publicacao-meta">{`${pub.revista} • ${pub.ano}`}</p>
+                <h3 class="cartao-publicacao-titulo">{pub.titulo}</h3>
+                <p class="cartao-publicacao-autores">{pub.autores}</p>
+                <p class="texto-16">{pub.resumo}</p>
+              </div>
+              <div class="cartao-publicacao-acao">
+                <BotaoContorno href={pub.arquivoPdf} externo={true}>
+                  {conteudoSobre.publicacoes.textoBotao}
+                </BotaoContorno>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </Secao>
+
+  <!-- S5 · Vídeo -->
   <Secao espacamento="interna" ariaLabelledby="sobre-video-titulo">
     <Container>
       <div class="bloco-secao">
@@ -240,6 +274,56 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
   .sobre-pilar-titulo {
     font-size: var(--tipo-tamanho-26);
     line-height: var(--entrelinha-titulo);
+  }
+
+  .sobre-publicacoes-topo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-16);
+  }
+
+  .sobre-publicacoes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-24);
+  }
+
+  .cartao-publicacao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-24);
+    padding: var(--espaco-28);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-cartao);
+    background-color: var(--superficie-cartao);
+  }
+
+  .cartao-publicacao-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+  }
+
+  .cartao-publicacao-meta {
+    font-size: var(--tipo-tamanho-16);
+    font-weight: var(--peso-medio);
+    color: var(--texto-destaque);
+  }
+
+  .cartao-publicacao-titulo {
+    font-size: var(--tipo-tamanho-24);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-principal);
+  }
+
+  .cartao-publicacao-autores {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-cartao);
+    color: var(--texto-secundario);
+  }
+
+  .cartao-publicacao-acao {
+    display: flex;
   }
 
   @media (min-width: 900px) {
