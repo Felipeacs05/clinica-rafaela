@@ -36,3 +36,15 @@
 - **Contexto**: `public/_headers` aplica `Content-Security-Policy` restritiva (`script-src 'self'; style-src 'self'`) no Cloudflare Pages.
 - **Decisão**: configurar `build.inlineStylesheets: "never"` e `vite.build.assetsInlineLimit: 0` em `astro.config.mjs`, além de substituir estilos inline em `ImagemResponsiva.astro` e `sprite.svg` por classes CSS.
 - **Consequências**: todos os estilos e scripts saem em arquivos externos em `/_astro/*` com cache imutável de 1 ano e zero violações de CSP.
+
+## ADR-007 — Identidade Visual Oficial Entrelinhas (`docs/visual/`)
+
+- **Contexto**: os arquivos oficiais da marca **Espaço Terapêutico Entrelinhas** (`docs/visual/`) definem paleta `#F2E2D2` / `#906749` / `#DB8B72`, fonte `Poppins` (+ `Halimun` caligráfica na arte do logo), `CRP-03/8012` e Instagram `@psi.rafaelamorim`.
+- **Decisão**: adotar a marca como fonte vencedora sobre o Figma para cores, tipografia, logotipos e dados cadastrais; estruturar `tokens.css` em duas camadas (marca → derivações `color-mix()` + aliases semânticos); remover `@fontsource-variable/inter` e `@fontsource-variable/fraunces` e instalar `@fontsource/poppins` self-hosted; separar os imports de imagem da marca em `src/config/marca.ts` para manter `site.ts` compatível com Node/Playwright.
+- **Consequências**: fidelidade integral à identidade da marca com contraste WCAG 2.2 AA provado matematicamente em teste unitário (`tests/unit/tokens.test.ts`), logo sem corte em todos os viewports (`1440/820/390/320px`) e zero dependência de CDN.
+
+## ADR-008 — Modelo de Publicação Progressiva (`paginas.ts` + `[pagina].astro`)
+
+- **Contexto**: a `main` deve publicar inicialmente apenas `/` (Início) e `/contato`, exibindo "Tela em construção" nas demais abas sem perder o menu completo e permitindo ativar cada página futura via merge sem conflito.
+- **Decisão**: centralizar o status em `src/config/paginas.ts` (uma linha por página separada por linha em branco), gerar automaticamente todas as rotas `"em-construcao"` via `src/pages/[pagina].astro` com `noindex, nofollow`, filtrar `src/pages/sitemap.xml.ts` por `status === "ativa"` e desacoplar `src/pages/index.astro` da coleção `blog`.
+- **Consequências**: qualquer branch de página pode ser mergeada na `main` com alteração de uma única linha em `paginas.ts`, sem colisão de rotas e com suíte de testes 100% adaptável.

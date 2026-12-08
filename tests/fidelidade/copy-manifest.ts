@@ -27,7 +27,7 @@ export const manifestoFidelidade: EntradaManifesto[] = [
       "Não é preciso dar conta de tudo sem apoio. Aqui, você encontra escuta, respeito e tempo para olhar para o que sente.",
       "Agendar primeira conversa",
       "Como funciona",
-      "Presencial em Feira de Santana e online para adultos.",
+      "Presencial em Feira de Santana e atendimento online.",
       "Imagem ilustrativa de um espaço de cuidado.",
       "Você não precisa atravessar tudo só.",
       "Como posso te ajudar",
@@ -43,7 +43,7 @@ export const manifestoFidelidade: EntradaManifesto[] = [
       "QUEM VAI TE ESCUTAR",
       "Escuta atenta, de pessoa para pessoa.",
       i(
-        "Sou {nome}, psicóloga, CRP {crp}. Este espaço nasce do compromisso com uma escuta respeitosa, que considera sua história e seu jeito de estar no mundo."
+        "Sou {nome}, psicóloga, CRP {crp}, com 15 anos de caminhada na Psicologia e atuação pela abordagem psicanalítica. Este espaço nasce do compromisso com uma escuta respeitosa, que reconhece a singularidade de cada história."
       ),
       "Conheça a psicóloga",
       "Palavras para fazer companhia.",
@@ -87,12 +87,12 @@ export const manifestoFidelidade: EntradaManifesto[] = [
       "Psicoterapia individual",
       "Adultos • cerca de 50 min",
       "Atendimento online",
-      "Terapia de casal",
-      "Casais • de 60 a 80 min",
       "Adolescentes",
       "Adolescentes • cerca de 50 min",
+      "Infância e desenvolvimento",
+      "Infância • cerca de 50 min",
       "Conversar sobre o atendimento",
-      "Durações ilustrativas. Modalidades, públicos e tempos de sessão devem ser validados pela profissional antes da publicação.",
+      "Sessões com duração aproximada de 50 minutos, nas modalidades presencial e online. Emissão de recibo para reembolso.",
       "Antes de começar, a gente combina.",
       "Primeira conversa",
       "Combinados claros",

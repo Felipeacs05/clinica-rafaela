@@ -35,6 +35,7 @@ export const esquemaVisual = z.object({
 
 export const esquemaModo = z.object({
   demonstracao: z.boolean(),
+  contatoEnvioReal: z.boolean().default(false),
   preencherAoTocar: z.boolean(),
   floatingWhatsAppEm: z.array(z.string().startsWith("/")),
 });

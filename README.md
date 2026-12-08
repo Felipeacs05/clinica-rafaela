@@ -47,10 +47,14 @@ O servidor local sobe em `http://localhost:4321` (galeria de componentes de dese
 - `npm run test:html` — validação de HTML gerado em `dist/` (`html-validate`)
 - `npm run lhci` — auditoria Lighthouse CI nas 6 rotas principais
 - `npm run pendencias` — lista `TODO(figma-*)`, `REVISAR-COM-PROFISSIONAL` e placeholders `[...]`
+- `npm run paginas:status` — exibe a tabela página × rota × status × branch (`src/config/paginas.ts`)
 - `npm run check` — executa toda a esteira (`lint`, `typecheck`, `test`, `build`, `test:e2e`, `test:a11y`)
 
 ## Documentação completa
 
+- [Publicação progressiva de páginas (Runbook)](docs/PUBLICACAO-DE-PAGINAS.md)
+- [Como trocar logo, cores, fontes e flags](docs/COMO-TROCAR.md)
+- [Identidade visual (Inventário, Tokens e Divergências)](docs/identidade-visual/INVENTARIO.md)
 - [Arquitetura do projeto](docs/ARQUITETURA.md)
 - [Como editar (receitas passo a passo)](docs/COMO-EDITAR.md)
 - [Mídias (fotos, vídeos e CSP)](docs/MIDIAS.md)

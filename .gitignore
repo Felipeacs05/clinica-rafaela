@@ -16,8 +16,9 @@ test-results/
 relatorios/
 coverage/
 
-# Documentos comerciais e originais brutos de identidade visual fora do deploy
+# Documentos comerciais, respostas de briefing e originais brutos fora do deploy
 apresentacao-proposta/
+docs/respostas-forms/
 docs/visual/
 
 # Sistema operacional e editor

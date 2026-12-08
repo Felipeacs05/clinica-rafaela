@@ -105,12 +105,32 @@ O Astro copia automaticamente tudo de `public/` para a raiz de `dist/`, onde o C
 
 ---
 
-## 7. Caminho Futuro (Opcional — Não Instalado Agora)
+## 7. Envio de E-mail do Formulário `/contato` (Pages Function + Resend)
 
-Por simplicidade (princípio YAGNI), o site não instala adaptador de servidor nem Functions neste momento — o modo produção usa o adaptador `src/lib/agendamento/adaptadores/whatsapp.ts`.
+O formulário da página `/contato` envia mensagens reais por meio da **Cloudflare Pages Function** em `functions/api/contato.ts` (`POST /api/contato`), integrada à API do **Resend** (plano gratuito: até 3.000 e-mails/mês e 100/dia).
+
+### Variáveis de ambiente no Cloudflare Pages (_Settings → Environment variables → Production_)
+
+| Variável                    | Tipo                   | Valor na fase de testes                                  | Valor em produção (com domínio próprio)                          |
+| --------------------------- | ---------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| `PUBLIC_CONTATO_ENVIO_REAL` | Text                   | `true`                                                   | `true` (ou automático quando `PUBLIC_MODO_DEMO=false`)           |
+| `RESEND_API_KEY`            | **Secret** (Encrypted) | `re_...` (chave criada no Resend)                        | Mesma chave `re_...`                                             |
+| `CONTATO_EMAIL_DESTINO`     | Text                   | `felipedocarmo05@gmail.com`                              | E-mail real da clínica (pode ser corporativo ou Gmail)           |
+| `CONTATO_EMAIL_REMETENTE`   | Text                   | `Espaço Terapêutico Entrelinhas <onboarding@resend.dev>` | `Espaço Terapêutico Entrelinhas <site@entrelinhasespaco.com.br>` |
+
+> **Observações importantes:**
+>
+> - Enquanto `PUBLIC_MODO_DEMO=true` e `PUBLIC_CONTATO_ENVIO_REAL` **não** estiver definida (ambiente local / CI / Playwright), o formulário roda em modo simulação local sem disparar requisições `POST`.
+> - No modo de testes com `onboarding@resend.dev`, o Resend entrega apenas para o e-mail dono da conta Resend (`felipedocarmo05@gmail.com`).
+> - Quando o domínio `entrelinhasespaco.com.br` for comprado e verificado no Resend (_Domains → Add Domain_ + registros DNS), basta atualizar `CONTATO_EMAIL_REMETENTE` e `CONTATO_EMAIL_DESTINO` no painel do Cloudflare Pages e clicar em **Retry deployment** — **sem alterar nenhuma linha de código**.
+> - Todo e-mail enviado inclui `reply_to` com o endereço digitado pelo visitante, permitindo responder diretamente pela caixa de entrada.
+
+---
+
+## 8. Caminho Futuro para Agendamento (Opcional — Não Instalado Agora)
 
 Caso a profissional deseje, no futuro, receber pedidos de agendamento diretamente por e-mail ou API sem depender do WhatsApp:
 
 1. Crie uma **Cloudflare Pages Function** em `functions/api/agendamento.ts` (o plano gratuito inclui 100.000 invocações/dia).
-2. Proteja o endpoint contra bots com **Cloudflare Turnstile** (gratuito, sem CAPTCHA invasivo) e integre envio transacional (ex.: Resend, Mailchannels ou webhook de agenda).
+2. Proteja o endpoint contra bots com **Cloudflare Turnstile** (gratuito, sem CAPTCHA invasivo) e reutilize a integração com o Resend.
 3. Crie um novo adaptador em `src/lib/agendamento/adaptadores/api.ts` implementando a interface `AdaptadorAgendamento` (`src/lib/agendamento/tipos.ts`) e selecione-o em `escolher-adaptador.ts` — sem precisar refatorar o formulário nem os componentes visuais.
