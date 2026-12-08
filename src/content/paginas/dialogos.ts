@@ -12,10 +12,12 @@ export const conteudoDialogos = {
     titulo: "Sua privacidade importa",
     // TODO(figma-P1) REVISAR-COM-PROFISSIONAL
     paragrafosDemo: [
-      "Este protótipo não envia nem armazena dados pessoais. No site publicado, as informações do formulário serão usadas apenas para responder ao seu contato, conforme a LGPD. Evite compartilhar detalhes sensíveis.",
+      "Respeitamos a sua privacidade. Os dados informados neste site — como nome, e-mail ou WhatsApp — são utilizados exclusivamente para responder ao seu contato e combinar seu atendimento, conforme a Lei Geral de Proteção de Dados (LGPD).",
+      "Nenhuma informação é vendida ou compartilhada com terceiros. Por cuidado e sigilo, evite compartilhar detalhes sensíveis neste primeiro contato.",
     ],
     paragrafosProducao: [
-      "As informações compartilhadas neste site são utilizadas exclusivamente para responder ao seu contato sobre atendimento psicológico, em conformidade com a LGPD. Evite compartilhar detalhes sensíveis no primeiro contato.",
+      "Respeitamos a sua privacidade. Os dados informados neste site — como nome, e-mail ou WhatsApp — são utilizados exclusivamente para responder ao seu contato e combinar seu atendimento, conforme a Lei Geral de Proteção de Dados (LGPD).",
+      "Nenhuma informação é vendida ou compartilhada com terceiros. Por cuidado e sigilo, evite compartilhar detalhes sensíveis neste primeiro contato.",
     ],
   },
   video: {
@@ -32,7 +34,7 @@ export const conteudoDialogos = {
     // TODO(figma-P1) REVISAR-COM-PROFISSIONAL
     paragrafos: [
       "WhatsApp: {whatsappExibicao}",
-      "O canal será conectado ao número oficial da clínica na publicação do site. Enquanto isso, você pode conhecer os horários demonstrativos na página de agendamento.",
+      "Você pode falar diretamente com o Espaço Terapêutico Entrelinhas pelo WhatsApp ou enviar sua preferência de dia e turno pela página de agendamento.",
     ],
   },
   comoChegar: {
@@ -41,8 +43,8 @@ export const conteudoDialogos = {
     // TODO(figma-P1) REVISAR-COM-PROFISSIONAL
     paragrafos: [
       "{enderecoCompleto}",
-      "{bairro}, {cidade}-{uf} • {cep}",
-      "Informações de acesso, estacionamento e ponto de referência serão confirmadas junto com o endereço oficial da clínica.",
+      "{cidade}-{uf} • CEP {cep}",
+      "Atendimento presencial com hora marcada. Caso precise de orientações de acesso ou estacionamento, fale conosco pelo WhatsApp.",
     ],
   },
 } as const;
