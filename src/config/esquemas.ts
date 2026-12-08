@@ -83,9 +83,16 @@ export const esquemaVideoApresentacao = z
     }
   });
 
-export const esquemaDiaDisponivel = z.object({
-  dia: z.number().int().min(1).max(31),
-  horarios: z.array(z.string().min(4)).min(1),
+export const esquemaDiaSemana = z.object({
+  id: z.string().min(1),
+  rotulo: z.string().min(1),
+  sigla: z.string().min(2),
+});
+
+export const esquemaTurno = z.object({
+  id: z.string().min(1),
+  rotulo: z.string().min(1),
+  detalhe: z.string().min(1),
 });
 
 export const esquemaModalidadeAgendamento = z.object({
@@ -95,19 +102,15 @@ export const esquemaModalidadeAgendamento = z.object({
 });
 
 export const esquemaDisponibilidade = z.object({
-  ano: z.number().int().min(2024),
-  mesIndice: z.number().int().min(0).max(11),
-  mesTitulo: z.string().min(1),
-  mesMinusculo: z.string().min(1),
-  legendaDemo: z.string().min(1),
-  legendaProducao: z.string().min(1),
-  totalDiasNoMes: z.number().int().min(28).max(31),
-  deslocamentoInicialSegunda: z.number().int().min(0).max(6),
-  cabecalhoSemana: z.array(z.string().length(1)).length(7),
-  diaInicialSelecionado: z.number().int().min(1).max(31),
-  horarioInicialSelecionado: z.string().min(4),
+  titulo: z.string().min(1),
+  legenda: z.string().min(1),
+  tituloDias: z.string().min(1),
+  tituloTurnos: z.string().min(1),
+  diaInicialSelecionado: z.string().min(1),
+  turnoInicialSelecionado: z.string().min(1),
   modalidadeInicial: z.enum(["presencial", "online"]),
-  diasDisponiveis: z.array(esquemaDiaDisponivel).min(1),
+  diasSemana: z.array(esquemaDiaSemana).min(1),
+  turnos: z.array(esquemaTurno).min(1),
   modalidades: z.array(esquemaModalidadeAgendamento).length(2),
 });
 

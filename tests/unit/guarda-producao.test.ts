@@ -53,9 +53,8 @@ describe("F28 — Guarda de produção (PUBLIC_MODO_DEMO=false)", () => {
       { whatsappE164: "5575999998888" }
     );
     const res = await adaptador.enviar({
-      dia: 16,
-      mesMinusculo: "junho",
-      horario: "10h30",
+      diasPreferencia: ["Segunda", "Quarta"],
+      turno: "Manhã",
       modalidade: "presencial",
       nome: "Teste",
       whatsapp: "(75) 99999-8888",
