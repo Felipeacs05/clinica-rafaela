@@ -295,7 +295,17 @@ const textoApresentacao = interpolar(conteudoHome.apresentacao.paragrafoPrincipa
     color: var(--texto-destaque);
   }
 
-  .grade-temas,
+  .grade-temas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espaco-24);
+  }
+
+  .grade-temas > :global(*) {
+    flex: 0 1 100%;
+  }
+
   .grade-artigos {
     display: grid;
     gap: var(--espaco-24);
@@ -347,7 +357,10 @@ const textoApresentacao = interpolar(conteudoHome.apresentacao.paragrafoPrincipa
       flex-flow: row wrap;
     }
 
-    .grade-temas,
+    .grade-temas > :global(*) {
+      flex: 0 1 calc((100% - var(--espaco-24)) / 2);
+    }
+
     .grade-artigos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -369,8 +382,8 @@ const textoApresentacao = interpolar(conteudoHome.apresentacao.paragrafoPrincipa
       aspect-ratio: 520 / 568;
     }
 
-    .grade-temas {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .grade-temas > :global(*) {
+      flex: 0 1 calc((100% - 2 * var(--espaco-24)) / 3);
     }
 
     .grade-artigos {
