@@ -146,9 +146,21 @@ export const conteudoHome = esquemaConteudoHome.parse({
       },
       {
         icone: "shield" satisfies NomeIcone,
-        titulo: "Infância e neurodivergência",
+        titulo: "Pessoas neurodivergentes",
         descricao:
-          "Olhar atento ao desenvolvimento infantil, aos vínculos familiares e às singularidades neurodivergentes.",
+          "Escuta atenta e acolhedora às singularidades neurodivergentes, ao desenvolvimento e aos vínculos.",
+      },
+      {
+        icone: "message" satisfies NomeIcone,
+        titulo: "Transtornos de Personalidade",
+        descricao:
+          "Acompanhamento clínico ético e continuado para compreender padrões afetivos, relacionais e de sofrimento.",
+      },
+      {
+        icone: "leaf" satisfies NomeIcone,
+        titulo: "Transtorno Bipolar",
+        descricao:
+          "Cuidado psicológico que acolhe as oscilações de humor e fortalece a construção de estabilidade e autonomia.",
       },
     ],
   },
