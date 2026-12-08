@@ -61,7 +61,7 @@ export const conteudoAtendimento = esquemaConteudoAtendimento.parse({
     // TODO(figma-P10): meta title e description derivados do H1 e subtítulo
     titulo: "Atendimento psicológico",
     descricao:
-      "Psicoterapia individual, atendimento online, adolescentes e infância com escuta psicanalítica, ética e acolhedora em Feira de Santana-BA.",
+      "Psicoterapia individual para adultos e idosos, atendimento online, adolescentes e infância com escuta psicanalítica, ética e acolhedora em Feira de Santana-BA.",
   },
   introducao: {
     eyebrow: "COMO POSSO TE ACOMPANHAR",
@@ -77,15 +77,15 @@ export const conteudoAtendimento = esquemaConteudoAtendimento.parse({
         icone: "sprout" satisfies NomeIcone,
         titulo: "Psicoterapia individual",
         descricao:
-          "Um espaço só seu para olhar ansiedade, depressão, estresse, vínculos e autoconhecimento com escuta psicanalítica.",
-        meta: "Adultos • cerca de 50 min",
+          "Um espaço só seu para adultos e idosos cuidarem de ansiedade, depressão, transtorno bipolar, transtornos de personalidade, estresse, vínculos e autoconhecimento.",
+        meta: "Adultos e idosos • cerca de 50 min",
       },
       {
         icone: "wind" satisfies NomeIcone,
         titulo: "Atendimento online",
         descricao:
           "O encontro acontece por videochamada, com os mesmos cuidados de privacidade, ética e sigilo do consultório.",
-        meta: "Adultos e adolescentes • cerca de 50 min",
+        meta: "Adultos, idosos e adolescentes • cerca de 50 min",
       },
       {
         icone: "shield" satisfies NomeIcone,
