@@ -43,10 +43,10 @@ test.describe("Home (/) — Fluxos F04 a F08", () => {
     expect(topoTitulo).toBeGreaterThanOrEqual(topoCabecalho - 2);
   });
 
-  test("F06: Os 4 cartões de tema levam para /atendimento", async ({ page }) => {
+  test("F06: Os 6 cartões de tema levam para /atendimento", async ({ page }) => {
     const cartoes = page.locator("a.cartao-tema");
-    await expect(cartoes).toHaveCount(4);
-    for (let i = 0; i < 4; i++) {
+    await expect(cartoes).toHaveCount(6);
+    for (let i = 0; i < 6; i++) {
       await expect(cartoes.nth(i)).toHaveAttribute("href", "/atendimento");
       await expect(cartoes.nth(i)).toContainText("Conhecer o atendimento ↗");
     }

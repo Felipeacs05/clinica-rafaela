@@ -28,6 +28,8 @@ const { icone, titulo, descricao, textoLink, href } = Astro.props;
   .cartao-tema {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: var(--espaco-20);
     padding: var(--espaco-28);
     border: var(--borda-espessura) solid var(--borda-padrao);
@@ -46,9 +48,10 @@ const { icone, titulo, descricao, textoLink, href } = Astro.props;
   }
 
   .cartao-tema-titulo {
-    font-size: var(--tipo-tamanho-26);
+    font-size: var(--tipo-tamanho-24);
     line-height: var(--entrelinha-titulo-home);
     color: var(--texto-principal);
+    overflow-wrap: break-word;
   }
 
   .cartao-tema-descricao {
@@ -62,5 +65,6 @@ const { icone, titulo, descricao, textoLink, href } = Astro.props;
     font-size: var(--tipo-tamanho-16);
     line-height: var(--entrelinha-cartao);
     color: var(--texto-destaque);
+    white-space: nowrap;
   }
 </style>
