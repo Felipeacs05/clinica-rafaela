@@ -43,11 +43,11 @@ export const conteudoConfirmacao = esquemaConteudoConfirmacao.parse({
   },
   topo: {
     titulo: "Um primeiro passo, com calma.",
-    subtituloDemo: "Assim será a confirmação do seu pedido.",
+    subtituloDemo: "Sua solicitação de primeira conversa foi preparada.",
     subtituloProducao: "Recebemos sua solicitação de primeira conversa.",
-    caixaDemoTitulo: "Simulação concluída",
+    caixaDemoTitulo: "Pedido encaminhado",
     caixaDemoTexto:
-      "Nenhum dado foi enviado e nenhum horário foi reservado. No site publicado, você receberá o retorno da clínica para confirmar disponibilidade, modalidade e combinados.",
+      "Conclua o envio da mensagem na janela do WhatsApp aberta. Em breve, a clínica retornará para confirmar disponibilidade, modalidade e combinados.",
     caixaProducaoTitulo: "Pedido encaminhado",
     caixaProducaoTexto:
       "Você receberá o retorno da clínica pelo WhatsApp informado para confirmar disponibilidade, modalidade e combinados.",
