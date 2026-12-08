@@ -37,7 +37,7 @@ const esquemaConteudoHome = z.object({
           descricao: z.string().min(1),
         })
       )
-      .length(4),
+      .min(4),
   }),
   primeirosPassos: z.object({
     titulo: z.string().min(1),
@@ -122,20 +122,33 @@ export const conteudoHome = esquemaConteudoHome.parse({
         descricao: "Quando os pensamentos não desaceleram e fica difícil estar no presente.",
       },
       {
+        icone: "sprout" satisfies NomeIcone,
+        titulo: "Depressão",
+        descricao:
+          "Um espaço de escuta acolhedora para atravessar momentos de dor, cansaço e perda de sentido.",
+      },
+      {
         icone: "heart" satisfies NomeIcone,
         titulo: "Relacionamentos",
         descricao: "Para olhar com cuidado para seus vínculos, limites e formas de se relacionar.",
       },
       {
-        icone: "sprout" satisfies NomeIcone,
-        titulo: "Luto e mudanças",
-        descricao: "Um espaço para acolher perdas, saudades e os novos caminhos da vida.",
+        icone: "briefcase" satisfies NomeIcone,
+        titulo: "Estresse e burnout",
+        descricao:
+          "Quando o esgotamento físico e emocional pede pausa, cuidado e novos limites no dia a dia.",
       },
       {
-        // TODO(figma-P5): screenshot 165247.png confirma ícone de maleta (briefcase); trocável aqui
-        icone: "briefcase" satisfies NomeIcone,
-        titulo: "Vida e carreira",
-        descricao: "Para conversar sobre escolhas, trabalho e o que faz sentido para você.",
+        icone: "compass" satisfies NomeIcone,
+        titulo: "Autoconhecimento",
+        descricao:
+          "Para elaborar sua história, reconhecer seus caminhos e descobrir novas formas de existir.",
+      },
+      {
+        icone: "shield" satisfies NomeIcone,
+        titulo: "Infância e neurodivergência",
+        descricao:
+          "Olhar atento ao desenvolvimento infantil, aos vínculos familiares e às singularidades neurodivergentes.",
       },
     ],
   },
