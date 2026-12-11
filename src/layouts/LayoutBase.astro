@@ -133,6 +133,14 @@ const paragrafosComoChegar = conteudoDialogos.comoChegar.paragrafos.map((p) =>
       id={conteudoDialogos.whatsapp.id}
       titulo={conteudoDialogos.whatsapp.titulo}
       paragrafos={paragrafosWhatsApp}
+      linkExterno={
+        clinica.whatsappE164
+          ? {
+              rotulo: `wa.me/${clinica.whatsappE164}`,
+              href: `https://wa.me/${clinica.whatsappE164}`,
+            }
+          : undefined
+      }
       textoBotaoFechar={conteudoDialogos.botaoFechar}
     />
     <Dialogo

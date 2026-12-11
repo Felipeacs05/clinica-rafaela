@@ -19,8 +19,6 @@ import { interpolar } from "@/lib/texto";
 import { construirUrlWhatsApp } from "@/lib/whatsapp";
 
 const urlWhatsApp = construirUrlWhatsApp(clinica, modo);
-const hrefEmail =
-  !modo.demonstracao && clinica.emailReal ? `mailto:${clinica.emailReal}` : "#canais";
 
 const mapaCidadeUf = interpolar(conteudoContato.localizacao.mapaCidade, clinica);
 const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEstado, clinica);
@@ -142,9 +140,6 @@ const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEsta
               </p>
               <p>{conteudoContato.canais.email.descricao}</p>
             </div>
-            <BotaoContorno href={hrefEmail} larguraTotal>
-              {conteudoContato.canais.email.botao}
-            </BotaoContorno>
           </article>
         </div>
       </div>
