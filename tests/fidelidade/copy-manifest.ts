@@ -28,7 +28,6 @@ export const manifestoFidelidade: EntradaManifesto[] = [
       "Agendar primeira conversa",
       "Como funciona",
       "Presencial em Feira de Santana e atendimento online.",
-      "Imagem ilustrativa de um espaço de cuidado.",
       "Você não precisa atravessar tudo só.",
       "Como posso te ajudar",
       "Ansiedade",

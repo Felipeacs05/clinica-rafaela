@@ -18,8 +18,10 @@ describe("Configuração central e schemas Zod", () => {
     expect(clinica.nomeEspaco).toBe("Espaço Terapêutico Entrelinhas");
     expect(clinica.assinatura).toBe("ESPAÇO TERAPÊUTICO ENTRELINHAS");
     expect(clinica.crp).toBe("03/8012");
-    expect(clinica.endereco).toBe("Av. Getúlio Vargas, nº 2525 — 12º andar, Sala 1213");
-    expect(clinica.cep).toBe("44077-015");
+    expect(clinica.endereco).toBe("Av. Getúlio Vargas, 792 — 6º andar, Sala 602");
+    expect(clinica.bairro).toBe("Centro");
+    expect(clinica.cep).toBe("44001-525");
+    expect(clinica.diasHorarios).toBe("Programação em breve disponível.");
     expect(clinica.whatsappExibicao).toBe("(75) 99271-9233");
     expect(clinica.whatsappE164).toBe("5575992719233");
     expect(clinica.emailExibicao).toBe("rafaela0403@hotmail.com");
