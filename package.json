@@ -31,7 +31,7 @@
   },
   "lint-staged": {
     "*.{ts,mts,js,mjs,astro}": [
-      "eslint --max-warnings=0",
+      "eslint --no-warn-ignored --max-warnings=0",
       "prettier --write"
     ],
     "*.{css,astro}": [
@@ -58,6 +58,7 @@
     "eslint": "^9.39.5",
     "eslint-plugin-astro": "^1.7.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
+    "hls.js": "^1.7.5",
     "html-validate": "^11.25.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
