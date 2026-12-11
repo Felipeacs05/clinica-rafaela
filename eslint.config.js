@@ -15,6 +15,8 @@ export default [
       "test-results/**",
       ".lighthouseci/**",
       "relatorios/**",
+      "public/vendor/**",
+      "public/videos/**",
     ],
   },
   js.configs.recommended,
