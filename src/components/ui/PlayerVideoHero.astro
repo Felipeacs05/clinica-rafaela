@@ -1,0 +1,432 @@
+---
+/**
+ * Player de vídeo personalizado com estética da marca (paleta areia/marrom/terracota).
+ * Substitui a barra escura nativa do navegador por capa limpa, indicador suave de
+ * carregamento e barra flutuante translúcida com progresso terracota e controles acessíveis.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  legendasVtt: string;
+  tituloAcessivel: string;
+}
+
+const { src, poster, legendasVtt, tituloAcessivel } = Astro.props;
+---
+
+<div class="player-hero" data-player-video data-estado="parado">
+  <video class="player-video" playsinline preload="none" poster={poster} title={tituloAcessivel}>
+    <source src={src} type="video/mp4" />
+    <track kind="captions" srclang="pt-BR" label="Português" src={legendasVtt} />
+  </video>
+
+  <!-- Capa inicial com botão central de reprodução -->
+  <button
+    type="button"
+    class="player-capa-play"
+    data-acao="play-inicial"
+    aria-label={`Reproduzir: ${tituloAcessivel}`}
+  >
+    <span class="player-capa-circulo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M8 5.14v14l11-7-11-7z"></path>
+      </svg>
+    </span>
+  </button>
+
+  <!-- Indicador sutil de carregamento / buffering -->
+  <div class="player-carregando" role="status" aria-live="polite">
+    <span class="player-spinner" aria-hidden="true"></span>
+    <span class="sr-only">Carregando vídeo</span>
+  </div>
+
+  <!-- Barra de controles flutuante na paleta da marca -->
+  <div class="player-controles" role="group" aria-label="Controles do vídeo">
+    <button
+      type="button"
+      class="player-btn"
+      data-acao="alternar-play"
+      aria-label="Reproduzir ou pausar vídeo"
+    >
+      <svg
+        class="icone-play"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M8 5.14v14l11-7-11-7z"></path>
+      </svg>
+      <svg
+        class="icone-pause"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z"></path>
+      </svg>
+    </button>
+
+    <span class="player-tempo" data-tempo>
+      0:00 / 0:00
+    </span>
+
+    <div class="player-progresso-caixa">
+      <progress class="player-buffer" data-buffer value="0" max="100" aria-hidden="true"></progress>
+      <progress
+        class="player-progresso"
+        data-progresso
+        value="0"
+        max="100"
+        aria-hidden="true"
+      ></progress>
+      <input
+        type="range"
+        class="player-seek"
+        data-seek
+        min="0"
+        max="100"
+        step="0.1"
+        value="0"
+        aria-label="Avançar ou voltar no vídeo"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="player-btn"
+      data-acao="alternar-mudo"
+      aria-label="Ativar ou desativar som"
+    >
+      <svg
+        class="icone-som"
+        viewBox="0 0 24 24"
+        width="19"
+        height="19"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg
+        class="icone-mudo"
+        viewBox="0 0 24 24"
+        width="19"
+        height="19"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="player-btn"
+      data-acao="tela-cheia"
+      aria-label="Abrir em tela cheia"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  import "@/scripts/player-video";
+</script>
+
+<style>
+  .player-hero {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--arco-hero) var(--arco-hero) var(--raio-foto) var(--raio-foto);
+    background-color: var(--superficie-faixa);
+  }
+
+  .player-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+  }
+
+  /* Capa inicial */
+  .player-capa-play {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--player-overlay-capa);
+    transition:
+      opacity var(--transicao-padrao),
+      background-color var(--transicao-padrao);
+  }
+
+  .player-capa-circulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding-left: 0.25rem;
+    border-radius: var(--raio-pilula);
+    border: 2px solid var(--player-barra-borda);
+    background-color: var(--acao-fundo);
+    color: var(--acao-texto);
+    transition:
+      transform var(--transicao-padrao),
+      background-color var(--transicao-padrao);
+  }
+
+  .player-capa-play:hover .player-capa-circulo {
+    transform: scale(1.06);
+    background-color: var(--estado-destaque-hover);
+  }
+
+  .player-hero[data-estado="tocando"] .player-capa-play,
+  .player-hero[data-estado="carregando"] .player-capa-play {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Indicador de carregamento / buffering */
+  .player-carregando {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transicao-padrao);
+  }
+
+  .player-hero[data-estado="carregando"] .player-carregando {
+    opacity: 1;
+  }
+
+  .player-spinner {
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--raio-pilula);
+    border: 3px solid var(--player-trilha-buffer);
+    border-top-color: var(--acao-fundo);
+    animation: player-girar 0.85s linear infinite;
+  }
+
+  @keyframes player-girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Barra flutuante de controles */
+  .player-controles {
+    position: absolute;
+    left: var(--espaco-16);
+    right: var(--espaco-16);
+    bottom: var(--espaco-16);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-10);
+    padding: var(--espaco-6) var(--espaco-12);
+    border: var(--borda-espessura) solid var(--player-barra-borda);
+    border-radius: var(--raio-pilula);
+    background-color: var(--player-barra-fundo);
+    color: var(--texto-sobre-rodape);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition:
+      opacity var(--transicao-padrao),
+      transform var(--transicao-padrao);
+  }
+
+  .player-hero[data-iniciado="true"] .player-controles {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .player-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--alvo-minimo);
+    min-height: var(--alvo-minimo);
+    border-radius: var(--raio-pilula);
+    color: var(--texto-sobre-rodape);
+    flex-shrink: 0;
+    transition: background-color var(--transicao-padrao);
+  }
+
+  .player-btn:hover {
+    background-color: var(--player-trilha-fundo);
+  }
+
+  .player-btn .icone-pause,
+  .player-hero[data-estado="tocando"] .player-btn .icone-play {
+    display: none;
+  }
+
+  .player-hero[data-estado="tocando"] .player-btn .icone-pause {
+    display: block;
+  }
+
+  .player-btn .icone-mudo,
+  .player-hero[data-mudo="true"] .player-btn .icone-som {
+    display: none;
+  }
+
+  .player-hero[data-mudo="true"] .player-btn .icone-mudo {
+    display: block;
+  }
+
+  .player-tempo {
+    font-size: 0.8125rem;
+    font-weight: var(--peso-medio);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .player-progresso-caixa {
+    position: relative;
+    flex: 1;
+    height: var(--alvo-minimo);
+    display: flex;
+    align-items: center;
+    min-width: 60px;
+  }
+
+  .player-buffer,
+  .player-progresso {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: var(--raio-pilula);
+    overflow: hidden;
+    appearance: none;
+    background-color: transparent;
+    pointer-events: none;
+  }
+
+  .player-buffer {
+    background-color: var(--player-trilha-fundo);
+  }
+
+  .player-buffer::-webkit-progress-bar {
+    background-color: var(--player-trilha-fundo);
+    border-radius: var(--raio-pilula);
+  }
+
+  .player-buffer::-webkit-progress-value {
+    background-color: var(--player-trilha-buffer);
+    border-radius: var(--raio-pilula);
+  }
+
+  .player-buffer::-moz-progress-bar {
+    background-color: var(--player-trilha-buffer);
+    border-radius: var(--raio-pilula);
+  }
+
+  .player-progresso::-webkit-progress-bar {
+    background-color: transparent;
+    border-radius: var(--raio-pilula);
+  }
+
+  .player-progresso::-webkit-progress-value {
+    background-color: var(--acao-fundo);
+    border-radius: var(--raio-pilula);
+    transition: width 100ms linear;
+  }
+
+  .player-progresso::-moz-progress-bar {
+    background-color: var(--acao-fundo);
+    border-radius: var(--raio-pilula);
+  }
+
+  .player-seek {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: var(--alvo-minimo);
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .player-seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--raio-pilula);
+    background-color: var(--texto-sobre-rodape);
+    border: 2px solid var(--acao-fundo);
+    cursor: pointer;
+  }
+
+  .player-seek::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--raio-pilula);
+    background-color: var(--texto-sobre-rodape);
+    border: 2px solid var(--acao-fundo);
+    cursor: pointer;
+  }
+
+  @media (max-width: 479px) {
+    .player-controles {
+      left: var(--espaco-8);
+      right: var(--espaco-8);
+      bottom: var(--espaco-10);
+      gap: var(--espaco-4);
+      padding: var(--espaco-4) var(--espaco-8);
+    }
+
+    .player-tempo {
+      font-size: 0.75rem;
+    }
+  }
+</style>
