@@ -30,7 +30,7 @@ export const disponibilidade = esquemaDisponibilidade.parse({
     {
       id: "presencial",
       rotulo: "Presencial",
-      nota: "Av. Getúlio Vargas, nº 2525 — 12º andar, Sala 1213, Feira de Santana.",
+      nota: "Av. Getúlio Vargas, 792 — Centro, 6º andar, Sala 602, Feira de Santana.",
     },
     {
       id: "online",
