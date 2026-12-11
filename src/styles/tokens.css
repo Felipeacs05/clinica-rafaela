@@ -87,6 +87,11 @@
     --rolagem-barra: color-mix(in srgb, var(--marca-marrom) 45%, var(--marca-areia));
     --rolagem-barra-hover: var(--marca-marrom);
     --rolagem-barra-ativa: var(--marca-terracota);
+    --player-barra-fundo: color-mix(in srgb, var(--marca-marrom) 82%, transparent);
+    --player-barra-borda: color-mix(in srgb, var(--marca-areia) 38%, transparent);
+    --player-trilha-fundo: color-mix(in srgb, var(--marca-areia) 28%, transparent);
+    --player-trilha-buffer: color-mix(in srgb, var(--marca-areia) 55%, transparent);
+    --player-overlay-capa: color-mix(in srgb, var(--marca-marrom) 22%, transparent);
     --transicao-padrao: 180ms ease;
 
     /* =====================================================================
