@@ -9,10 +9,14 @@ interface Props {
   id: string;
   titulo: string;
   paragrafos: readonly string[];
+  linkExterno?: {
+    rotulo: string;
+    href: string;
+  };
   textoBotaoFechar: string;
 }
 
-const { id, titulo, paragrafos, textoBotaoFechar } = Astro.props;
+const { id, titulo, paragrafos, linkExterno, textoBotaoFechar } = Astro.props;
 const tituloId = `${id}-titulo`;
 ---
 
@@ -25,6 +29,18 @@ const tituloId = `${id}-titulo`;
       {paragrafos.map((linha) => (
         <p>{linha}</p>
       ))}
+      {linkExterno && (
+        <p>
+          <a
+            href={linkExterno.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dialogo-link-externo"
+          >
+            {linkExterno.rotulo}
+          </a>
+        </p>
+      )}
     </div>
     <BotaoContorno larguraTotal fechaDialogo>
       {textoBotaoFechar}
@@ -65,5 +81,16 @@ const tituloId = `${id}-titulo`;
     gap: var(--espaco-12);
     font-size: var(--tipo-tamanho-16);
     line-height: var(--entrelinha-corpo);
+  }
+
+  .dialogo-link-externo {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    font-weight: var(--peso-medio);
+    color: var(--texto-destaque);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    word-break: break-all;
   }
 </style>
