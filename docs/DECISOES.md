@@ -48,3 +48,9 @@
 - **Contexto**: a `main` deve publicar inicialmente apenas `/` (Início) e `/contato`, exibindo "Tela em construção" nas demais abas sem perder o menu completo e permitindo ativar cada página futura via merge sem conflito.
 - **Decisão**: centralizar o status em `src/config/paginas.ts` (uma linha por página separada por linha em branco), gerar automaticamente todas as rotas `"em-construcao"` via `src/pages/[pagina].astro` com `noindex, nofollow`, filtrar `src/pages/sitemap.xml.ts` por `status === "ativa"` e desacoplar `src/pages/index.astro` da coleção `blog`.
 - **Consequências**: qualquer branch de página pode ser mergeada na `main` com alteração de uma única linha em `paginas.ts`, sem colisão de rotas e com suíte de testes 100% adaptável.
+
+## ADR-006 — Streaming HLS Full HD (CRF 18) com `hls.js` self-hosted sob demanda
+
+- **Contexto**: o vídeo mestre de apresentação (`IMG_0482.MOV`, 4K, 353 MB) perde nitidez se comprimido para um único MP4 abaixo do limite de 25 MiB do Cloudflare Pages.
+- **Decisão**: fatiar o vídeo em segmentos HLS de 4s (`public/videos/hero/seg-*.ts`, Full HD 1080×1920, CRF 18, máx. ~2–3 MiB por segmento) e copiar `hls.light.min.js` da devDependency `hls.js` para `public/vendor/`, carregado sob demanda apenas quando o visitante clica em reproduzir em navegadores sem HLS nativo (Safari/iOS reproduzem nativamente).
+- **Consequências**: qualidade visual de estúdio no plano gratuito do Cloudflare Pages sem cartão de crédito, zero CDN externa (LGPD), início instantâneo e 0 bytes adicionais no carregamento inicial da página.
