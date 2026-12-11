@@ -249,7 +249,9 @@ const textoApresentacao = interpolar(conteudoHome.apresentacao.paragrafoPrincipa
 
   .hero-imagem {
     width: 100%;
-    aspect-ratio: 342 / 360;
+    max-width: 340px;
+    aspect-ratio: 4 / 5;
+    margin-inline: auto;
   }
 
   .faixa-confianca {
@@ -371,7 +373,9 @@ const textoApresentacao = interpolar(conteudoHome.apresentacao.paragrafoPrincipa
     }
 
     .hero-imagem {
-      aspect-ratio: 520 / 568;
+      max-width: 390px;
+      aspect-ratio: 4 / 5;
+      max-height: min(500px, calc(100dvh - 180px));
     }
 
     .grade-temas > :global(*) {
