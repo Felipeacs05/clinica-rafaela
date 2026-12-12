@@ -23,6 +23,15 @@ const flagContatoRealEnv =
 // mantém o site em noindex; em produção (PUBLIC_MODO_DEMO=false), o envio real fica ativo por padrão.
 const contatoEnvioRealAtivo = flagContatoRealEnv === "true" || !demonstracaoAtiva;
 
+const flagIndexacaoEnv =
+  typeof import.meta !== "undefined" && import.meta.env
+    ? import.meta.env.PUBLIC_INDEXACAO_ATIVA
+    : process.env.PUBLIC_INDEXACAO_ATIVA;
+
+// Permite liberar indexação no Google (index,follow + robots.txt + sitemap.xml) apenas para
+// páginas ativas; páginas em construção continuam sempre com noindex,nofollow.
+const indexacaoAtiva = flagIndexacaoEnv === "true" || !demonstracaoAtiva;
+
 const urlSiteEnv =
   typeof import.meta !== "undefined" && import.meta.env
     ? import.meta.env.PUBLIC_SITE_URL
@@ -67,6 +76,7 @@ export const visual = esquemaVisual.parse({
 export const modo = esquemaModo.parse({
   demonstracao: demonstracaoAtiva,
   contatoEnvioReal: contatoEnvioRealAtivo,
+  indexacaoAtiva,
   preencherAoTocar: true, // válido somente quando modo.demonstracao = true
   floatingWhatsAppEm: ["/contato"],
 });

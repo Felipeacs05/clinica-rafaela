@@ -87,8 +87,11 @@ test("F24: zero erros no console, zero 404 de assets, zero requisições externa
 
   for (const rota of ROTAS_PRINCIPAIS) {
     await page.goto(rota);
-    // Verifica que não há scripts inline sem src nem atributos style="" inline (CSP estrita)
-    const scriptsInline = await page.locator("script:not([src])").count();
+    // Verifica que não há scripts executáveis inline sem src nem atributos style="" inline (CSP estrita);
+    // blocos declarativos type="application/ld+json" (Schema.org) não são executados pelo navegador.
+    const scriptsInline = await page
+      .locator('script:not([src]):not([type="application/ld+json"])')
+      .count();
     expect(scriptsInline, `Script inline inesperado em ${rota}`).toBe(0);
     const estilosInline = await page.locator("[style]").count();
     expect(estilosInline, `Atributo style inline inesperado em ${rota}`).toBe(0);
