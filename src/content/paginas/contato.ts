@@ -71,9 +71,9 @@ const esquemaConteudoContato = z.object({
 export const conteudoContato = esquemaConteudoContato.parse({
   seo: {
     // TODO(figma-P10): meta title e description derivados do H1 e subtítulo
-    titulo: "Contato e localização",
+    titulo: "Contato e localização em Feira de Santana",
     descricao:
-      "Canais de contato por WhatsApp, agendamento e e-mail, além das informações de atendimento em Feira de Santana-BA.",
+      "Fale com o Espaço Terapêutico Entrelinhas (Rafaela Amorim, CRP-03/8012) na Av. Getúlio Vargas, 792 — Centro, Feira de Santana-BA, ou agende atendimento online.",
   },
   introducao: {
     eyebrow: "CONTATO",
