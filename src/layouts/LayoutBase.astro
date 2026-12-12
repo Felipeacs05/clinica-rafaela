@@ -23,7 +23,7 @@ import Dialogo from "@/components/ui/Dialogo.astro";
 import { clinica, modo } from "@/config/site";
 import { conteudoDialogos } from "@/content/paginas/dialogos";
 import { conteudoGlobal } from "@/content/paginas/global";
-import { montarSeo } from "@/lib/seo";
+import { montarJsonLdClinica, montarSeo } from "@/lib/seo";
 import { interpolar } from "@/lib/texto";
 
 interface Props {
@@ -50,6 +50,8 @@ const seo = montarSeo({
   noindex,
   tituloExato,
 });
+
+const jsonLdClinica = !noindex ? montarJsonLdClinica() : null;
 
 const exibirWhatsAppFlutuante = modo.floatingWhatsAppEm.includes(caminhoAtual);
 
@@ -96,6 +98,7 @@ const paragrafosComoChegar = conteudoDialogos.comoChegar.paragrafos.map((p) =>
     <meta name="twitter:title" content={seo.tituloCompleto} />
     <meta name="twitter:description" content={seo.descricao} />
     <meta name="twitter:image" content={new URL("/og-image.png", seo.canonical).toString()} />
+    {jsonLdClinica && <script is:inline type="application/ld+json" set:html={jsonLdClinica} />}
   </head>
 
   <body>
