@@ -91,9 +91,9 @@ const esquemaConteudoHome = z.object({
 export const conteudoHome = esquemaConteudoHome.parse({
   seo: {
     // TODO(figma-P10): meta title e description derivados do H1 e subtítulo
-    titulo: "Um espaço seguro para cuidar de você",
+    titulo: "Psicóloga em Feira de Santana | Entrelinhas",
     descricao:
-      "Psicologia em Feira de Santana-BA e atendimento online. Um espaço de escuta psicanalítica, ética, respeito e cuidado.",
+      "Psicóloga em Feira de Santana-BA e atendimento online. Rafaela Amorim (CRP-03/8012), abordagem psicanalítica para adultos, adolescentes, idosos e pessoas neurodivergentes.",
   },
   acolhimento: {
     // DECISAO(D5): eyebrow alterna entre desktop e mobile conforme protótipo
