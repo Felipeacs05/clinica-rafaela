@@ -1,5 +1,6 @@
 /**
- * Construção de metadados de SEO (title, canonical e robots) coerentes com o modo do site.
+ * Construção de metadados de SEO (title, canonical, robots e JSON-LD Schema.org)
+ * coerentes com o modo de indexação do site.
  */
 import { clinica, modo, seoBase } from "@/config/site";
 import { interpolar } from "./texto";
@@ -10,6 +11,7 @@ export interface MetadadosSeoEntrada {
   caminho: string;
   noindex?: boolean;
   tituloExato?: boolean;
+  indexacaoAtiva?: boolean;
 }
 
 export interface MetadadosSeoSaida {
@@ -23,7 +25,7 @@ export interface MetadadosSeoSaida {
 
 /**
  * Gera os metadados finais de uma página.
- * Em modo demonstração (ou quando noindex = true), emite "noindex,nofollow".
+ * Enquanto indexacaoAtiva for false (ou quando noindex = true), emite "noindex,nofollow".
  */
 export function montarSeo(entrada: MetadadosSeoEntrada): MetadadosSeoSaida {
   const tituloCompleto = entrada.tituloExato
@@ -34,7 +36,8 @@ export function montarSeo(entrada: MetadadosSeoEntrada): MetadadosSeoSaida {
   const baseLimpa = seoBase.siteUrl.replace(/\/+$/, "");
   const canonical = `${baseLimpa}${caminhoNormalizado}`;
 
-  const bloquearIndexacao = modo.demonstracao || Boolean(entrada.noindex);
+  const podeIndexar = entrada.indexacaoAtiva ?? modo.indexacaoAtiva;
+  const bloquearIndexacao = !podeIndexar || Boolean(entrada.noindex);
 
   return {
     tituloCompleto,
@@ -44,4 +47,37 @@ export function montarSeo(entrada: MetadadosSeoEntrada): MetadadosSeoSaida {
     corTema: seoBase.corTema,
     idioma: seoBase.idioma,
   };
+}
+
+/**
+ * Monta dados estruturados Schema.org (JSON-LD) para SEO local da clínica em Feira de Santana-BA.
+ */
+export function montarJsonLdClinica(): string {
+  const baseLimpa = seoBase.siteUrl.replace(/\/+$/, "");
+  const telefoneFormatado = clinica.whatsappE164 ? `+${clinica.whatsappE164}` : undefined;
+
+  const dados = {
+    "@context": "https://schema.org",
+    "@type": ["Psychologist", "LocalBusiness"],
+    name: `${clinica.nomeEspaco} — ${clinica.nome}, Psicóloga`,
+    alternateName: clinica.nomeEspaco,
+    url: `${baseLimpa}/`,
+    image: `${baseLimpa}/og-image.png`,
+    description: `Atendimento psicológico presencial em ${clinica.cidade}-${clinica.uf} e online, pela abordagem psicanalítica, com ${clinica.nome} (CRP-${clinica.crp}).`,
+    identifier: `CRP-${clinica.crp}`,
+    ...(telefoneFormatado ? { telephone: telefoneFormatado } : {}),
+    ...(clinica.emailReal ? { email: clinica.emailReal } : {}),
+    sameAs: [clinica.instagramUrl],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: `${clinica.enderecoCompleto} - ${clinica.bairro}`,
+      addressLocality: clinica.cidade,
+      addressRegion: clinica.uf,
+      postalCode: clinica.cep,
+      addressCountry: "BR",
+    },
+    areaServed: [clinica.cidade, "Brasil (atendimento online)"],
+  };
+
+  return JSON.stringify(dados);
 }
