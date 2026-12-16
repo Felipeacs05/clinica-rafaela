@@ -16,19 +16,19 @@ export interface DefinicaoPagina {
 export const paginas: Record<string, DefinicaoPagina> = {
   inicio: { rota: "/", titulo: "Início", status: "ativa", branch: "feat/pagina-home" },
 
-  sobre: { rota: "/sobre", titulo: "Sobre", status: "em-construcao", branch: "feat/pagina-sobre" },
+  sobre: { rota: "/sobre", titulo: "Sobre", status: "ativa", branch: "feat/pagina-sobre" },
 
   atendimento: {
     rota: "/atendimento",
     titulo: "Atendimento",
-    status: "em-construcao",
+    status: "ativa",
     branch: "feat/pagina-atendimento",
   },
 
   agendamento: {
     rota: "/agendamento",
     titulo: "Agendamento",
-    status: "em-construcao",
+    status: "ativa",
     branch: "feat/pagina-agendamento",
   },
 
@@ -39,7 +39,7 @@ export const paginas: Record<string, DefinicaoPagina> = {
   confirmacao: {
     rota: "/confirmacao",
     titulo: "Confirmação",
-    status: "em-construcao",
+    status: "ativa",
     branch: "feat/pagina-confirmacao",
     indexavel: false,
   },
