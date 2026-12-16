@@ -58,25 +58,36 @@ export function montarJsonLdClinica(): string {
 
   const dados = {
     "@context": "https://schema.org",
-    "@type": ["Psychologist", "LocalBusiness"],
-    name: `${clinica.nomeEspaco} — ${clinica.nome}, Psicóloga`,
-    alternateName: clinica.nomeEspaco,
-    url: `${baseLimpa}/`,
-    image: `${baseLimpa}/og-image.png`,
-    description: `Atendimento psicológico presencial em ${clinica.cidade}-${clinica.uf} e online, pela abordagem psicanalítica, com ${clinica.nome} (CRP-${clinica.crp}).`,
-    identifier: `CRP-${clinica.crp}`,
-    ...(telefoneFormatado ? { telephone: telefoneFormatado } : {}),
-    ...(clinica.emailReal ? { email: clinica.emailReal } : {}),
-    sameAs: [clinica.instagramUrl],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${clinica.enderecoCompleto} - ${clinica.bairro}`,
-      addressLocality: clinica.cidade,
-      addressRegion: clinica.uf,
-      postalCode: clinica.cep,
-      addressCountry: "BR",
-    },
-    areaServed: [clinica.cidade, "Brasil (atendimento online)"],
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: clinica.nomeEspaco,
+        alternateName: ["Entrelinhas", "Espaço Entrelinhas", "Clínica Entrelinhas"],
+        url: `${baseLimpa}/`,
+      },
+      {
+        "@type": ["Psychologist", "LocalBusiness"],
+        name: `${clinica.nomeEspaco} — ${clinica.nome}, Psicóloga`,
+        alternateName: clinica.nomeEspaco,
+        url: `${baseLimpa}/`,
+        logo: `${baseLimpa}/icon-512.png`,
+        image: `${baseLimpa}/og-image.png`,
+        description: `Atendimento psicológico presencial em ${clinica.cidade}-${clinica.uf} e online, pela abordagem psicanalítica, com ${clinica.nome} (CRP-${clinica.crp}).`,
+        identifier: `CRP-${clinica.crp}`,
+        ...(telefoneFormatado ? { telephone: telefoneFormatado } : {}),
+        ...(clinica.emailReal ? { email: clinica.emailReal } : {}),
+        sameAs: [clinica.instagramUrl],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: `${clinica.enderecoCompleto} - ${clinica.bairro}`,
+          addressLocality: clinica.cidade,
+          addressRegion: clinica.uf,
+          postalCode: clinica.cep,
+          addressCountry: "BR",
+        },
+        areaServed: [clinica.cidade, "Brasil (atendimento online)"],
+      },
+    ],
   };
 
   return JSON.stringify(dados);
