@@ -6,9 +6,9 @@ import { navegacao } from "@/config/navegacao";
 import { listarPaginasPorStatus, paginas } from "@/config/paginas";
 
 describe("Configuração de status das páginas (paginas.ts)", () => {
-  it("mantém apenas inicio e contato com status 'ativa' na main", () => {
+  it("mantém inicio, contato e sobre com status 'ativa' nesta branch", () => {
     const ativas = listarPaginasPorStatus("ativa").map(([chave]) => chave);
-    expect(ativas.sort()).toEqual(["contato", "inicio"]);
+    expect(ativas.sort()).toEqual(["contato", "inicio", "sobre"]);
   });
 
   it("registra todas as rotas do menu principal em paginas.ts", () => {
