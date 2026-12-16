@@ -39,7 +39,7 @@ export const paginas: Record<string, DefinicaoPagina> = {
   confirmacao: {
     rota: "/confirmacao",
     titulo: "Confirmação",
-    status: "em-construcao",
+    status: "ativa",
     branch: "feat/pagina-confirmacao",
     indexavel: false,
   },

@@ -1,0 +1,188 @@
+---
+/**
+ * Página Confirmação (/confirmacao) — seções S1 (Confirmação) e S2 (Próximos passos),
+ * sempre com noindex e sem faixa de Convite, conforme ESPECIFICACAO-FIGMA.md 5.5
+ * (desktop 3:108, mobile 3:113).
+ */
+import BotaoContorno from "@/components/ui/BotaoContorno.astro";
+import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
+import Container from "@/components/ui/Container.astro";
+import Icone from "@/components/ui/Icone.astro";
+import Secao from "@/components/ui/Secao.astro";
+import { modo, rotas } from "@/config/site";
+import { conteudoConfirmacao } from "@/content/paginas/confirmacao";
+import LayoutBase from "@/layouts/LayoutBase.astro";
+
+const subtitulo = modo.demonstracao
+  ? conteudoConfirmacao.topo.subtituloDemo
+  : conteudoConfirmacao.topo.subtituloProducao;
+const caixaTitulo = modo.demonstracao
+  ? conteudoConfirmacao.topo.caixaDemoTitulo
+  : conteudoConfirmacao.topo.caixaProducaoTitulo;
+const caixaTexto = modo.demonstracao
+  ? conteudoConfirmacao.topo.caixaDemoTexto
+  : conteudoConfirmacao.topo.caixaProducaoTexto;
+---
+
+<LayoutBase
+  titulo={conteudoConfirmacao.seo.titulo}
+  descricao={conteudoConfirmacao.seo.descricao}
+  noindex={true}
+  mostrarConvite={false}
+>
+  <!-- S1 · Confirmação -->
+  <Secao superficie="faixa" espacamento="compacta" ariaLabelledby="confirmacao-titulo">
+    <Container>
+      <div class="confirmacao-topo">
+        <div class="confirmacao-selo" aria-hidden="true">
+          <Icone nome="check" tamanho={32} />
+        </div>
+
+        <h1 id="confirmacao-titulo" class="confirmacao-h1">
+          {conteudoConfirmacao.topo.titulo}
+        </h1>
+        <p class="confirmacao-subtitulo">{subtitulo}</p>
+
+        <div class="confirmacao-caixa">
+          <h2 class="confirmacao-caixa-titulo">{caixaTitulo}</h2>
+          <p class="confirmacao-caixa-texto">{caixaTexto}</p>
+        </div>
+
+        <div class="confirmacao-acoes">
+          <BotaoContorno href={rotas.inicio}>{conteudoConfirmacao.topo.botaoInicio}</BotaoContorno>
+          <BotaoDestaque href={rotas.agendamento}>
+            {conteudoConfirmacao.topo.botaoRever}
+          </BotaoDestaque>
+        </div>
+      </div>
+    </Container>
+  </Secao>
+
+  <!-- S2 · Próximos passos -->
+  <Secao espacamento="compacta" ariaLabelledby="confirmacao-proximos-titulo">
+    <Container>
+      <div class="confirmacao-proximos">
+        <h2 id="confirmacao-proximos-titulo" class="confirmacao-proximos-titulo">
+          {conteudoConfirmacao.proximosPassos.titulo}
+        </h2>
+
+        <div class="grade-proximos">
+          {conteudoConfirmacao.proximosPassos.itens.map((item) => (
+            <div class="proximo-bloco">
+              <h3 class="proximo-titulo">{item.titulo}</h3>
+              <p class="proximo-texto">{item.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </Secao>
+</LayoutBase>
+
+<style>
+  .confirmacao-topo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--espaco-28);
+  }
+
+  .confirmacao-selo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--raio-pilula);
+    background-color: var(--superficie-cartao);
+    color: var(--texto-destaque);
+  }
+
+  .confirmacao-h1 {
+    font-size: var(--tipo-h1);
+    line-height: var(--entrelinha-titulo);
+    color: var(--texto-destaque);
+  }
+
+  .confirmacao-subtitulo {
+    font-size: var(--tipo-tamanho-22);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  .confirmacao-caixa {
+    width: 100%;
+    max-width: var(--caixa-confirmacao-max);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+    padding: var(--espaco-24);
+    border: var(--borda-espessura) solid var(--borda-padrao);
+    border-radius: var(--raio-aviso);
+    background-color: var(--superficie-cartao);
+    text-align: left;
+  }
+
+  .confirmacao-caixa-titulo {
+    font-size: var(--tipo-tamanho-24);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .confirmacao-caixa-texto {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  .confirmacao-acoes {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+  }
+
+  .confirmacao-proximos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-32);
+  }
+
+  .confirmacao-proximos-titulo {
+    font-size: var(--tipo-tamanho-40);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .grade-proximos {
+    display: grid;
+    gap: var(--espaco-32);
+  }
+
+  .proximo-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-12);
+  }
+
+  .proximo-titulo {
+    font-size: var(--tipo-tamanho-24);
+    line-height: var(--entrelinha-titulo);
+  }
+
+  .proximo-texto {
+    font-size: var(--tipo-tamanho-16);
+    line-height: var(--entrelinha-corpo);
+  }
+
+  @media (min-width: 768px) {
+    .confirmacao-acoes {
+      width: auto;
+      flex-flow: row wrap;
+      justify-content: center;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grade-proximos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
