@@ -47,13 +47,24 @@ describe("montarSeo e JSON-LD (src/lib/seo.ts)", () => {
     expect(seo.canonical.endsWith("/")).toBe(true);
   });
 
-  it("gera JSON-LD Schema.org válido com CRP, endereço e contato da clínica", () => {
-    const json = JSON.parse(montarJsonLdClinica()) as Record<string, unknown>;
+  it("gera JSON-LD Schema.org válido com WebSite, logo, CRP, endereço e contato da clínica", () => {
+    const json = JSON.parse(montarJsonLdClinica()) as {
+      "@context": string;
+      "@graph": Array<Record<string, unknown>>;
+    };
     expect(json["@context"]).toBe("https://schema.org");
-    expect(json["@type"]).toEqual(["Psychologist", "LocalBusiness"]);
-    expect(json.identifier).toBe("CRP-03/8012");
-    expect(json.telephone).toBe("+5575992719233");
-    expect((json.address as Record<string, string>).addressLocality).toBe("Feira de Santana");
-    expect((json.address as Record<string, string>).postalCode).toBe("44001-525");
+    expect(json["@graph"]).toHaveLength(2);
+
+    const site = json["@graph"][0];
+    expect(site["@type"]).toBe("WebSite");
+    expect(site.name).toBe("Espaço Terapêutico Entrelinhas");
+
+    const clinicaLd = json["@graph"][1];
+    expect(clinicaLd["@type"]).toEqual(["Psychologist", "LocalBusiness"]);
+    expect(clinicaLd.identifier).toBe("CRP-03/8012");
+    expect(clinicaLd.telephone).toBe("+5575992719233");
+    expect(String(clinicaLd.logo)).toContain("/icon-512.png");
+    expect((clinicaLd.address as Record<string, string>).addressLocality).toBe("Feira de Santana");
+    expect((clinicaLd.address as Record<string, string>).postalCode).toBe("44001-525");
   });
 });
