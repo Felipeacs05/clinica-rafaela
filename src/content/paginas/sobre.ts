@@ -57,7 +57,13 @@ const esquemaConteudoSobre = z.object({
           ano: z.string().min(4),
           autores: z.string().min(1),
           resumo: z.string().min(1),
-          arquivoPdf: z.string().startsWith("/"),
+          url: z
+            .string()
+            .refine(
+              (v) => v.startsWith("/") || v.startsWith("https://"),
+              "URL de publicação deve ser caminho local (/) ou https://"
+            ),
+          textoBotao: z.string().min(1).optional(),
         })
       )
       .min(1),
@@ -133,12 +139,33 @@ export const conteudoSobre = esquemaConteudoSobre.parse({
     ],
   },
   publicacoes: {
-    eyebrow: "PRODUÇÃO CIENTÍFICA",
+    eyebrow: "PUBLICAÇÕES E ENTREVISTAS",
     titulo: "Artigos e publicações.",
     subtitulo:
-      "Estudos publicados em revistas científicas sobre saúde mental, cuidado em rede e políticas públicas.",
-    textoBotao: "Ler artigo em PDF ↗",
+      "Artigos publicados em revistas científicas e participações em matérias sobre saúde mental, infância e cuidado emocional.",
+    textoBotao: "Ler publicação ↗",
     itens: [
+      {
+        titulo:
+          "Excesso de telas, consumo e perda do brincar tradicional desafiam a infância na era digital, alerta psicóloga Rafaela Amorim",
+        revista: "Dia a Dia News • Matéria",
+        ano: "2026",
+        autores: "Participação de Rafaela Amorim • Outubro de 2026",
+        resumo:
+          "Reflexão sobre como a presença intensa dos dispositivos eletrônicos na rotina infantil transforma o brincar, os vínculos e a construção dos desejos, reforçando a importância da mediação adulta e das vivências lúdicas.",
+        url: "https://diaadianewsba.com.br/2026/10/13/excesso-de-telas-consumo-e-perda-do-brincar-tradicional-desafiam-a-infancia-na-era-digital-alerta-psicologa-rafaela-amorim/",
+        textoBotao: "Ler matéria completa ↗",
+      },
+      {
+        titulo: "Janeiro Branco reforça a importância do cuidado com a saúde mental",
+        revista: "Dia a Dia News • Matéria",
+        ano: "2026",
+        autores: "Participação de Rafaela Amorim • Janeiro de 2026",
+        resumo:
+          "Conversa sobre o sentido da campanha Janeiro Branco como convite à escuta, à prevenção e ao cuidado contínuo com a saúde emocional no início do ano e ao longo da rotina.",
+        url: "https://diaadianewsba.com.br/2026/01/28/janeiro-branco-reforca-a-importancia-do-cuidado-com-a-saude-mental/",
+        textoBotao: "Ler matéria completa ↗",
+      },
       {
         titulo: "Atenção em saúde mental em municípios de pequeno porte",
         revista: "Mudanças – Psicologia da Saúde • v. 27, n. 1, p. 63–68",
@@ -146,7 +173,8 @@ export const conteudoSobre = esquemaConteudoSobre.parse({
         autores: "Rafaela Silva Amorim Suzarte Ferreira, Helena Moraes Cortes e Paula Hayasi Pinho",
         resumo:
           "Revisão narrativa sobre os desafios do cuidado comunitário em saúde mental no SUS, destacando a Reforma Psiquiátrica, o fortalecimento da rede psicossocial (RAPS) e a importância do suporte também às famílias.",
-        arquivoPdf: "/documentos/atencao-saude-mental-municipios-pequeno-porte-2019.pdf",
+        url: "/documentos/atencao-saude-mental-municipios-pequeno-porte-2019.pdf",
+        textoBotao: "Ler artigo em PDF ↗",
       },
     ],
   },
