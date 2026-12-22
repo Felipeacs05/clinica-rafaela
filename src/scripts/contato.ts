@@ -2,9 +2,24 @@
  * Interatividade do formulário de contato (/contato).
  * Validação acessível (aria-invalid + aria-live), proteção honeypot,
  * zero envio em modo demo local e envio real via POST /api/contato quando ativado.
+ *
+ * Lê textos e flag de envio via atributos data-* do formulário para evitar
+ * empacotar Zod no bundle de cliente.
  */
-import { modo } from "@/config/site";
-import { conteudoContato } from "@/content/paginas/contato";
+
+interface ConfigFormularioContato {
+  botaoEnviar: string;
+  botaoEnviando: string;
+  sucessoDemo: string;
+  sucessoProducao: string;
+  erroEnvio: string;
+  erros: {
+    nome: string;
+    email: string;
+    mensagem: string;
+    consentimento: string;
+  };
+}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -39,7 +54,12 @@ export function iniciarFormularioContato(): void {
 
   if (!nome || !email || !mensagem || !consentimento || !botao || !statusEl) return;
 
-  const erros = conteudoContato.formulario.erros;
+  const envioReal = form.dataset.envioReal === "true";
+  const configBruta = form.dataset.config;
+  if (!configBruta) return;
+
+  const config = JSON.parse(configBruta) as ConfigFormularioContato;
+  const erros = config.erros;
 
   const validar = (): (HTMLInputElement | HTMLTextAreaElement) | null => {
     let primeiroInvalido: HTMLInputElement | HTMLTextAreaElement | null = null;
@@ -96,15 +116,15 @@ export function iniciarFormularioContato(): void {
     }
 
     botao.disabled = true;
-    botao.textContent = conteudoContato.formulario.botaoEnviando;
+    botao.textContent = config.botaoEnviando;
 
-    if (!modo.contatoEnvioReal) {
-      statusEl.textContent = conteudoContato.formulario.sucessoDemo;
+    if (!envioReal) {
+      statusEl.textContent = config.sucessoDemo;
       statusEl.dataset.estado = "sucesso";
       statusEl.hidden = false;
       form.reset();
       botao.disabled = false;
-      botao.textContent = conteudoContato.formulario.botaoEnviar;
+      botao.textContent = config.botaoEnviar;
       return;
     }
 
@@ -130,22 +150,22 @@ export function iniciarFormularioContato(): void {
       } | null;
 
       if (resposta.ok && dados?.ok) {
-        statusEl.textContent = conteudoContato.formulario.sucessoProducao;
+        statusEl.textContent = config.sucessoProducao;
         statusEl.dataset.estado = "sucesso";
         statusEl.hidden = false;
         form.reset();
       } else {
-        statusEl.textContent = dados?.erro || conteudoContato.formulario.erroEnvio;
+        statusEl.textContent = dados?.erro || config.erroEnvio;
         statusEl.dataset.estado = "erro";
         statusEl.hidden = false;
       }
     } catch {
-      statusEl.textContent = conteudoContato.formulario.erroEnvio;
+      statusEl.textContent = config.erroEnvio;
       statusEl.dataset.estado = "erro";
       statusEl.hidden = false;
     } finally {
       botao.disabled = false;
-      botao.textContent = conteudoContato.formulario.botaoEnviar;
+      botao.textContent = config.botaoEnviar;
     }
   });
 }

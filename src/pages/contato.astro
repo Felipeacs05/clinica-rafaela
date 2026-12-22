@@ -157,7 +157,20 @@ const linhaCidadeEstado = interpolar(conteudoContato.localizacao.linhaCidadeEsta
           <p class="texto-18">{conteudoContato.formulario.subtitulo}</p>
         </div>
 
-        <form id="formulario-contato" class="formulario-contato" novalidate>
+        <form
+          id="formulario-contato"
+          class="formulario-contato"
+          novalidate
+          data-envio-real={String(modo.contatoEnvioReal)}
+          data-config={JSON.stringify({
+            botaoEnviar: conteudoContato.formulario.botaoEnviar,
+            botaoEnviando: conteudoContato.formulario.botaoEnviando,
+            sucessoDemo: conteudoContato.formulario.sucessoDemo,
+            sucessoProducao: conteudoContato.formulario.sucessoProducao,
+            erroEnvio: conteudoContato.formulario.erroEnvio,
+            erros: conteudoContato.formulario.erros,
+          })}
+        >
           <div class="campo-honeypot" aria-hidden="true">
             <label for="contato-website">Site</label>
             <input
