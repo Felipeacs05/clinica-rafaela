@@ -64,6 +64,13 @@ const esquemaConteudoSobre = z.object({
               "URL de publicação deve ser caminho local (/) ou https://"
             ),
           textoBotao: z.string().min(1).optional(),
+          imagem: z
+            .object({
+              id: z.enum(["entrevista-janeiro-branco"]),
+              alt: z.string().min(1),
+              ehVideo: z.boolean().optional(),
+            })
+            .optional(),
         })
       )
       .min(1),
@@ -155,6 +162,21 @@ export const conteudoSobre = esquemaConteudoSobre.parse({
           "Reflexão sobre como a presença intensa dos dispositivos eletrônicos na rotina infantil transforma o brincar, os vínculos e a construção dos desejos, reforçando a importância da mediação adulta e das vivências lúdicas.",
         url: "https://diaadianewsba.com.br/2026/10/13/excesso-de-telas-consumo-e-perda-do-brincar-tradicional-desafiam-a-infancia-na-era-digital-alerta-psicologa-rafaela-amorim/",
         textoBotao: "Ler matéria completa ↗",
+      },
+      {
+        titulo: "Entrevista sobre Janeiro Branco e saúde mental no programa Dia a Dia News",
+        revista: "Dia a Dia News (Sociedade News 102.1 FM) • Vídeo no Instagram",
+        ano: "2026",
+        autores: "Entrevista com Rafaela Amorim por Miro Nascimento • 28 de janeiro de 2026",
+        resumo:
+          "Participação no programa Dia a Dia News sobre a campanha Janeiro Branco, abordando sinais de cansaço emocional, ansiedade e a importância de falar, acolher e cuidar da saúde mental no dia a dia.",
+        url: "https://www.instagram.com/reel/DUD93fwjhPe/",
+        textoBotao: "Assistir entrevista no Instagram ↗",
+        imagem: {
+          id: "entrevista-janeiro-branco",
+          alt: "Psicóloga Rafaela Amorim sendo entrevistada por Miro Nascimento no estúdio da rádio Sociedade News 102.1 FM, programa Dia a Dia News",
+          ehVideo: true,
+        },
       },
       {
         titulo: "Janeiro Branco reforça a importância do cuidado com a saúde mental",
