@@ -3,11 +3,14 @@
  * Página Sobre (/sobre) — seções S1 a S5 conforme ESPECIFICACAO-FIGMA.md 5.2
  * (desktop 3:24, mobile 3:32).
  */
+import { Picture } from "astro:assets";
+import entrevistaJaneiroBrancoImg from "@/assets/imagens/entrevista-janeiro-branco-dia-a-dia-news.jpeg";
 import BotaoContorno from "@/components/ui/BotaoContorno.astro";
 import BotaoDestaque from "@/components/ui/BotaoDestaque.astro";
 import CartaoFormacao from "@/components/ui/CartaoFormacao.astro";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icone from "@/components/ui/Icone.astro";
 import ImagemResponsiva from "@/components/ui/ImagemResponsiva.astro";
 import Secao from "@/components/ui/Secao.astro";
 import VideoApresentacao from "@/components/ui/VideoApresentacao.astro";
@@ -21,6 +24,10 @@ import { interpolar } from "@/lib/texto";
 const subtituloIntro = interpolar(conteudoSobre.introducao.subtitulo, clinica);
 const tituloPainelVideo = interpolar(conteudoSobre.video.tituloPainel, clinica);
 const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
+
+const imagensPublicacoes = {
+  "entrevista-janeiro-branco": entrevistaJaneiroBrancoImg,
+} as const;
 ---
 
 <LayoutBase
@@ -119,21 +126,52 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
         </div>
 
         <div class="sobre-publicacoes-lista">
-          {conteudoSobre.publicacoes.itens.map((pub) => (
-            <article class="cartao-publicacao">
-              <div class="cartao-publicacao-corpo">
-                <p class="cartao-publicacao-meta">{`${pub.revista} • ${pub.ano}`}</p>
-                <h3 class="cartao-publicacao-titulo">{pub.titulo}</h3>
-                <p class="cartao-publicacao-autores">{pub.autores}</p>
-                <p class="texto-16">{pub.resumo}</p>
-              </div>
-              <div class="cartao-publicacao-acao">
-                <BotaoContorno href={pub.url} externo={true}>
-                  {pub.textoBotao ?? conteudoSobre.publicacoes.textoBotao}
-                </BotaoContorno>
-              </div>
-            </article>
-          ))}
+          {conteudoSobre.publicacoes.itens.map((pub) => {
+            const imagemPub = pub.imagem ? imagensPublicacoes[pub.imagem.id] : null;
+            return (
+              <article class:list={["cartao-publicacao", imagemPub && "cartao-publicacao--midia"]}>
+                {imagemPub && pub.imagem && (
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cartao-publicacao-midia"
+                    aria-label={`${pub.textoBotao ?? conteudoSobre.publicacoes.textoBotao} — ${pub.titulo}`}
+                  >
+                    <Picture
+                      src={imagemPub}
+                      alt={pub.imagem.alt}
+                      widths={[480, 760, 1179]}
+                      sizes="(max-width: 899px) 100vw, 340px"
+                      formats={["avif", "webp"]}
+                      quality={90}
+                      loading="lazy"
+                      decoding="async"
+                      class="cartao-publicacao-img"
+                    />
+                    {pub.imagem.ehVideo && (
+                      <span class="cartao-publicacao-play" aria-hidden="true">
+                        <Icone nome="play" tamanho={22} />
+                      </span>
+                    )}
+                  </a>
+                )}
+                <div class="cartao-publicacao-conteudo">
+                  <div class="cartao-publicacao-corpo">
+                    <p class="cartao-publicacao-meta">{`${pub.revista} • ${pub.ano}`}</p>
+                    <h3 class="cartao-publicacao-titulo">{pub.titulo}</h3>
+                    <p class="cartao-publicacao-autores">{pub.autores}</p>
+                    <p class="texto-16">{pub.resumo}</p>
+                  </div>
+                  <div class="cartao-publicacao-acao">
+                    <BotaoContorno href={pub.url} externo={true}>
+                      {pub.textoBotao ?? conteudoSobre.publicacoes.textoBotao}
+                    </BotaoContorno>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </Container>
@@ -298,6 +336,61 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
     background-color: var(--superficie-cartao);
   }
 
+  .cartao-publicacao-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-24);
+  }
+
+  .cartao-publicacao-midia {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--raio-botao);
+    aspect-ratio: 1179 / 715;
+    background-color: var(--superficie-destaque);
+  }
+
+  .cartao-publicacao-midia :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cartao-publicacao-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transicao-padrao);
+  }
+
+  .cartao-publicacao-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--raio-pilula);
+    background-color: var(--acao-primaria-fundo);
+    color: var(--acao-primaria-texto);
+    box-shadow: var(--sombra-suave);
+    transition:
+      transform var(--transicao-padrao),
+      background-color var(--transicao-padrao);
+  }
+
+  .cartao-publicacao-midia:hover .cartao-publicacao-img {
+    transform: scale(1.03);
+  }
+
+  .cartao-publicacao-midia:hover .cartao-publicacao-play {
+    transform: scale(1.06);
+    background-color: var(--acao-primaria-hover);
+  }
+
   .cartao-publicacao-corpo {
     display: flex;
     flex-direction: column;
@@ -329,6 +422,13 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
   @media (min-width: 900px) {
     .sobre-pilares {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cartao-publicacao--midia {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--espaco-28);
     }
   }
 
