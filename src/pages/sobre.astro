@@ -128,8 +128,8 @@ const tituloAcessivelVideo = interpolar(videoApresentacao.titulo, clinica);
                 <p class="texto-16">{pub.resumo}</p>
               </div>
               <div class="cartao-publicacao-acao">
-                <BotaoContorno href={pub.arquivoPdf} externo={true}>
-                  {conteudoSobre.publicacoes.textoBotao}
+                <BotaoContorno href={pub.url} externo={true}>
+                  {pub.textoBotao ?? conteudoSobre.publicacoes.textoBotao}
                 </BotaoContorno>
               </div>
             </article>
