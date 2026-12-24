@@ -6,7 +6,7 @@ import { navegacao } from "@/config/navegacao";
 import { listarPaginasPorStatus, paginas } from "@/config/paginas";
 
 describe("Configuração de status das páginas (paginas.ts)", () => {
-  it("mantém todas as 7 páginas com status 'ativa' na branch do blog", () => {
+  it("mantém todas as 7 páginas com status 'ativa' na main", () => {
     const ativas = listarPaginasPorStatus("ativa").map(([chave]) => chave);
     expect(ativas.sort()).toEqual([
       "agendamento",
