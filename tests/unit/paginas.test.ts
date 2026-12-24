@@ -6,19 +6,17 @@ import { navegacao } from "@/config/navegacao";
 import { listarPaginasPorStatus, paginas } from "@/config/paginas";
 
 describe("Configuração de status das páginas (paginas.ts)", () => {
-  it("mantém todas as páginas ativas na main, exceto blog em construção", () => {
+  it("mantém todas as 7 páginas com status 'ativa' na branch do blog", () => {
     const ativas = listarPaginasPorStatus("ativa").map(([chave]) => chave);
     expect(ativas.sort()).toEqual([
       "agendamento",
       "atendimento",
+      "blog",
       "confirmacao",
       "contato",
       "inicio",
       "sobre",
     ]);
-
-    const emConstrucao = listarPaginasPorStatus("em-construcao").map(([chave]) => chave);
-    expect(emConstrucao).toEqual(["blog"]);
   });
 
   it("registra todas as rotas do menu principal em paginas.ts", () => {
