@@ -26,7 +26,8 @@ describe("Configuração central e schemas Zod", () => {
     expect(clinica.whatsappE164).toBe("5575992719233");
     expect(clinica.emailExibicao).toBe("rafaela0403@hotmail.com");
     expect(clinica.emailReal).toBe("rafaela0403@hotmail.com");
-    expect(clinica.instagramUsuario).toBe("@psi.rafaelamorim");
+    expect(clinica.instagramUsuario).toBe("@entrelinhasespaco");
+    expect(clinica.instagramUrl).toBe("https://www.instagram.com/entrelinhasespaco/");
     expect(clinica.cidade).toBe("Feira de Santana");
     expect(modo.floatingWhatsAppEm).toContain(rotas.contato);
   });

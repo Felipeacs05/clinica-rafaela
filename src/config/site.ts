@@ -55,8 +55,8 @@ export const clinica = esquemaClinica.parse({
   whatsappE164: "5575992719233",
   emailExibicao: "rafaela0403@hotmail.com",
   emailReal: "rafaela0403@hotmail.com",
-  instagramUsuario: "@psi.rafaelamorim",
-  instagramUrl: "https://www.instagram.com/psi.rafaelamorim/",
+  instagramUsuario: "@entrelinhasespaco",
+  instagramUrl: "https://www.instagram.com/entrelinhasespaco/",
 });
 
 export const marca = {
